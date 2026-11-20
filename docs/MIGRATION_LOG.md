@@ -161,7 +161,7 @@ Phase 2 pages otherwise use only hot-linked Unsplash images and `public/favicon.
   (smoother edges); the loader only runs on full page loads, not on in-app navigation.
 - **Kept as-is:** 68 px horizontal overflow at 1440 px (old bug reproduced); Unsplash hot-linked photos; Zoho chat.
 
-### Phase 2 — simple pages (in review, 2026-11-20)
+### Phase 2 — simple pages (done, approved 2026-11-21; commit 1e8bfd0)
 - Navigation restructured into route groups (`(site)`, `(sidebar)`, `(standalone)`); root layout now renders only
   the loader. Homepage moved to `app/(site)/` (URL unchanged).
 - New shared: `SidebarShell`, extended `lib/routes.ts` (all 40 old files → new URLs, `resolveLegacyHref`),
