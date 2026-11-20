@@ -1,0 +1,10 @@
+/*
+ * Site-wide CSS. Kept deliberately tiny: every migrated page brings its own base/reset rules in its
+ * CSS Module (scoped to that page), exactly as the old HTML page had them, so nothing here may change
+ * how a page looks. Shared look lives in styles/tokens.css and the component modules.
+ */
+@import "../styles/tokens.css";
+
+body {
+  margin: 0;
+}
