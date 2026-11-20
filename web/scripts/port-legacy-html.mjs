@@ -15,15 +15,13 @@
 import { readFile } from "node:fs/promises";
 import { parse } from "parse5";
 
-// Old file → new route (section 6 of docs/MIGRATION_PLAN.md). Keep in sync with lib/routes.ts.
-const ROUTES = {
-  "index.html": "/",
-  "careers.html": "/careers",
-  "contact_us.html": "/contact-us",
-  "enquiry.html": "/enquiry",
-  "gci.html": "/global-consulting-index",
-  "origennt_partner_program.html": "/partner-program",
-};
+import { resolveLegacyHref } from "../lib/routes.ts";
+
+// Relative asset paths (images, PDFs, video) the converted markup still references. Copy each one to
+// web/public/<same path> — the converter rewrites them to "/<same path>". Printed at the end (stderr).
+const assets = new Set();
+// Inline event attributes (onclick="…") are dropped from the JSX — they can't work in React. Listed at the end.
+const inlineHandlers = new Set();
 
 const [file, ...selectors] = process.argv.slice(2);
 const doc = parse(await readFile(file, "utf8"));
@@ -58,14 +56,17 @@ function styleObject(css) {
 }
 
 function mapHref(v) {
-  const abs = v.match(/^https?:\/\/(?:www\.)?origennt\.com\/?(.*)$/);
-  const local = abs ? abs[1] : v;
-  if (abs || !/^[a-z]+:|^#|^\//i.test(v)) {
-    const [path, hash = ""] = local.split("#");
-    if (path in ROUTES) return ROUTES[path] + (hash ? "#" + hash : "");
-    if (path === "") return "/" + (hash ? "#" + hash : "");
-  }
-  return v;
+  const route = resolveLegacyHref(v);
+  if (route !== null) return route;
+  return mapAsset(v);
+}
+
+// "assets/x.png" or "../brochures/a.pdf" → "/assets/x.png" (file must be copied to web/public/ with the same path)
+function mapAsset(v) {
+  if (/^(?:[a-z][a-z0-9+.-]*:|#|\/|data:)/i.test(v) || !v.trim()) return v;
+  const clean = v.replace(/^(\.\.?\/)+/, "");
+  assets.add(clean.split(/[?#]/)[0]);
+  return "/" + clean;
 }
 
 function attrs(node, tag) {
@@ -73,12 +74,14 @@ function attrs(node, tag) {
   for (const { name, value } of node.attrs) {
     let key = ATTR[name] ?? (name.startsWith("data-") || name.startsWith("aria-") ? name : name.includes("-") || name.includes(":") ? camel(name.replace(":", "-")) : name);
     if (name === "style") { out.push(`style=${styleObject(value)}`); continue; }
+    if (/^on[a-z]+$/.test(name)) { inlineHandlers.add(`${tag} ${name}="${value.slice(0, 60)}"`); continue; } // must become React handlers
     if (tag === "input" && name === "value" && !/hidden|submit|button/.test(node.attrs.find((a) => a.name === "type")?.value ?? "")) key = "defaultValue";
     if (tag === "input" && name === "checked") { out.push("defaultChecked"); continue; }
     if (tag === "option" && name === "selected") continue; // handled on <select>
     let v = value;
     if (/^data:[a-z]+\/[\w+.-]+;base64,/.test(v)) v = "/__BASE64_IMAGE__";
     if (name === "href") v = mapHref(v);
+    else if (name === "src" || name === "poster" || (name === "data" && tag === "object")) v = mapAsset(v);
     if (BOOL.has(name) && (v === "" || v === name)) { out.push(ATTR[name] ?? key); continue; }
     out.push(`${key}=${/["\\\n]/.test(v) || /[{}]/.test(v) ? `{${q(v)}}` : `"${v}"`}`);
   }
@@ -133,8 +136,9 @@ function render(node, depth, pre = false) {
 function isRoute(node) {
   const href = node.attrs.find((a) => a.name === "href")?.value;
   if (!href) return false;
-  const v = mapHref(href);
-  return Object.values(ROUTES).some((r) => r !== "/" && (v === r || v.startsWith(r + "#")));
+  const v = resolveLegacyHref(href);
+  // Links to the homepage stay plain <a> (full load): its CSS names fonts other pages self-host.
+  return v !== null && !v.startsWith("/#") && v !== "/";
 }
 
 // Whitespace-only text that contains a newline renders as one space in HTML when it sits between inline
@@ -167,10 +171,37 @@ function find(node, sel) {
   return null;
 }
 
+if (selectors[0] === "--head") {
+  printHead();
+  process.exit(0);
+}
+
 for (const sel of selectors) {
   const n = find(doc, sel);
   if (!n) { console.error("not found:", sel); continue; }
   console.log(`// ── ${sel} ──`);
   console.log(render(n, 0));
   console.log();
+}
+
+if (inlineHandlers.size)
+  console.error("Inline handlers dropped — re-implement them in a client component:\n  " + [...inlineHandlers].join("\n  "));
+if (assets.size) console.error("Assets to copy into web/public/:\n  " + [...assets].join("\n  "));
+
+// --head: draft of the Next.js metadata export. Prints the old <head> as comments: title, every meta,
+// canonical/icon links, Google Fonts URL, external scripts, and the raw JSON-LD to copy word for word.
+function printHead() {
+  const head = find(doc, "head");
+  for (const n of head.childNodes) {
+    if (!n.tagName) continue;
+    const a = Object.fromEntries(n.attrs.map((x) => [x.name, x.value]));
+    if (n.tagName === "title") console.log("// title:", JSON.stringify(text(n)));
+    if (n.tagName === "meta" && !a.charset) console.log("// meta", JSON.stringify(a));
+    if (n.tagName === "link" && /canonical|icon|apple-touch-icon|alternate|manifest/.test(a.rel ?? ""))
+      console.log("// link", JSON.stringify({ ...a, href: /^data:/.test(a.href ?? "") ? "(base64 data URI)" : a.href }));
+    if (n.tagName === "link" && /fonts\.googleapis/.test(a.href ?? "")) console.log("// Google Fonts:", a.href);
+    if (n.tagName === "script" && a.src) console.log("// External script in <head>:", a.src);
+    if (n.tagName === "script" && a.type === "application/ld+json")
+      console.log("// JSON-LD (copy word for word into a String.raw template):\n" + text(n).trim());
+  }
 }

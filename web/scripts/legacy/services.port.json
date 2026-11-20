@@ -1,0 +1,13 @@
+{
+  "html": "../../../services.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/services/page.module.css",
+      "marker": "servicesPage",
+      "region": "*"
+    }
+  ]
+}

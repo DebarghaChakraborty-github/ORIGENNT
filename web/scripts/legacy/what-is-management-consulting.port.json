@@ -1,0 +1,18 @@
+{
+  "html": "../../../management-c.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-preflight.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/what-is-management-consulting/page.module.css",
+      "marker": "whatIsManagementConsultingPage",
+      "region": "*"
+    }
+  ]
+}

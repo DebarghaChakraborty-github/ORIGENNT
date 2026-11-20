@@ -1,0 +1,13 @@
+{
+  "html": "../../../about.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/about/page.module.css",
+      "marker": "aboutPage",
+      "region": "*"
+    }
+  ]
+}

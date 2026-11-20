@@ -20,19 +20,26 @@ Old site for side-by-side comparison: `node scripts/serve-legacy.mjs` → http:/
 
 | Path | What |
 | --- | --- |
-| `app/layout.tsx` | `<html>`, PageLoader, SiteHeader, SiteFooter |
-| `app/page.tsx` + `page.module.css` | Homepage (was `index.html`); its sections are in `app/_home/sections/` |
-| `components/layout/` | `SiteHeader` + `MobileNav`, `SiteFooter`, `PageLoader` (seal loader) |
+| `app/layout.tsx` | `<html>`, `<body>`, PageLoader (every page) |
+| `app/(site)/` | Pages with the homepage header + footer (`layout.tsx`); the homepage is `app/(site)/page.tsx`, sections in `_home/sections/` |
+| `app/(sidebar)/<route>/` | Pages with the dark left sidebar (each renders `SidebarShell`) |
+| `app/(standalone)/<route>/` | Pages with their own one-off navigation |
+| `components/layout/` | `SiteHeader` + `MobileNav`, `SiteFooter`, `PageLoader` (seal loader), `SidebarShell` |
 | `components/ui/Reveal.tsx` | `RevealObserver` (adds `visible` to `.reveal` on scroll) and `<Reveal>` |
 | `components/forms/EnquiryForm.tsx` | Web3Forms form (key from `WEB3FORMS_KEY`, see `lib/web3forms.ts`) |
 | `components/integrations/` | `RazorpayButton` (checkout.js loaded on click), `ZohoSalesIQ` |
 | `app/api/razorpay/{order,verify}` | Order creation from the server price list (`lib/razorpay/catalog.ts`) and signature check. Test keys only |
-| `lib/routes.ts` | Old `.html` → new route map — change URLs here only |
-| `lib/fonts.ts` | `next/font` for the 4 Google fonts — opt in per page (see the comment there) |
+| `lib/routes.ts` | Every old `.html` file → new URL (`legacyRoutes`), used by the tools and future redirects |
+| `lib/fonts/` | `next/font`, one file per font + weight set — opt in per page (see `lib/fonts/README.md`) |
 | `styles/tokens.css` | Site-wide CSS custom properties |
 | `scripts/` | Porting tools (below) |
 
-## Porting a legacy page (pattern from the Phase 1 pilot)
+## Porting a legacy page
+
+Sidebar pages: `node scripts/scaffold-sidebar-page.mjs <old>.html` does steps 1–2 and lists what's left.
+Full agent brief: `docs/migration/PORTING_BRIEF.md`. Record every page in `docs/MIGRATION_LOG.md`.
+
+Manual steps (homepage-style and standalone pages):
 
 1. **CSS** — don't hand-convert. Add a config like `scripts/legacy/index.port.json` and run
    `node scripts/port-legacy-css.mjs scripts/legacy/<page>.port.json`. It copies every `<style>` block in

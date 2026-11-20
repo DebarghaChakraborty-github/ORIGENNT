@@ -1,0 +1,13 @@
+{
+  "html": "../../../insight.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/insight/page.module.css",
+      "marker": "insightPage",
+      "region": "*"
+    }
+  ]
+}

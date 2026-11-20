@@ -66,8 +66,9 @@ web/
 ├─ app/
 │  ├─ layout.tsx              # <html>, fonts, SiteHeader, SiteFooter, PageLoader
 │  ├─ page.tsx                # homepage (was index.html)
-│  ├─ (marketing)/<route>/page.tsx + page.module.css   # one folder per page
-│  ├─ (legal)/privacy-policy, terms-of-use
+│  ├─ (site)/<route>/        # pages with the homepage header + footer (homepage, careers, contact-us, …)
+│  ├─ (sidebar)/<route>/     # pages with the dark left sidebar (29 pages) — page.tsx + page.module.css
+│  ├─ (standalone)/<route>/  # pages with their own one-off navigation
 │  ├─ launchpad/, offers/, hr/  # sub-apps (Phase 5)
 │  ├─ api/                    # route handlers (TypeScript)
 │  ├─ sitemap.ts, robots.ts
@@ -95,7 +96,8 @@ web/
 | URLs | Clean routes + 301 redirects from every old `.html` URL |
 
 **Conventions every session must follow**
-- One page = one folder: `app/(marketing)/<route>/page.tsx` + `page.module.css`.
+- One page = one folder: `app/(site|sidebar|standalone)/<route>/page.tsx` + `page.module.css` (group = the old page's navigation style, decision D2 in `docs/MIGRATION_LOG.md`).
+- Every migrated page, asset and deviation is recorded in `docs/MIGRATION_LOG.md`.
 - Keep each page's CSS rules **in their original order** when moving to the CSS Module (pages rely on later blocks overriding earlier ones).
 - Copy `<title>`, meta description, Open Graph and JSON-LD **word for word** into the page's `metadata` export.
 - Never hard-code `https://origennt.com` in internal links; use `<Link href="/...">`.
@@ -273,9 +275,9 @@ Start each lead session with:
 
 | Phase | Status | Branch / PR | Notes |
 | --- | --- | --- | --- |
-| Step 0 — decisions | Not started | — | |
+| Step 0 — decisions | Partly answered | — | Answered 2026-11-20: keep sidebar nav, keep both insights pages, clean URLs (MIGRATION_LOG §2). Still open: growth/web_digital/contact duplicates, unlinked pages, sub-apps, sitemap |
 | 1 — Foundations + homepage | **Done** (approved 2026-11-20) | local branch `claude/zen-pare-8b164c` (not pushed) | `web/` scaffolded (Next.js 16.4 App Router, TS strict). Shared foundations built. Homepage matches old `index.html` at 375/768/1440 px (same page heights, 0.005–0.017% pixel diff = image anti-aliasing). See Phase 1 notes below. |
-| 2 — Simple pages | Not started | | |
+| 2 — Simple pages | **In review** | local branch `claude/zen-pare-8b164c` (not pushed) | 10 pages migrated (about, services, strategy, our-approach, organizational-design, privacy-policy, terms-of-use, insights, insight, what-is-management-consulting). All match the old pages at 375/768/1440 px (identical heights; ≤0.09% pixels, explained in MIGRATION_LOG §5). Decisions D2–D6 in MIGRATION_LOG §2. Awaiting user approval. |
 | 3 — Service pages | Not started | | |
 | 4 — Heavy pages | Not started | | |
 | 5 — Sub-apps | Not started | | |

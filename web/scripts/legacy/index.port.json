@@ -39,7 +39,7 @@
   ],
   "outputs": [
     {
-      "file": "../../app/page.module.css",
+      "file": "../../app/(site)/page.module.css",
       "marker": "home",
       "region": "*"
     },

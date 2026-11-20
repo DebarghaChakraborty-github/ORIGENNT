@@ -1,0 +1,13 @@
+{
+  "html": "../../../terms-of-use.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/terms-of-use/page.module.css",
+      "marker": "termsOfUsePage",
+      "region": "*"
+    }
+  ]
+}

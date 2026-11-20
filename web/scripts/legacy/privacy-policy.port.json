@@ -1,0 +1,13 @@
+{
+  "html": "../../../privacy-policy.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/privacy-policy/page.module.css",
+      "marker": "privacyPolicyPage",
+      "region": "*"
+    }
+  ]
+}

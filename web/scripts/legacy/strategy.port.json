@@ -1,0 +1,13 @@
+{
+  "html": "../../../strategy.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/strategy/page.module.css",
+      "marker": "strategyPage",
+      "region": "*"
+    }
+  ]
+}

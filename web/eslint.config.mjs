@@ -8,10 +8,12 @@ const eslintConfig = defineConfig([
   {
     // Markup ported verbatim from the legacy HTML pages: copy keeps its plain apostrophes, and photos
     // are hot-linked external images styled by the legacy CSS (next/image would change their markup).
-    files: ["app/_home/**/*.tsx", "app/(marketing)/**/*.tsx", "app/(legal)/**/*.tsx"],
+    files: ["app/(site)/**/*.tsx", "app/(sidebar)/**/*.tsx", "app/(standalone)/**/*.tsx"],
     rules: {
       "react/no-unescaped-entities": "off",
       "@next/next/no-img-element": "off",
+      // Links to the homepage are deliberately full page loads (<a href="/">): see lib/fonts/README.md.
+      "@next/next/no-html-link-for-pages": "off",
     },
   },
   // Override default ignores of eslint-config-next.
