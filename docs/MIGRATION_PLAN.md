@@ -274,7 +274,7 @@ Start each lead session with:
 | Phase | Status | Branch / PR | Notes |
 | --- | --- | --- | --- |
 | Step 0 — decisions | Not started | — | |
-| 1 — Foundations + homepage | **In review** | local branch `claude/zen-pare-8b164c` (not pushed) | `web/` scaffolded (Next.js 16.4 App Router, TS strict). Shared foundations built. Homepage matches old `index.html` at 375/768/1440 px (same page heights, 0.005–0.017% pixel diff = image anti-aliasing). See Phase 1 notes below. Awaiting user approval. |
+| 1 — Foundations + homepage | **Done** (approved 2026-11-20) | local branch `claude/zen-pare-8b164c` (not pushed) | `web/` scaffolded (Next.js 16.4 App Router, TS strict). Shared foundations built. Homepage matches old `index.html` at 375/768/1440 px (same page heights, 0.005–0.017% pixel diff = image anti-aliasing). See Phase 1 notes below. |
 | 2 — Simple pages | Not started | | |
 | 3 — Service pages | Not started | | |
 | 4 — Heavy pages | Not started | | |
