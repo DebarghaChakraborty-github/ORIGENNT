@@ -5,6 +5,8 @@ export const site = {
   url: "https://origennt.com",
   whatsappNumber: "919861168291",
   whatsappMessage: "Hi ORIGENNT, I checked your profile and would like to discuss a business requirement.",
+  /** "Apply via Google Form" on /insights. Blank until the real form (or a DB-backed form) exists — decision D9. */
+  diagnosticFormUrl: "" as string,
   socials: {
     linkedin: "https://in.linkedin.com/company/origennt",
     instagram: "https://www.instagram.com/origennt/",

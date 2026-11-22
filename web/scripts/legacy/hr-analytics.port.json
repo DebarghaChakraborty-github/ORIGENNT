@@ -1,0 +1,13 @@
+{
+  "html": "../../../hr-analytics.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/hr-analytics/page.module.css",
+      "marker": "hrAnalyticsPage",
+      "region": "*"
+    }
+  ]
+}

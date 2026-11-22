@@ -1,0 +1,2 @@
+/* gci.html: <style> that the #gci-intelligence-interactions script appended to <head> at runtime (after every head style). */
+.gci-rating{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.gci-rating>span{display:block}.gci-rating b{display:block;font-size:11px}.gci-rating small{display:block;font-size:9px;line-height:1.5;color:var(--muted);margin-top:3px}.gci-rating select{max-width:150px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;font-size:10px;color:#222}

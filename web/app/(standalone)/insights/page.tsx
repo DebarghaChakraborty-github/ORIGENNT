@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { playfairDisplay } from "@/lib/fonts/playfair-display";
 import { dmMono } from "@/lib/fonts/dm-mono";
 import { dmSans } from "@/lib/fonts/dm-sans";
+import { site } from "@/lib/site";
 import s from "./page.module.css";
 import InsightsEffects from "./_components/InsightsEffects";
 
@@ -793,8 +794,10 @@ export default function Page() {
                 <span>Request Execution Diagnostic</span> <span>→</span>
               </a>{" "}
               <a
-                href="https://forms.gle/YOUR_GFORM_ID"
-                target="_blank"
+                // Left blank on purpose (decision D9): the old page had a placeholder Google Form URL.
+                // Fill site.diagnosticFormUrl in lib/site.ts (or point it at a DB-backed form later).
+                href={site.diagnosticFormUrl || undefined}
+                target={site.diagnosticFormUrl ? "_blank" : undefined}
                 className="diag-cta-main"
                 style={{ background: "rgba(255,255,255,.07)", color: "rgba(255,255,255,.7)" }}
               >

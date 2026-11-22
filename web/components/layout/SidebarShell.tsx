@@ -20,7 +20,13 @@ import { legacyRoutes } from "@/lib/routes";
 export type SidebarClasses = "classic" | "compact";
 
 const CLASSNAMES = {
-  classic: { section: "nav-section", label: "nav-section-label", bottom: "sidebar-bottom", bottomLabel: "sidebar-contact-label", bottomInfo: "sidebar-contact-info" },
+  classic: {
+    section: "nav-section",
+    label: "nav-section-label",
+    bottom: "sidebar-bottom",
+    bottomLabel: "sidebar-contact-label",
+    bottomInfo: "sidebar-contact-info",
+  },
   compact: { section: "nav-s", label: "nav-lbl", bottom: "sb-bot", bottomLabel: "sb-lbl", bottomInfo: "sb-info" },
 } as const;
 
@@ -80,15 +86,29 @@ function Arrow() {
 type Props = {
   /** Class-name set the page's CSS uses: "classic" (nav-section…) or "compact" (nav-s…). */
   classes: SidebarClasses;
-  /** Overlay element the page's CSS styles. */
-  overlay: "overlay" | "overlay-m";
+  /** Overlay element the page's CSS styles ("overlay"→#overlay, "overlay-m"→#overlayM, "sb-overlay"→#sbOverlay). */
+  overlay: "overlay" | "overlay-m" | "sb-overlay" | "none";
+  /** false for old pages that had no mobile hamburger (their CSS doesn't hide one, so it would take up space). */
+  hamburger?: boolean;
+  /** Class the page's CSS uses for the open mobile sidebar (most pages "open"; web_digital pages "mobile-open"). */
+  openClass?: string;
+  /** Class added to the hamburger while open (only pages whose CSS styles it, e.g. web_digital: "open"). */
+  hamburgerOpenClass?: string;
   /** href of the menu item to highlight (defaults to none). */
   active?: string;
   /** Page-specific sections some old pages added (shown before "Company"). */
   extraSections?: NavSection[];
 };
 
-export default function SidebarShell({ classes, overlay, active, extraSections = [] }: Props) {
+export default function SidebarShell({
+  classes,
+  overlay,
+  active,
+  extraSections = [],
+  openClass = "open",
+  hamburgerOpenClass,
+  hamburger = true,
+}: Props) {
   const [open, setOpen] = useState(false);
   const cursor = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
@@ -96,7 +116,11 @@ export default function SidebarShell({ classes, overlay, active, extraSections =
 
   // Cursor dot follows the mouse; the ring eases after it (same maths as the old inline script).
   useEffect(() => {
-    let mx = 0, my = 0, rx = 0, ry = 0, frame = 0;
+    let mx = 0,
+      my = 0,
+      rx = 0,
+      ry = 0,
+      frame = 0;
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
@@ -140,13 +164,27 @@ export default function SidebarShell({ classes, overlay, active, extraSections =
     <>
       <div className="cursor" id="cursor" ref={cursor}></div>
       <div className="cursor-ring" id="ring" ref={ring}></div>
-      <button className="hamburger" id="hamburger" type="button" aria-label="Open menu" onClick={() => setOpen((o) => !o)}>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div className={`${overlay}${open ? " show" : ""}`} id={overlay === "overlay" ? "overlay" : "overlayM"} onClick={close}></div>
-      <aside className={`sidebar${open ? " open" : ""}`} id="sidebar">
+      {hamburger && (
+        <button
+          className={`hamburger${open && hamburgerOpenClass ? " " + hamburgerOpenClass : ""}`}
+          id="hamburger"
+          type="button"
+          aria-label="Open menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      )}
+      {overlay !== "none" && (
+        <div
+          className={`${overlay}${open ? " show" : ""}`}
+          id={overlay === "overlay" ? "overlay" : overlay === "overlay-m" ? "overlayM" : "sbOverlay"}
+          onClick={close}
+        ></div>
+      )}
+      <aside className={`sidebar${open ? " " + openClass : ""}`} id="sidebar">
         <div className="sidebar-top">
           {/* Full page load to the homepage: its CSS names fonts these pages self-host (see lib/fonts/README.md). */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -159,7 +197,12 @@ export default function SidebarShell({ classes, overlay, active, extraSections =
             <div className={c.section} key={section.title}>
               <div className={c.label}>{section.title}</div>
               {section.items.map((item) => (
-                <Link key={item.label} href={item.href} className={`nav-link${item.href === active ? " active" : ""}`} onClick={close}>
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`nav-link${item.href === active ? " active" : ""}`}
+                  onClick={close}
+                >
                   {item.label} <Arrow />
                 </Link>
               ))}

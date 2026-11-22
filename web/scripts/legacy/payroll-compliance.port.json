@@ -1,0 +1,13 @@
+{
+  "html": "../../../payroll-compliance.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/payroll-compliance/page.module.css",
+      "marker": "payrollCompliancePage",
+      "region": "*"
+    }
+  ]
+}

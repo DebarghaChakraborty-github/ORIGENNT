@@ -35,15 +35,15 @@ export const legacyRoutes = {
   "campus.html": "/campus",
   "campus-ambassador.html": "/campus-ambassador",
   "growth.html": "/growth",
-  "growth_v2.html": "/growth", // Step 0 pending: which growth page survives
+  "growth_v2.html": "/growth-v2", // D7: every page kept; prune later
   "business-registration.html": "/business-registration",
   "growth-leak-audit.html": "/growth-leak-audit",
   "management-consulting_.html": "/management-consulting",
   "management-consulting.html": "/management-consulting", // never existed; 12 old links pointed here
   "affiliate.html": "/affiliate",
   "contact.html": "/contact",
-  "web_digital_v2.html": "/web-digital",
-  "web_digital.html": "/web-digital", // Step 0 pending
+  "web_digital.html": "/web-digital",
+  "web_digital_v2.html": "/web-digital-v2", // D7: every page kept; prune later
   // Phase 4
   "careers.html": "/careers",
   "origennt_partner_program.html": "/partner-program",

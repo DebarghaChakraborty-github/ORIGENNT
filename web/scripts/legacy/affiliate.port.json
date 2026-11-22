@@ -1,0 +1,18 @@
+{
+  "html": "../../../affiliate.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-preflight.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/affiliate/page.module.css",
+      "marker": "affiliatePage",
+      "region": "*"
+    }
+  ]
+}

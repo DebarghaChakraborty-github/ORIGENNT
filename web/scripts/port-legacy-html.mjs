@@ -83,6 +83,11 @@ function attrs(node, tag) {
     if (name === "href") v = mapHref(v);
     else if (name === "src" || name === "poster" || (name === "data" && tag === "object")) v = mapAsset(v);
     if (BOOL.has(name) && (v === "" || v === name)) { out.push(ATTR[name] ?? key); continue; }
+    // React types these as numbers
+    if (/^(tabIndex|rows|cols|colSpan|rowSpan|maxLength|minLength|size|span|start)$/.test(key) && /^-?\d+$/.test(v.trim())) {
+      out.push(`${key}={${v.trim()}}`);
+      continue;
+    }
     out.push(`${key}=${/["\\\n]/.test(v) || /[{}]/.test(v) ? `{${q(v)}}` : `"${v}"`}`);
   }
   if (tag === "select") {
@@ -176,7 +181,39 @@ if (selectors[0] === "--head") {
   process.exit(0);
 }
 
-for (const sel of selectors) {
+// --children <selector> [--skip "sel1,sel2,…"]: print the children of one element (e.g. body) as sibling JSX,
+// leaving out <script>/<style>/<link>/<noscript> and any child matching a skip selector (shared chrome).
+if (selectors[0] === "--children") {
+  const parent = find(doc, selectors[1]);
+  const skipArg = selectors.indexOf("--skip");
+  const skips = skipArg > -1 ? selectors[skipArg + 1].split(",").map((s) => s.trim()).filter(Boolean) : [];
+  const matchesSkip = (n) => skips.some((sel) => {
+    const m = sel.match(/^([a-z0-9-]*)(?:#([\w-]+))?(?:\.([\w-]+))?(?:\[href="([^"]+)"\])?$/i);
+    if (!m) return false;
+    return (!m[1] || n.tagName === m[1]) &&
+      (!m[2] || n.attrs.some((a) => a.name === "id" && a.value === m[2])) &&
+      (!m[3] || n.attrs.some((a) => a.name === "class" && a.value.split(/\s+/).includes(m[3]))) &&
+      (!m[4] || n.attrs.some((a) => a.name === "href" && a.value === m[4]));
+  });
+  const kids = (parent?.childNodes ?? []).filter(
+    (n) => n.nodeName === "#comment" || (n.tagName && !["script", "style", "link", "noscript", "template"].includes(n.tagName) && !matchesSkip(n)),
+  );
+  const skippedComments = new Set();
+  // drop comments that only label skipped chrome (the comment right before a skipped element)
+  (parent?.childNodes ?? []).forEach((n, i, all) => {
+    if (n.nodeName !== "#comment") return;
+    let j = i + 1;
+    while (all[j] && all[j].nodeName === "#text") j++;
+    if (all[j] && all[j].tagName && (matchesSkip(all[j]) || ["script", "style"].includes(all[j].tagName))) skippedComments.add(n);
+  });
+  for (const n of kids) {
+    if (skippedComments.has(n)) continue;
+    const r = render(n, 0);
+    if (r !== null) console.log(r);
+  }
+}
+
+for (const sel of selectors[0]?.startsWith("--") ? [] : selectors) {
   const n = find(doc, sel);
   if (!n) { console.error("not found:", sel); continue; }
   console.log(`// ── ${sel} ──`);

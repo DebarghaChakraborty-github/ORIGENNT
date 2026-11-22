@@ -1,0 +1,13 @@
+{
+  "html": "../../../internship.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(standalone)/internship/page.module.css",
+      "marker": "internshipPage",
+      "region": "*"
+    }
+  ]
+}

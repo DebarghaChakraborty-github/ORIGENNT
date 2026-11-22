@@ -86,7 +86,7 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd }} />
-      <main id="main" className={s.home}>
+      <main id="main" className={s.home} data-legacy-chrome>
         <Hero />
         <TrustStrip />
         <About />

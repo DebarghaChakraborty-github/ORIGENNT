@@ -1,0 +1,18 @@
+{
+  "html": "../../../contact_us.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-index.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(site)/contact-us/page.module.css",
+      "marker": "contactUsPage",
+      "region": "*"
+    }
+  ]
+}

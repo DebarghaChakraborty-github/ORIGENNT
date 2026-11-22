@@ -36,7 +36,7 @@ Old site for side-by-side comparison: `node scripts/serve-legacy.mjs` → http:/
 
 ## Porting a legacy page
 
-Sidebar pages: `node scripts/scaffold-sidebar-page.mjs <old>.html` does steps 1–2 and lists what's left.
+Sidebar pages: `node scripts/scaffold-page.mjs <old>.html` does steps 1–2 and lists what's left.
 Full agent brief: `docs/migration/PORTING_BRIEF.md`. Record every page in `docs/MIGRATION_LOG.md`.
 
 Manual steps (homepage-style and standalone pages):

@@ -1,0 +1,13 @@
+{
+  "html": "../../../business-registration.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/business-registration/page.module.css",
+      "marker": "businessRegistrationPage",
+      "region": "*"
+    }
+  ]
+}

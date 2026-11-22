@@ -2,7 +2,7 @@
    Re-run the script instead (see the header of the script for how the scoping works). */
 /*  ── style#0 ──  */
 
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {
   --black:#080808;
   --ink:#111111;
   --white:#ffffff;
@@ -23,75 +23,87 @@
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --condensed:"Arial Narrow",Arial,sans-serif; }
 
-:where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)) { box-sizing:border-box; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)) { box-sizing:border-box; }
 
-:where(html:has(.siteFooter)) body :where(:global(.footer)) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) body :where(:global(.footer)) {
   color:var(--ink);
   font-family:var(--sans); }
-:where(html:has(.siteFooter)) :where(:global(.footer)) a,
-:where(html:has(.siteFooter)) a:where(:global(.footer)) { color:inherit; text-decoration:none; }
-:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)) { max-width:100%; display:block; }
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::selection,
-:where(html:has(.siteFooter)) :where(:global(.footer))::selection { background:var(--red); color:white; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) a,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) a:where(:global(.footer)) { color:inherit; text-decoration:none; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)) { max-width:100%; display:block; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::selection,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::selection { background:var(--red); color:white; }
 
-:where(html:has(.siteFooter)) :global(.container) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)) {
   width:min(calc(100% - 48px),var(--max));
   margin-inline:auto;
 }
-:where(html:has(.siteFooter)) :global(.logo) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.logo):where(:global(.footer)) {
   display:flex;
   align-items:center;
   min-width:190px;
 }
-:where(html:has(.siteFooter)) :global(.brand-logo) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.brand-logo):where(:global(.footer)) {
   width:190px;
   height:auto;
   display:block;
   transition:filter .35s ease,opacity .25s ease,transform .25s ease;
 }
-:where(html:has(.siteFooter)) :global(.footer) :global(.brand-logo) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer):where(:global(.footer)) :global(.brand-logo) {
   width:205px;
   filter:brightness(0) invert(1);
 }
 @media (max-width:850px) {
-  :where(html:has(.siteFooter)) :global(.brand-logo) { width:170px; }
-  :where(html:has(.siteFooter)) :global(.footer) :global(.brand-logo) { width:185px; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.brand-logo):where(:global(.footer)) { width:170px; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer):where(:global(.footer)) :global(.brand-logo) { width:185px; }
 }
 
-:where(html:has(.siteFooter)) :global(.footer) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer):where(:global(.footer)) {
   background:#050505;
   color:white;
   padding:55px 0 25px;
 }
-:where(html:has(.siteFooter)) :global(.footer-grid) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-grid),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-grid):where(:global(.footer)) {
   display:grid;
   grid-template-columns:1.5fr 1fr 1fr 1fr;
   gap:40px;
   padding-bottom:45px;
   border-bottom:1px solid rgba(255,255,255,.12);
 }
-:where(html:has(.siteFooter)) :global(.footer) h4 {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer) h4,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer):where(:global(.footer)) h4 {
   margin:0 0 15px;
   font-size:10px;
   letter-spacing:.13em;
   text-transform:uppercase;
   color:rgba(255,255,255,.45);
 }
-:where(html:has(.siteFooter)) :global(.footer) a {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer) a,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer):where(:global(.footer)) a {
   display:block;
   padding:5px 0;
   font-size:11px;
   color:rgba(255,255,255,.74);
 }
-:where(html:has(.siteFooter)) :global(.footer-brand) p {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-brand) p,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-brand):where(:global(.footer)) p {
   color:rgba(255,255,255,.48);
   max-width:360px;
   font-size:11px;
   line-height:1.6;
 }
-:where(html:has(.siteFooter)) :global(.footer-bottom) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-bottom),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-bottom):where(:global(.footer)) {
   display:flex;
   justify-content:space-between;
   gap:20px;
@@ -99,8 +111,10 @@
   color:rgba(255,255,255,.38);
   font-size:9px;
 }
-:where(html:has(.siteFooter)) :global(.socials) { display:flex; gap:10px; }
-:where(html:has(.siteFooter)) :global(.socials) a {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.socials),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.socials):where(:global(.footer)) { display:flex; gap:10px; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.socials) a,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.socials):where(:global(.footer)) a {
   width:35px;
   height:35px;
   border:1px solid rgba(255,255,255,.16);
@@ -111,122 +125,147 @@
 }
 
 @media (max-width:1100px) {
-  :where(html:has(.siteFooter)) :global(.logo) { min-width:180px; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.logo):where(:global(.footer)) { min-width:180px; }
 }
 @media (max-width:850px) {
-  :where(html:has(.siteFooter)) :global(.container) { width:min(calc(100% - 30px),var(--max)); }
-  :where(html:has(.siteFooter)) :global(.logo) { min-width:auto; }
-  :where(html:has(.siteFooter)) :global(.footer-grid) { grid-template-columns:1fr 1fr; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)) { width:min(calc(100% - 30px),var(--max)); }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.logo):where(:global(.footer)) { min-width:auto; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-grid),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-grid):where(:global(.footer)) { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:520px) {
-  :where(html:has(.siteFooter)) :global(.footer-grid) { grid-template-columns:1fr; }
-  :where(html:has(.siteFooter)) :global(.footer-bottom) { flex-direction:column; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-grid),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-grid):where(:global(.footer)) { grid-template-columns:1fr; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-bottom),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-bottom):where(:global(.footer)) { flex-direction:column; }
 }
 @media (prefers-reduced-motion:reduce) {
-  :where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) *::before,
-:where(html:has(.siteFooter)) *:where(:global(.footer))::before,
-:where(html:has(.siteFooter)) :where(:global(.footer)) *::after,
-:where(html:has(.siteFooter)) *:where(:global(.footer))::after {
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer))::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer))::after {
     animation-duration:.001ms !important;
     animation-iteration-count:1 !important;
     transition-duration:.001ms !important;
   }
 }
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {
   --tile-gap:16px;
   --tile-radius:22px; }
 /*  ── origennt-final-art-direction ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-red:#7A0E23;--orx-ver:#B21E35;--orx-ink:#0a0a0a;--orx-paper:#f3f1ed;--orx-white:#fbfaf7;--orx-line:rgba(10,10,10,.12);--orx-shadow:14px 14px 34px rgba(18,18,18,.075),-10px -10px 28px rgba(255,255,255,.88); }
-:where(html:has(.siteFooter)) body :where(:global(.footer)) {color:var(--orx-ink); }
-:where(html:has(.siteFooter)) :where(:global(.footer)) footer,
-:where(html:has(.siteFooter)) footer:where(:global(.footer)){border-top:1px solid rgba(255,255,255,.12)}
-@media(prefers-reduced-motion:reduce){:where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) *:before,
-:where(html:has(.siteFooter)) *:where(:global(.footer)):before,
-:where(html:has(.siteFooter)) :where(:global(.footer)) *:after,
-:where(html:has(.siteFooter)) *:where(:global(.footer)):after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-red:#7A0E23;--orx-ver:#B21E35;--orx-ink:#0a0a0a;--orx-paper:#f3f1ed;--orx-white:#fbfaf7;--orx-line:rgba(10,10,10,.12);--orx-shadow:14px 14px 34px rgba(18,18,18,.075),-10px -10px 28px rgba(255,255,255,.88); }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) body :where(:global(.footer)) {color:var(--orx-ink); }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) footer,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) footer:where(:global(.footer)){border-top:1px solid rgba(255,255,255,.12)}
+@media(prefers-reduced-motion:reduce){:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *:before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)):before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *:after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)):after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 /*  ── orx-final-responsive-bloom ──  */
-:where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) *::before,
-:where(html:has(.siteFooter)) *:where(:global(.footer))::before,
-:where(html:has(.siteFooter)) :where(:global(.footer)) *::after,
-:where(html:has(.siteFooter)) *:where(:global(.footer))::after{box-sizing:border-box}
-:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)){display:block;max-width:100%}
-:where(html:has(.siteFooter)) :where(:global(.footer)) a,
-:where(html:has(.siteFooter)) a:where(:global(.footer)){touch-action:manipulation}
-:where(html:has(.siteFooter)) :global(.container){width:min(1180px,calc(100% - 48px));margin-inline:auto}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer))::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer))::after{box-sizing:border-box}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)){display:block;max-width:100%}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) a,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) a:where(:global(.footer)){touch-action:manipulation}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:min(1180px,calc(100% - 48px));margin-inline:auto}
 @media(max-width:1180px){
-  :where(html:has(.siteFooter)) :global(.logo){min-width:170px}:where(html:has(.siteFooter)) :global(.brand-logo){width:170px}
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.logo):where(:global(.footer)){min-width:170px}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.brand-logo):where(:global(.footer)){width:170px}
 }
 @media(max-width:1050px){
-  :where(html:has(.siteFooter)) :global(.logo){min-width:0}:where(html:has(.siteFooter)) :global(.brand-logo){width:165px}
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.logo):where(:global(.footer)){min-width:0}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.brand-logo):where(:global(.footer)){width:165px}
 }
-:where(html:has(.siteFooter)) :global(.footer-grid){min-width:0}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.footer-grid),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.footer-grid):where(:global(.footer)){min-width:0}
 @media(max-width:1050px){
-  :where(html:has(.siteFooter)) :global(.container){width:min(100% - 40px,900px)}
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:min(100% - 40px,900px)}
 }
 @media(max-width:700px){
-  :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 30px)}
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 30px)}
 }
 @media(max-width:480px){
-  :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 24px)}:where(html:has(.siteFooter)) :global(.brand-logo){width:145px}
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 24px)}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.brand-logo),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.brand-logo):where(:global(.footer)){width:145px}
 }
 /*  ── orx-art-direction-v3 ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-max:1180px;--orx-gap:20px; }
-:where(html:has(.siteFooter)) :global(.container){width:min(var(--orx-max),calc(100% - 56px));margin-inline:auto}
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-max:1180px;--orx-gap:20px; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:min(var(--orx-max),calc(100% - 56px));margin-inline:auto}
 @media(max-width:1050px){
- :where(html:has(.siteFooter)) :global(.container){width:min(var(--orx-max),calc(100% - 42px))}
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:min(var(--orx-max),calc(100% - 42px))}
 }
 @media(max-width:720px){
- :where(html:has(.siteFooter)) :global(.container){width:min(var(--orx-max),calc(100% - 30px))}
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:min(var(--orx-max),calc(100% - 30px))}
 }
 @media(max-width:480px){
- :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 24px)}
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 24px)}
 }
 /*  ── orx-cursor-css ──  */
 @media (pointer:fine){
-  html:global(.orx-cursor-ready):where(:has(.siteFooter)) :where(:global(.footer)) a,
-html:global(.orx-cursor-ready):where(:has(.siteFooter)) a:where(:global(.footer)){cursor:none!important}
-  html:global(.orx-cursor-ready):where(:has(.siteFooter)) :where(:global(.footer)) {cursor:none!important; }
+  html:global(.orx-cursor-ready):where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) a,
+html:global(.orx-cursor-ready):where(:has(.siteFooter):not(:has([data-legacy-chrome]))) a:where(:global(.footer)){cursor:none!important}
+  html:global(.orx-cursor-ready):where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {cursor:none!important; }
 }
 /*  ── origennt-3x2-viewport-layout-fix ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(12px,1.35vw,30px); }
-:where(html:has(.siteFooter)) :global(.container){width:calc(100% - (var(--orx-fluid-gutter)*2))!important;max-width:2040px!important;margin-left:auto!important;margin-right:auto!important}
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(12px,1.35vw,30px); }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - (var(--orx-fluid-gutter)*2))!important;max-width:2040px!important;margin-left:auto!important;margin-right:auto!important}
 @media (min-width:1600px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(24px,1.4vw,34px); }
- :where(html:has(.siteFooter)) :global(.container){max-width:2040px!important;width:calc(100% - (var(--orx-fluid-gutter)*2))!important}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(24px,1.4vw,34px); }
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:2040px!important;width:calc(100% - (var(--orx-fluid-gutter)*2))!important}
 }
 @media (min-width:761px) and (max-width:1599px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(16px,1.8vw,28px); }
- :where(html:has(.siteFooter)) :global(.container){max-width:none!important;width:calc(100% - (var(--orx-fluid-gutter)*2))!important}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(16px,1.8vw,28px); }
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:none!important;width:calc(100% - (var(--orx-fluid-gutter)*2))!important}
 }
 @media (max-width:760px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:14px; }
- :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 28px)!important;max-width:none!important}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:14px; }
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 28px)!important;max-width:none!important}
 }
 @media (max-width:420px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:11px; }
- :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 22px)!important}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:11px; }
+ :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 22px)!important}
 }
-:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)){max-width:100%}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)){max-width:100%}
 /*  ── origennt-glass-emboss-refinement ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {
   --orx-glass-surface:rgba(255,255,255,.62);
   --orx-glass-edge:rgba(255,255,255,.72);
   --orx-emboss-light:rgba(255,255,255,.78);
   --orx-emboss-shadow:rgba(22,18,20,.075); }
 /*  ── origennt-final-brand-colour-correction ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {
   --red:#C91425;
   --red-deep:#9D0D1C;
   --red-soft:rgba(201,20,37,.09);
@@ -236,113 +275,131 @@ html:global(.orx-cursor-ready):where(:has(.siteFooter)) a:where(:global(.footer)
   --orx-glass-edge:rgba(122,14,35,.16);
   --orx-emboss-light:rgba(255,255,255,.78);
   --orx-emboss-shadow:rgba(70,10,24,.10); }
-:where(html:has(.siteFooter)) :where(:global(.footer)) a:focus-visible,
-:where(html:has(.siteFooter)) a:focus-visible:where(:global(.footer)){outline:3px solid #C91425!important;outline-offset:3px}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) a:focus-visible,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) a:focus-visible:where(:global(.footer)){outline:3px solid #C91425!important;outline-offset:3px}
 /*  ── tailwind-cdn-index.css ──  */
-:where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::before,
-:where(html:has(.siteFooter)) :where(:global(.footer))::before,
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::after,
-:where(html:has(.siteFooter)) :where(:global(.footer))::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }:where(html:has(.siteFooter)) :where(:global(.footer)) ::backdrop,
-:where(html:has(.siteFooter)) :where(:global(.footer))::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }:where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::after,
-:where(html:has(.siteFooter)) :where(:global(.footer))::after,
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::before,
-:where(html:has(.siteFooter)) :where(:global(.footer))::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:where(html:has(.siteFooter)) :where(:global(.footer)) ::after,
-:where(html:has(.siteFooter)) :where(:global(.footer))::after,
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::before,
-:where(html:has(.siteFooter)) :where(:global(.footer))::before{--tw-content:''}html:where(:has(.siteFooter)) :where(:global(.footer)) {line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent; }:where(html:has(.siteFooter)) body :where(:global(.footer)) {line-height:inherit; }:where(html:has(.siteFooter)) :where(:global(.footer)) h4,
-:where(html:has(.siteFooter)) h4:where(:global(.footer)){font-size:inherit;font-weight:inherit}:where(html:has(.siteFooter)) :where(:global(.footer)) a,
-:where(html:has(.siteFooter)) a:where(:global(.footer)){color:inherit;text-decoration:inherit}:where(html:has(.siteFooter)) :where(:global(.footer)) :-moz-focusring,
-:where(html:has(.siteFooter)) :-moz-focusring:where(:global(.footer)){outline:auto}:where(html:has(.siteFooter)) :where(:global(.footer)) :-moz-ui-invalid,
-:where(html:has(.siteFooter)) :-moz-ui-invalid:where(:global(.footer)){box-shadow:none}:where(html:has(.siteFooter)) :where(:global(.footer)) ::-webkit-inner-spin-button,
-:where(html:has(.siteFooter)) :where(:global(.footer))::-webkit-inner-spin-button,
-:where(html:has(.siteFooter)) :where(:global(.footer)) ::-webkit-outer-spin-button,
-:where(html:has(.siteFooter)) :where(:global(.footer))::-webkit-outer-spin-button{height:auto}:where(html:has(.siteFooter)) :where(:global(.footer)) [type=search],
-:where(html:has(.siteFooter)) [type=search]:where(:global(.footer)){-webkit-appearance:textfield;outline-offset:-2px}:where(html:has(.siteFooter)) :where(:global(.footer)) ::-webkit-search-decoration,
-:where(html:has(.siteFooter)) :where(:global(.footer))::-webkit-search-decoration{-webkit-appearance:none}:where(html:has(.siteFooter)) :where(:global(.footer)) ::-webkit-file-upload-button,
-:where(html:has(.siteFooter)) :where(:global(.footer))::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}:where(html:has(.siteFooter)) :where(:global(.footer)) h4,
-:where(html:has(.siteFooter)) h4:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) p,
-:where(html:has(.siteFooter)) p:where(:global(.footer)){margin:0}:where(html:has(.siteFooter)) :where(:global(.footer)) [role=button],
-:where(html:has(.siteFooter)) [role=button]:where(:global(.footer)){cursor:pointer}:where(html:has(.siteFooter)) :where(:global(.footer)) :disabled,
-:where(html:has(.siteFooter)) :disabled:where(:global(.footer)){cursor:default}:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)){display:block;vertical-align:middle}:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)){max-width:100%;height:auto}:where(html:has(.siteFooter)) :where(:global(.footer)) [hidden]:where(:not([hidden=until-found])),
-:where(html:has(.siteFooter)) [hidden]:where(:not([hidden=until-found])):where(:global(.footer)){display:none}:where(html:has(.siteFooter)) :global(.container){width:100%}@media (min-width: 640px){:where(html:has(.siteFooter)) :global(.container){max-width:640px}}@media (min-width: 768px){:where(html:has(.siteFooter)) :global(.container){max-width:768px}}@media (min-width: 1024px){:where(html:has(.siteFooter)) :global(.container){max-width:1024px}}@media (min-width: 1280px){:where(html:has(.siteFooter)) :global(.container){max-width:1280px}}@media (min-width: 1536px){:where(html:has(.siteFooter)) :global(.container){max-width:1536px}}:where(html:has(.siteFooter)) :where(:global(.footer)) :global(.visible),
-:where(html:has(.siteFooter)) :global(.visible):where(:global(.footer)){visibility:visible}/*  ── origennt-responsive-experience-layer ──  */:root:where(:has(.siteFooter)) :where(:global(.footer)) {
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::backdrop,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::before{--tw-content:''}html:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) body :where(:global(.footer)) {line-height:inherit; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) h4,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) h4:where(:global(.footer)){font-size:inherit;font-weight:inherit}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) a,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) a:where(:global(.footer)){color:inherit;text-decoration:inherit}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :-moz-focusring,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :-moz-focusring:where(:global(.footer)){outline:auto}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :-moz-ui-invalid,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :-moz-ui-invalid:where(:global(.footer)){box-shadow:none}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::-webkit-inner-spin-button,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::-webkit-inner-spin-button,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::-webkit-outer-spin-button,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::-webkit-outer-spin-button{height:auto}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) [type=search],
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) [type=search]:where(:global(.footer)){-webkit-appearance:textfield;outline-offset:-2px}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::-webkit-search-decoration,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::-webkit-search-decoration{-webkit-appearance:none}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) ::-webkit-file-upload-button,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer))::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) h4,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) h4:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) p,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) p:where(:global(.footer)){margin:0}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) [role=button],
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) [role=button]:where(:global(.footer)){cursor:pointer}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :disabled,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :disabled:where(:global(.footer)){cursor:default}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)){display:block;vertical-align:middle}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)){max-width:100%;height:auto}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) [hidden]:where(:not([hidden=until-found])),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) [hidden]:where(:not([hidden=until-found])):where(:global(.footer)){display:none}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:100%}@media (min-width: 640px){:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:640px}}@media (min-width: 768px){:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:768px}}@media (min-width: 1024px){:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:1024px}}@media (min-width: 1280px){:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:1280px}}@media (min-width: 1536px){:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:1536px}}:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.visible),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.visible):where(:global(.footer)){visibility:visible}/*  ── origennt-responsive-experience-layer ──  */:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {
   --orx-fluid-gutter:clamp(18px,4.2vw,76px);
   --orx-fluid-space:clamp(28px,5.2vw,88px);
   --orx-glass:rgba(255,255,255,.68);
   --orx-glass-border:rgba(255,255,255,.48);
-  --orx-focus:0 0 0 3px rgba(201,20,37,.22); }html:where(:has(.siteFooter)) :where(:global(.footer)) {font-size:clamp(14px,.35vw + 12px,18px);-webkit-text-size-adjust:100%; }:where(html:has(.siteFooter)) body :where(:global(.footer)) {font-size:1rem;line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased; }
-:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)){max-width:100%;}
-:where(html:has(.siteFooter)) :global(.container){width:min(calc(100% - (var(--orx-fluid-gutter)*2)), 1480px)!important;max-width:1480px;margin-inline:auto;}
-:where(html:has(.siteFooter)) :where(:global(.footer)) p,
-:where(html:has(.siteFooter)) p:where(:global(.footer)){font-size:clamp(.92rem,1vw,1.08rem);line-height:1.75;}
-:where(html:has(.siteFooter)) :where(:global(.footer)) a,
-:where(html:has(.siteFooter)) a:where(:global(.footer)){touch-action:manipulation;}
-:where(html:has(.siteFooter)) :where(:global(.footer)) :where(a,button,input,select,textarea,[tabindex]):focus-visible,
-:where(html:has(.siteFooter)) :where(a,button,input,select,textarea,[tabindex]):focus-visible:where(:global(.footer)){outline:2px solid var(--red,#c91425);outline-offset:4px;box-shadow:var(--orx-focus);}
-:where(html:has(.siteFooter)) :where(:global(.footer)) img,
-:where(html:has(.siteFooter)) img:where(:global(.footer)){height:auto;object-fit:cover;}
-:where(html:has(.siteFooter)) :where(:global(.profile-card),:global(.orx-question),:global(.orx-map-node),button,:global(.btn),:global(.navcta)){min-height:44px;}
+  --orx-focus:0 0 0 3px rgba(201,20,37,.22); }html:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {font-size:clamp(14px,.35vw + 12px,18px);-webkit-text-size-adjust:100%; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) body :where(:global(.footer)) {font-size:1rem;line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)){max-width:100%;}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:min(calc(100% - (var(--orx-fluid-gutter)*2)), 1480px)!important;max-width:1480px;margin-inline:auto;}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) p,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) p:where(:global(.footer)){font-size:clamp(.92rem,1vw,1.08rem);line-height:1.75;}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) a,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) a:where(:global(.footer)){touch-action:manipulation;}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :where(a,button,input,select,textarea,[tabindex]):focus-visible,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(a,button,input,select,textarea,[tabindex]):focus-visible:where(:global(.footer)){outline:2px solid var(--red,#c91425);outline-offset:4px;box-shadow:var(--orx-focus);}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) img,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) img:where(:global(.footer)){height:auto;object-fit:cover;}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :where(:global(.profile-card),:global(.orx-question),:global(.orx-map-node),button,:global(.btn),:global(.navcta)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.profile-card),:global(.orx-question),:global(.orx-map-node),button,:global(.btn),:global(.navcta)):where(:global(.footer)){min-height:44px;}
 @media (min-width:1600px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(64px,5vw,112px); }
-  :where(html:has(.siteFooter)) :global(.container){max-width:1560px!important;}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(64px,5vw,112px); }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:1560px!important;}
 }
 @media (max-width:1100px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(22px,3.5vw,42px); }
-  :where(html:has(.siteFooter)) :global(.container){width:calc(100% - (var(--orx-fluid-gutter)*2))!important;}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(22px,3.5vw,42px); }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - (var(--orx-fluid-gutter)*2))!important;}
 }
 @media (max-width:760px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:20px;--orx-fluid-space:48px; }
-  :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 40px)!important;}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:20px;--orx-fluid-space:48px; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 40px)!important;}
 }
 @media (max-width:520px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:16px; }
-  :where(html:has(.siteFooter)) :global(.container){width:calc(100% - 32px)!important;}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:16px; }
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 32px)!important;}
 }
 @media (prefers-reduced-motion:reduce){
-  :where(html:has(.siteFooter)) :where(:global(.footer)) *,
-:where(html:has(.siteFooter)) *:where(:global(.footer)),
-:where(html:has(.siteFooter)) :where(:global(.footer)) *::before,
-:where(html:has(.siteFooter)) *:where(:global(.footer))::before,
-:where(html:has(.siteFooter)) :where(:global(.footer)) *::after,
-:where(html:has(.siteFooter)) *:where(:global(.footer))::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  :where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer)),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer))::before,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) *::after,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) *:where(:global(.footer))::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
 }
 /*  ── origennt-viewport-gutter-correction ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(12px,2.15vw,38px)!important; }
-:where(html:has(.siteFooter)) :global(.container){width:calc(100% - (var(--orx-fluid-gutter)*2))!important;max-width:1680px!important;margin-left:auto!important;margin-right:auto!important;}
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(12px,2.15vw,38px)!important; }
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - (var(--orx-fluid-gutter)*2))!important;max-width:1680px!important;margin-left:auto!important;margin-right:auto!important;}
 @media(min-width:1600px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(28px,2.5vw,52px)!important; }:where(html:has(.siteFooter)) :global(.container){max-width:1720px!important}}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(28px,2.5vw,52px)!important; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){max-width:1720px!important}}
 @media(max-width:1100px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:clamp(16px,2.4vw,26px)!important; }:where(html:has(.siteFooter)) :global(.container){width:calc(100% - (var(--orx-fluid-gutter)*2))!important}}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:clamp(16px,2.4vw,26px)!important; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - (var(--orx-fluid-gutter)*2))!important}}
 @media(max-width:760px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:16px!important; }:where(html:has(.siteFooter)) :global(.container){width:calc(100% - 32px)!important;max-width:none!important}}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:16px!important; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 32px)!important;max-width:none!important}}
 @media(max-width:520px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:12px!important; }:where(html:has(.siteFooter)) :global(.container){width:calc(100% - 24px)!important;max-width:none!important}}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:12px!important; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 24px)!important;max-width:none!important}}
 @media(max-width:360px){
 
-  :root:where(:has(.siteFooter)) :where(:global(.footer)) {--orx-fluid-gutter:10px!important; }:where(html:has(.siteFooter)) :global(.container){width:calc(100% - 20px)!important}}
+  :root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {--orx-fluid-gutter:10px!important; }:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :global(.container),
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :global(.container):where(:global(.footer)){width:calc(100% - 20px)!important}}
 /*  ── origennt-brand-glass-final ──  */
-:root:where(:has(.siteFooter)) :where(:global(.footer)) {
+:root:where(:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) {
   --orx-brand-red:#c91425;
   --orx-brand-red-deep:#8f0c1b;
   --orx-brand-red-wash:rgba(201,20,37,.09);
   --orx-liquid-surface:rgba(255,255,255,.70);
   --orx-liquid-edge:rgba(255,255,255,.78);
   --orx-liquid-shadow:0 12px 34px rgba(22,15,16,.09), inset 0 1px 0 rgba(255,255,255,.82); }
-:where(html:has(.siteFooter)) :where(:global(.footer)) :where(a,button,input,select,textarea,[tabindex]):focus-visible,
-:where(html:has(.siteFooter)) :where(a,button,input,select,textarea,[tabindex]):focus-visible:where(:global(.footer)){outline-color:#c91425!important;box-shadow:0 0 0 3px rgba(201,20,37,.18)!important;}
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(:global(.footer)) :where(a,button,input,select,textarea,[tabindex]):focus-visible,
+:where(html:has(.siteFooter):not(:has([data-legacy-chrome]))) :where(a,button,input,select,textarea,[tabindex]):focus-visible:where(:global(.footer)){outline-color:#c91425!important;box-shadow:0 0 0 3px rgba(201,20,37,.18)!important;}

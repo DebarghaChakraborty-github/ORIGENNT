@@ -1,0 +1,13 @@
+{
+  "html": "../../../campus.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/campus/page.module.css",
+      "marker": "campusPage",
+      "region": "*"
+    }
+  ]
+}

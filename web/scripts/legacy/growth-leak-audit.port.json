@@ -1,0 +1,13 @@
+{
+  "html": "../../../growth-leak-audit.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/growth-leak-audit/page.module.css",
+      "marker": "growthLeakAuditPage",
+      "region": "*"
+    }
+  ]
+}

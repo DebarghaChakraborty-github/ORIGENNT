@@ -1,0 +1,13 @@
+{
+  "html": "../../../audit-solutions.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/audit-solutions/page.module.css",
+      "marker": "auditSolutionsPage",
+      "region": "*"
+    }
+  ]
+}

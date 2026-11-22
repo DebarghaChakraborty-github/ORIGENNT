@@ -1,0 +1,13 @@
+{
+  "html": "../../../careers.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(site)/careers/page.module.css",
+      "marker": "careersPage",
+      "region": "*"
+    }
+  ]
+}

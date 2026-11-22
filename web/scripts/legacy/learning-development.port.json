@@ -1,0 +1,13 @@
+{
+  "html": "../../../learning-development.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/learning-development/page.module.css",
+      "marker": "learningDevelopmentPage",
+      "region": "*"
+    }
+  ]
+}

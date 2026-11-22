@@ -1,0 +1,3 @@
+// JSON-LD of the old web_digital.html, word for word.
+export const jsonLd = String.raw`{"@context":"https://schema.org","@type":"ProfessionalService","name":"ORIGENNT Web & Digital Services","url":"https://origennt.com/web-digital-services","logo":"https://origennt.com/favicon.png","description":"Premium web design, e-commerce development and AI automation for businesses across India and internationally.","areaServed":["IN","GB","US","AE","SG","AU","CA"],"priceRange":"₹₹₹","address":{"@type":"PostalAddress","addressLocality":"Bhubaneswar","addressRegion":"Odisha","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"origennt@gmail.com"},"sameAs":["https://www.linkedin.com/company/origennt","https://www.instagram.com/origennt"]}
+`;

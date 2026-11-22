@@ -1,0 +1,18 @@
+{
+  "html": "../../../enquiry.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-index.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(site)/enquiry/page.module.css",
+      "marker": "enquiryPage",
+      "region": "*"
+    }
+  ]
+}

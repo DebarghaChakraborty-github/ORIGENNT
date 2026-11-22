@@ -275,11 +275,11 @@ Start each lead session with:
 
 | Phase | Status | Branch / PR | Notes |
 | --- | --- | --- | --- |
-| Step 0 — decisions | Partly answered | — | Answered 2026-11-20: keep sidebar nav, keep both insights pages, clean URLs (MIGRATION_LOG §2). Still open: growth/web_digital/contact duplicates, unlinked pages, sub-apps, sitemap |
+| Step 0 — decisions | Mostly answered | — | 2026-11-20/21: keep sidebar nav, keep all pages (duplicates too), clean URLs, Razorpay as deployed, insights form blank (MIGRATION_LOG §2). Open: sub-apps (Phase 5), sitemap (Phase 6) |
 | 1 — Foundations + homepage | **Done** (approved 2026-11-20) | local branch `claude/zen-pare-8b164c` (not pushed) | `web/` scaffolded (Next.js 16.4 App Router, TS strict). Shared foundations built. Homepage matches old `index.html` at 375/768/1440 px (same page heights, 0.005–0.017% pixel diff = image anti-aliasing). See Phase 1 notes below. |
 | 2 — Simple pages | **Done** (approved 2026-11-21) | local branch `claude/zen-pare-8b164c` (not pushed) | 10 pages migrated (about, services, strategy, our-approach, organizational-design, privacy-policy, terms-of-use, insights, insight, what-is-management-consulting). All match the old pages at 375/768/1440 px (identical heights; ≤0.09% pixels, explained in MIGRATION_LOG §5). Decisions D2–D6 in MIGRATION_LOG §2. |
-| 3 — Service pages | Not started | | |
-| 4 — Heavy pages | Not started | | |
+| 3 — Service pages | **In review** | local branch `claude/zen-pare-8b164c` (not pushed) | All 20 pages migrated (incl. duplicates kept per D7). See MIGRATION_LOG §5 "Phases 3 + 4". |
+| 4 — Heavy pages | **In review** | local branch `claude/zen-pare-8b164c` (not pushed) | All 8 pages migrated. Every old page now has a route (39 + Search Console file). See MIGRATION_LOG §5. |
 | 5 — Sub-apps | Not started | | |
 | 6 — Cutover | Not started | | |
 

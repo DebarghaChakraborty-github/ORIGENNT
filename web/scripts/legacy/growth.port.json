@@ -1,0 +1,13 @@
+{
+  "html": "../../../growth.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/growth/page.module.css",
+      "marker": "growthPage",
+      "region": "*"
+    }
+  ]
+}

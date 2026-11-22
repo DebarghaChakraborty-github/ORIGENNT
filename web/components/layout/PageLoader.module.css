@@ -68,29 +68,56 @@
 :where(html:has(.pageLoader)) img:where(:global(#orx-page-loader)){display:block;max-width:100%}
 /*  ── orx-art-direction-v3 ──  */
 :root:where(:has(.pageLoader)) :where(:global(#orx-page-loader)) {--orx-max:1180px;--orx-gap:20px; }
-:where(html:has(.pageLoader)) :global(#orx-page-loader){position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#f7f6f2;color:#171416;opacity:1;visibility:visible;transition:opacity .65s cubic-bezier(.22,1,.36,1),visibility 0s linear .65s}
-:where(html:has(.pageLoader)) :global(#orx-page-loader):before{content:"";position:absolute;inset:22px;border:1px solid rgba(104,19,38,.12);pointer-events:none}
-:where(html:has(.pageLoader)) :global(#orx-page-loader):after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#681326,#c62c3d,#d8b36b);transform-origin:left;animation:orxLoaderTopline 2.1s cubic-bezier(.2,.7,.2,1) both}
-:where(html:has(.pageLoader)) :global(#orx-page-loader):global(.is-hidden){opacity:0;visibility:hidden;pointer-events:none}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-inner){position:relative;z-index:1;width:min(84vw,390px);display:flex;flex-direction:column;align-items:center;text-align:center}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-seal-wrap){position:relative;width:clamp(118px,17vw,176px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:27px}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-seal-wrap):before{content:"";position:absolute;inset:-12px;border:1px solid rgba(104,19,38,.18);border-radius:50%;animation:orxLoaderPulse 2.4s ease-in-out infinite}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-seal-wrap):after{content:"";position:absolute;inset:-19px;border:1px solid transparent;border-top-color:#681326;border-right-color:rgba(104,19,38,.22);border-radius:50%;animation:orxLoaderSpin 3.8s linear infinite}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) img{width:100%;height:100%;object-fit:contain;display:block;animation:orxLoaderBreath 2.4s ease-in-out infinite}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-eyebrow){font:700 9px/1.4 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8b2639;margin-bottom:12px}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-wordmark){font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,3.5vw,31px);font-weight:600;line-height:1.1;letter-spacing:.025em;color:#171416}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-subline){margin-top:10px;font:500 9px/1.6 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#65605e}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-status){margin-top:32px;min-height:14px;color:#6d6664;font:600 8px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-bar){width:min(210px,56vw);height:2px;margin-top:12px;background:#e2dcd7;overflow:hidden}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-bar) i{display:block;width:38%;height:100%;background:#681326;animation:orxLoaderBar 1.35s cubic-bezier(.4,0,.2,1) infinite}
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-foot){position:absolute;bottom:calc(22px + 16px);left:0;right:0;text-align:center;font:600 7px/1.4 Arial,sans-serif;letter-spacing:.22em;color:#8a8380;text-transform:uppercase}
-@media(max-width:520px){:where(html:has(.pageLoader)) :global(#orx-page-loader):before{inset:12px}:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-inner){width:84vw}:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-seal-wrap){width:126px}:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-foot){bottom:26px;font-size:6px}}
-@media(prefers-reduced-motion:reduce){:where(html:has(.pageLoader)) :global(#orx-page-loader):after,
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-seal-wrap):before,
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-seal-wrap):after,
-:where(html:has(.pageLoader)) :global(#orx-page-loader) img,
-:where(html:has(.pageLoader)) :global(#orx-page-loader) :global(.loader-bar) i{animation:none}:where(html:has(.pageLoader)) :global(#orx-page-loader),
-:where(html:has(.pageLoader)) :global(#orx-page-loader):global(.is-hidden){transition:none}}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)){position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#f7f6f2;color:#171416;opacity:1;visibility:visible;transition:opacity .65s cubic-bezier(.22,1,.36,1),visibility 0s linear .65s}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader):before,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)):before{content:"";position:absolute;inset:22px;border:1px solid rgba(104,19,38,.12);pointer-events:none}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader):after,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)):after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#681326,#c62c3d,#d8b36b);transform-origin:left;animation:orxLoaderTopline 2.1s cubic-bezier(.2,.7,.2,1) both}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader):global(.is-hidden),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):global(.is-hidden):where(:global(#orx-page-loader)){opacity:0;visibility:hidden;pointer-events:none}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-inner),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-inner){position:relative;z-index:1;width:min(84vw,390px);display:flex;flex-direction:column;align-items:center;text-align:center}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-seal-wrap),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-seal-wrap){position:relative;width:clamp(118px,17vw,176px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:27px}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-seal-wrap):before,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-seal-wrap):before{content:"";position:absolute;inset:-12px;border:1px solid rgba(104,19,38,.18);border-radius:50%;animation:orxLoaderPulse 2.4s ease-in-out infinite}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-seal-wrap):after,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-seal-wrap):after{content:"";position:absolute;inset:-19px;border:1px solid transparent;border-top-color:#681326;border-right-color:rgba(104,19,38,.22);border-radius:50%;animation:orxLoaderSpin 3.8s linear infinite}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) img,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) img{width:100%;height:100%;object-fit:contain;display:block;animation:orxLoaderBreath 2.4s ease-in-out infinite}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-eyebrow),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-eyebrow){font:700 9px/1.4 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8b2639;margin-bottom:12px}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-wordmark),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-wordmark){font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,3.5vw,31px);font-weight:600;line-height:1.1;letter-spacing:.025em;color:#171416}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-subline),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-subline){margin-top:10px;font:500 9px/1.6 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#65605e}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-status),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-status){margin-top:32px;min-height:14px;color:#6d6664;font:600 8px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-bar),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-bar){width:min(210px,56vw);height:2px;margin-top:12px;background:#e2dcd7;overflow:hidden}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-bar) i,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-bar) i{display:block;width:38%;height:100%;background:#681326;animation:orxLoaderBar 1.35s cubic-bezier(.4,0,.2,1) infinite}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-foot),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-foot){position:absolute;bottom:calc(22px + 16px);left:0;right:0;text-align:center;font:600 7px/1.4 Arial,sans-serif;letter-spacing:.22em;color:#8a8380;text-transform:uppercase}
+@media(max-width:520px){:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader):before,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)):before{inset:12px}:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-inner),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-inner){width:84vw}:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-seal-wrap),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-seal-wrap){width:126px}:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-foot),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-foot){bottom:26px;font-size:6px}}
+@media(prefers-reduced-motion:reduce){:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader):after,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)):after,
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-seal-wrap):before,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-seal-wrap):before,
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-seal-wrap):after,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-seal-wrap):after,
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) img,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) img,
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader) :global(.loader-bar) i,
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)) :global(.loader-bar) i{animation:none}:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):where(:global(#orx-page-loader)),
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :global(#orx-page-loader):global(.is-hidden),
+:where(html:has(.pageLoader)) :global(#orx-page-loader):global(.is-hidden):where(:global(#orx-page-loader)){transition:none}}
 /*  ── orx-cursor-css ──  */
 @media (pointer:fine){
 
@@ -174,7 +201,8 @@
 :where(html:has(.pageLoader)) :where(a,button,input,select,textarea,[tabindex]):focus-visible:where(:global(#orx-page-loader)){outline:2px solid var(--red,#c91425);outline-offset:4px;box-shadow:var(--orx-focus);}
 :where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) img,
 :where(html:has(.pageLoader)) img:where(:global(#orx-page-loader)){height:auto;object-fit:cover;}
-:where(html:has(.pageLoader)) :where(:global(.profile-card),:global(.orx-question),:global(.orx-map-node),button,:global(.btn),:global(.navcta)){min-height:44px;}
+:where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :where(:global(.profile-card),:global(.orx-question),:global(.orx-map-node),button,:global(.btn),:global(.navcta)),
+:where(html:has(.pageLoader)) :where(:global(.profile-card),:global(.orx-question),:global(.orx-map-node),button,:global(.btn),:global(.navcta)):where(:global(#orx-page-loader)){min-height:44px;}
 @media (min-width:1600px){
 
   :root:where(:has(.pageLoader)) :where(:global(#orx-page-loader)) {--orx-fluid-gutter:clamp(64px,5vw,112px); }

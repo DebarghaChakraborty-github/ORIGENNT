@@ -1,0 +1,13 @@
+{
+  "html": "../../../web_digital.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/web-digital/page.module.css",
+      "marker": "webDigitalPage",
+      "region": "*"
+    }
+  ]
+}

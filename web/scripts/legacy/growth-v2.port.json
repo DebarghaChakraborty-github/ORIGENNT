@@ -1,0 +1,13 @@
+{
+  "html": "../../../growth_v2.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/growth-v2/page.module.css",
+      "marker": "growthV2Page",
+      "region": "*"
+    }
+  ]
+}

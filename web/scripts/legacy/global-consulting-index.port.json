@@ -1,0 +1,18 @@
+{
+  "html": "../../../gci.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "global-consulting-index.runtime.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(site)/global-consulting-index/page.module.css",
+      "marker": "globalConsultingIndexPage",
+      "region": "*"
+    }
+  ]
+}

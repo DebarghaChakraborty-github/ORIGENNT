@@ -1,0 +1,13 @@
+{
+  "html": "../../../talent-acquisition.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/talent-acquisition/page.module.css",
+      "marker": "talentAcquisitionPage",
+      "region": "*"
+    }
+  ]
+}

@@ -77,7 +77,13 @@ Route groups `(site)`, `(sidebar)`, `(standalone)` don't appear in URLs; they on
 | D4 | 2026-11-20 | **Clean URLs** (`/about`), with permanent redirects from every old `*.html` URL added before go-live | Redirect list = `legacyRoutes` in `web/lib/routes.ts` |
 | D5 | 2026-11-20 | `management-c.html` → `/what-is-management-consulting`; `management-consulting_.html` and the never-existing `management-consulting.html` → `/management-consulting` (plan §6) | Fixes 12 broken links |
 | D6 | 2026-11-20 | Google Analytics (`G-PBCDJ7Y3JQ`) is loaded only on the pages that had it (9 of 40), via shared `components/integrations/GoogleAnalytics.tsx` | Open question for go-live: load it site-wide? |
-| — | open | Step 0 still open: `growth` vs `growth_v2`, `web_digital` vs `web_digital_v2`, `contact` vs `contact_us` vs `enquiry`; unlinked `studio` / `brand-book` / `founders_circle`; sub-apps merge; sitemap | Both versions of each pair currently map to one route in `lib/routes.ts` |
+| D7 | 2026-11-21 | **Keep every page exactly as deployed** — duplicates and unlinked pages included (growth + growth_v2, web_digital + web_digital_v2, contact + contact_us + enquiry, studio, brand-book, founders_circle); prune later | Literal clean URLs: `/growth-v2`, `/web-digital`, `/web-digital-v2` |
+| D8 | 2026-11-21 | **Razorpay left as deployed** (client-side checkout, same amounts/options) — revisit later. Only change: the key ID moves from the page source to `NEXT_PUBLIC_RAZORPAY_KEY_ID`; left empty locally so no live payment can happen while testing, set to the live key at go-live | `lib/legacy-razorpay.ts`, `LegacyRazorpayScript`; server flow (`RazorpayButton`, `/api/razorpay/*`) kept for later |
+| D9 | 2026-11-21 | `/insights` "Apply via Google Form" link left **blank** (was a placeholder URL); later a real form or a DB-backed form | `site.diagnosticFormUrl` in `lib/site.ts` |
+| D10 | 2026-11-21 | The 5 other pages with the homepage-style header use the shared `SiteHeader`/`SiteFooter` (their copies only differed in some in-page links that pointed to sections that don't exist on those pages) | Header links go to homepage sections (`/#services`) everywhere |
+| D11 | 2026-11-22 | **Each page loads only its own CSS** (`experimental.cssChunking: { type: "graph", requestCost: 0 }` in `next.config.ts`). The default merged other pages' font files into shared chunks, so names like "Outfit" — which several old pages used *without* loading the font — suddenly resolved and changed their look | A few more CSS requests per page; no cross-page leakage |
+| D12 | 2026-11-22 | Shared component CSS (SiteHeader/SiteFooter/PageLoader modules) is **confined to the component's own elements**. Before, the header module's `.primary-button` rules also restyled buttons in the body of other homepage-style pages (seen on /global-consulting-index) | `port-legacy-css.mjs` region outputs now scope every rule to the region roots (zero specificity change); homepage CSS unchanged |
+| — | open | Step 0 leftovers: sub-apps (launchpad, offers, HR) — merge or keep separate (Phase 5); sitemap (Phase 6) | — |
 
 ---
 
@@ -96,35 +102,35 @@ Route groups `(site)`, `(sidebar)`, `(standalone)` don't appear in URLs; they on
 | insights.html | `/insights` | `app/(standalone)/insights/` | 2 | **Migrated** | D3. Standalone topbar; effects → `InsightsEffects`; head favicon (base64 SVG) → `public/images/insights/favicon.svg` |
 | insight.html | `/insight` | `app/(sidebar)/insight/` | 2 | **Migrated** | D3. Article data → `_data/articles.ts`; reader modal, filters/search/load-more, write form, sparkline → React components in `_components/` |
 | management-c.html | `/what-is-management-consulting` | `app/(sidebar)/what-is-management-consulting/` | 2 | **Migrated** | D5; Tailwind preflight; Inter; JSON-LD word for word; "How it works" tabs → `HowItWorks`; bars → `ComparisonBars` |
-| talent-acquisition.html | `/talent-acquisition` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| executive-search.html | `/executive-search` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| payroll-compliance.html | `/payroll-compliance` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| hr-analytics.html | `/hr-analytics` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| learning-development.html | `/learning-development` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| change-management.html | `/change-management` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| audit-solutions.html | `/audit-solutions` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| services-for-business.html | `/services-for-business` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| internship.html | `/internship` | `app/(sidebar)/…` | 3 | Planned | Razorpay, JSON-LD |
-| campus.html | `/campus` | `app/(sidebar)/…` | 3 | Planned | |
-| campus-ambassador.html | `/campus-ambassador` | `app/(standalone)/…` | 3 | Planned | Own chrome |
-| growth.html | `/growth` | `app/(sidebar)/…` | 3 | Planned | Step 0 |
-| growth_v2.html | `/growth` (tentative) | — | 3 | Planned | Step 0: one of growth/growth_v2 |
-| business-registration.html | `/business-registration` | `app/(sidebar)/…` | 3 | Planned | Razorpay |
-| growth-leak-audit.html | `/growth-leak-audit` | `app/(sidebar)/…` | 3 | Planned | Razorpay + Web3Forms |
-| management-consulting_.html | `/management-consulting` | `app/(sidebar)/…` | 3 | Planned | D5; Chart.js |
-| affiliate.html | `/affiliate` | `app/(sidebar)/…` | 3 | Planned | Chart.js |
-| contact.html | `/contact` | `app/(sidebar)/…` | 3 | Planned | Three.js, Web3Forms; Step 0 |
-| web_digital_v2.html | `/web-digital` | `app/(sidebar)/…` | 3 | Planned | Step 0 |
-| web_digital.html | `/web-digital` (tentative) | — | 3 | Planned | Step 0 |
-| careers.html | `/careers` | `app/(site)/careers/` | 4 | Planned | Homepage header |
-| origennt_partner_program.html | `/partner-program` | `app/(site)/partner-program/` | 4 | Planned | Homepage header |
-| gci.html | `/global-consulting-index` | `app/(site)/…` | 4 | Planned | Homepage header |
-| enquiry.html | `/enquiry` | `app/(site)/enquiry/` | 4 | Planned | Homepage header; Step 0 |
-| contact_us.html | `/contact-us` | `app/(site)/contact-us/` | 4 | Planned | Homepage header; Step 0 |
-| founders_circle.html | `/founders-circle` | `app/(standalone)/…` | 4 | Planned | Step 0 (unlinked) |
-| studio.html | `/studio` | `app/(standalone)/…` | 4 | Planned | Step 0 (unlinked) |
-| brand-book.html | `/brand-book` | `app/(standalone)/…` | 4 | Planned | Step 0 (unlinked) |
-| google9f84cde3f0341212.html | same path | `public/google9f84cde3f0341212.html` | 6 | Planned | Search Console verification file, copied as-is |
+| talent-acquisition.html | `/talent-acquisition` | `app/(sidebar)/talent-acquisition/` | 3 | **Migrated** | Razorpay modal (D8; old page used the placeholder key, kept) → `RzpModal`; fee calculator → `FeeCalculator`; tabs/FAQ/carousel → `TalentEffects` |
+| executive-search.html | `/executive-search` | `app/(sidebar)/executive-search/` | 3 | **Migrated** | Tailwind preflight; role-brief builder → `BriefBuilder`; pipeline canvas, sector tabs, carousel → `SearchEffects`; Razorpay (D8); 2 meta descriptions (both emitted) |
+| payroll-compliance.html | `/payroll-compliance` | `app/(sidebar)/payroll-compliance/` | 3 | **Migrated** | Razorpay (D8; placeholder key kept); payroll calculator → `PayrollCalculator`; tabs/FAQ/charts → `PayrollEffects` |
+| hr-analytics.html | `/hr-analytics` | `app/(sidebar)/hr-analytics/` | 3 | **Migrated** | Canvas charts, attrition estimator, carousel, add-on calculator, Razorpay modal (D8) → `HrAnalyticsEffects` + shared `(sidebar)/_shared/hrServicePageCommon.ts` |
+| learning-development.html | `/learning-development` | `app/(sidebar)/learning-development/` | 3 | **Migrated** | TNA radar, catalogue filters, ROI calculator, skills-gap tabs, Razorpay (D8) → `LearningDevelopmentEffects` + shared helper |
+| change-management.html | `/change-management` | `app/(sidebar)/change-management/` | 3 | **Migrated** | Readiness diagnostic gauge, cost estimator, Razorpay (D8) → `ChangeManagementEffects` + shared helper |
+| audit-solutions.html | `/audit-solutions` | `app/(sidebar)/audit-solutions/` | 3 | **Migrated** | Tabs/FAQ/carousel/ROI → `AuditEffects`; 32 pay buttons → `AuditRzpModal` (D8) |
+| services-for-business.html | `/services-for-business` | `app/(sidebar)/services-for-business/` | 3 | **Migrated** | Tailwind preflight; GA; brochure + Razorpay modals → `ServicesModals`; charts/tabs → `ServicesEffects`. Old page never loaded checkout.js (pay crashed) — now loads it like the others |
+| internship.html | `/internship` | `app/(standalone)/internship/` | 3 | **Migrated** | Own chrome → `(standalone)`; JSON-LD; domain filter/search/sort/drawer, FAQ, accordion, Razorpay (D8) → `InternshipEffects`, `InternshipRzpModal` |
+| campus.html | `/campus` | `app/(sidebar)/campus/` | 3 | **Migrated** | Charts, tabs, FAQ, carousel → `CampusEffects`; WhatsApp enquiry buttons → `EnquiryButtons` |
+| campus-ambassador.html | `/campus-ambassador` | `app/(standalone)/campus-ambassador/` | 3 | **Migrated** | GA; application form → `CampusForm` (validation + WhatsApp, as before); effects → `CampusEffects`; brochure PDF copied |
+| growth.html | `/growth` | `app/(sidebar)/growth/` | 3 | **Migrated** | Razorpay modal (D8) → `RzpModal`/`OpenRzpButton`; revenue calculator; canvas chart → `GrowthEffects`; brochure PDF copied |
+| growth_v2.html | `/growth-v2` | `app/(sidebar)/growth-v2/` | 3 | **Migrated** | D7. Same as /growth + `GcxTabs` and extra pricing buttons |
+| business-registration.html | `/business-registration` | `app/(sidebar)/business-registration/` | 3 | **Migrated** | GA; advisor quiz → `BrAdvisor`; Razorpay modal (D8) → `BrRzpModal`; tabs/FAQ/compare → `BrInteractions` |
+| growth-leak-audit.html | `/growth-leak-audit` | `app/(sidebar)/growth-leak-audit/` | 3 | **Migrated** | 4-step audit app → `AuditApp` (incl. browser-side AI call that never worked — kept); Razorpay (D8); Web3Forms via fetch (key from env) |
+| management-consulting_.html | `/management-consulting` | `app/(sidebar)/management-consulting/` | 3 | **Migrated** | D5; Tailwind preflight; Chart.js 4.4.1 → `BenchmarkChart`; calculator, booking modal (D8), AI chat (never worked — kept), discovery form |
+| affiliate.html | `/affiliate` | `app/(sidebar)/affiliate/` | 3 | **Migrated** | GA; Tailwind preflight; Chart.js 4.4.1 charts → `AffiliateEffects`; earnings calculator → `AffiliateCalculator`; brochure PDF copied |
+| contact.html | `/contact` | `app/(sidebar)/contact/` | 3 | **Migrated** | Three.js r128 globe → `EarthScene`; Web3Forms form (fetch, key from env) → `ContactForm`; visit counter; Google Maps iframes |
+| web_digital_v2.html | `/web-digital-v2` | `app/(sidebar)/web-digital-v2/` | 3 | **Migrated** | D7; particle canvas, count-ups, ROI slider, upsell bot, charts, map, modals; old enquiry form used placeholder Web3Forms key `YOUR_WEB3FORMS_KEY` — kept (needs decision) |
+| web_digital.html | `/web-digital` | `app/(sidebar)/web-digital/` | 3 | **Migrated** | D7; `<nav class="sidebar">` variant (SidebarShell `sb-overlay`/`mobile-open`); Chart.js 4.4.0, Leaflet 1.9.4; services/cart/lead/enquiry/payment flow → `DigitalProvider`; prototype builder; Razorpay (D8); 4 Web3Forms posts |
+| careers.html | `/careers` | `app/(site)/careers/` | 4 | **Migrated** | D10; 13 sections in `_sections/`; application form → `CareerApplicationForm` (old page POSTed every application twice — now once); count-ups, cursor, slideshow → `CareersEffects`; 4 JSON-LD blocks |
+| origennt_partner_program.html | `/partner-program` | `app/(site)/partner-program/` | 4 | **Migrated** | D10; own Tailwind capture; 9 sections; application form (AJAX Web3Forms), slideshow, cookie consent (Zoho loads only after consent, as before). Old main script crashed (no #mobileMenu) — mobile menu/search now work via shared header |
+| gci.html | `/global-consulting-index` | `app/(site)/global-consulting-index/` | 4 | **Migrated** | D10; 7 sections; index profile form, score/report panels, evidence workbook → React state (`GciContext`); old runtime-injected CSS → `scripts/legacy/global-consulting-index.runtime.css` |
+| enquiry.html | `/enquiry` | `app/(site)/enquiry/` | 4 | **Migrated** | D10; homepage Tailwind capture; contact form (AJAX Web3Forms + hCaptcha), cookie preferences, hero slideshow; Zoho |
+| contact_us.html | `/contact-us` | `app/(site)/contact-us/` | 4 | **Migrated** | D10; homepage Tailwind capture; contact form (AJAX Web3Forms + hCaptcha), cookie preferences, hero slideshow, Calendar/Maps embeds; Zoho |
+| founders_circle.html | `/founders-circle` | `app/(standalone)/founders-circle/` | 4 | **Migrated** | D7; 12 sections; nav, orbit experience, counters, checkout dialog (D8; calls `/api/founders-circle/*`, which never existed — same "not configured" toast as live); icons/logos extracted |
+| studio.html | `/studio` | `app/(standalone)/studio/` | 4 | **Migrated** | D7; 237 KB script → `_data/*` (51 themes, templates) + `StudioEngine` + `StudioApp`; download export kept working; logo extracted |
+| brand-book.html | `/brand-book` | `app/(standalone)/brand-book/` | 4 | **Migrated** | D7; reveal/glow/nav effects → `BrandBookEffects`; logo extracted; brand-book PDF + page images copied |
+| google9f84cde3f0341212.html | same path | `public/google9f84cde3f0341212.html` | 3 | **Migrated** | Search Console verification file, copied byte-for-byte |
 
 Sub-apps (`launchpad/`, `offers/`, `ORIGENNT-HR/`, `api/hr.js`) → Phase 5 (decision pending).
 Config (`vercel.json`, `CNAME`, `robots.txt`, `sitemap.xml`) → Phase 6 (`next.config.ts`, `app/robots.ts`, `app/sitemap.ts`).
@@ -143,7 +149,17 @@ Config (`vercel.json`, `CNAME`, `robots.txt`, `sitemap.xml`) → Phase 6 (`next.
 
 | insights.html base64 favicon (SVG data URI) | `public/images/insights/favicon.svg` | 2 | decoded |
 
-Phase 2 pages otherwise use only hot-linked Unsplash images and `public/favicon.png` (already copied in Phase 1).
+| `BRAND BOOK ORIGENNT.pdf`, `brand-book-cover.jpg`, `brand-book-page-04/05/07.jpg` | `public/` (same names) | 4 | copied |
+| brand-book.html base64 logo (×2, identical) | `public/images/brand-book/origennt-logo.png` | 4 | extracted |
+| `campus-ambassador_web.pdf` | `public/campus-ambassador_web.pdf` | 3 | copied |
+| `brochures/growth_broc.pdf` | `public/brochures/growth_broc.pdf` | 3 | copied |
+| `affiliate_brochure.pdf` | `public/affiliate_brochure.pdf` | 3 | copied |
+| studio.html base64 logo (in script) | `public/images/studio/origennt-logo.png` | 4 | extracted |
+| founders_circle.html base64 icons (48/32/16/180) + 2 logos | `public/images/founders-circle/*` | 4 | extracted |
+| careers / gci / enquiry / contact_us / partner-program base64 icons + logos | — | 4 | byte-identical to `origennt-icon-64.png` / `origennt-logo.png`, reused |
+| `google9f84cde3f0341212.html` | `public/google9f84cde3f0341212.html` | 3 | copied |
+
+All other images on the old pages are hot-linked (Unsplash, simpleicons, Google Maps/Calendar) and stay as they are.
 
 ---
 
@@ -166,12 +182,12 @@ Phase 2 pages otherwise use only hot-linked Unsplash images and `public/favicon.
   the loader. Homepage moved to `app/(site)/` (URL unchanged).
 - New shared: `SidebarShell`, extended `lib/routes.ts` (all 40 old files → new URLs, `resolveLegacyHref`),
   fonts split into `lib/fonts/*` with exact per-page weights (Outfit 300–600 and 300–700, DM Sans/Mono,
-  Playfair, Inter 300/400/600–900), `scripts/scaffold-sidebar-page.mjs`, converter `--head` mode and asset rewriting.
+  Playfair, Inter 300/400/600–900), `scripts/scaffold-page.mjs`, converter `--head` mode and asset rewriting.
 - Sidebar consolidation (D2): canonical menu = the most common old version (11 of 29 pages): Consulting / HR
   Practice / Programs / Company, contact "Bhubaneswar, Odisha · origennt@gmail.com · CIN U70200OD2025PTC051453".
   "Our Approach" added under Company. Pages whose old sidebar showed "Plot No. 247, Infocity Area … hq@origennt.com"
   (3 pages) now show the canonical contact block. The active item scrolls into view in the (now longer) menu.
-- 10 pages migrated (table §3) by four Sonnet agents from `docs/migration/PORTING_BRIEF.md` + `scripts/scaffold-sidebar-page.mjs`;
+- 10 pages migrated (table §3) by four Sonnet agents from `docs/migration/PORTING_BRIEF.md` + `scripts/scaffold-page.mjs`;
   lead review: production build, ESLint, interaction checks in the browser, and old-vs-new screenshots.
 - **Check results (375 / 768 / 1440 px):** every page has the identical page height and page width as the old one;
   pixel differences 0–0.09%, all explained: the consolidated sidebar menu (1440 px), scrolling tickers caught at a
@@ -190,6 +206,31 @@ Phase 2 pages otherwise use only hot-linked Unsplash images and `public/favicon.
 - Shared additions during review: `GoogleAnalytics` component, converter drops inline `on*` attributes and lists
   them, ESLint exemptions for ported markup, `(sidebar)` home links are deliberate full page loads.
 
+### Phases 3 + 4 — all remaining pages (in review, 2026-11-23)
+- **28 pages migrated** (20 service/sidebar pages, 4 homepage-style pages, 4 standalone pages) by 12 agents
+  (6 Sonnet for standard pages, 6 Opus for the complex/heavy ones) from `docs/migration/PORTING_BRIEF.md` +
+  `scripts/scaffold-page.mjs` (now handles all three page families). Decisions D7–D12 (§2).
+- **Shared additions:** `LegacyRazorpayScript` + `lib/legacy-razorpay.ts` (D8), `useExternalScript` (Chart.js
+  4.4.0/4.4.1, Leaflet 1.9.4, Three.js r128 from the exact old CDN URLs), `Web3FormsClient` (hCaptcha client),
+  `GoogleAnalytics`, more font files (Outfit 300–900, Cormorant, DM Sans italic, DM Serif Display, Space Grotesk,
+  IBM Plex Mono, Fraunces, Playfair 600–700), `SidebarShell` options (`sb-overlay`/`mobile-open` variant for the
+  web-digital pages; `hamburger={false}`/`overlay="none"` for /management-consulting, which had neither),
+  `(sidebar)/_shared/hrServicePageCommon.ts`, `site.diagnosticFormUrl` (D9).
+- **Fixed during review:** shared header/footer CSS leaking into page bodies (D12); other pages' fonts leaking via
+  shared CSS chunks (D11); shared header/footer CSS stepping aside on pages that carry their own copy
+  (`data-legacy-chrome` on the 6 homepage-style pages); legacy comparison server refused `web_*.html` files.
+- **Check results (375 / 768 / 1440 px, production build, every page re-run after the fixes):**
+  - 33 of the 39 pages: identical page height and width at all three widths; 0–0.6 % of pixels differ (font/image
+    smoothing, sliders and tickers caught at a different moment).
+  - /careers, /partner-program, /global-consulting-index, /enquiry, /contact-us: identical at 768 and 1440 px;
+    **25–29 px taller at 375 px** — the shared footer (D10) has the homepage's extra "Become a Partner" link, which
+    adds a line when the footer stacks on phones.
+  - /web-digital-v2 at 1440 px: 1.9 % in the charts in full-page screenshots only; measured live, chart and
+    canvas sizes are identical to the old page (Chart.js re-renders when the screenshot tool resizes the window).
+  - Old horizontal-scroll bugs are reproduced where the old page had them (e.g. several pages at 375 px).
+- **Not tested end to end:** payments (no keys locally, D8), real form submissions (would send real emails /
+  WhatsApp messages), hCaptcha after client-side navigation.
+
 ---
 
 ## 6. Old bugs found (fixed or reproduced)
@@ -204,3 +245,15 @@ Phase 2 pages otherwise use only hot-linked Unsplash images and `public/favicon.
 | insights.html | "Execution Diagnostic" button links to a placeholder `https://forms.gle/YOUR_GFORM_ID` | **Kept — needs the real Google Form URL** |
 | insight.html | write form says "minimum 200 words" but checks 100 characters; "What makes this different" field is never sent; filter counts (28/12/9/…) are static while 8 articles exist | Kept as-is (content decisions) |
 | Canonical / og:url tags (several pages) | point at URLs that don't exist (e.g. management-c → `/management-consulting.html`, contact_us → `/contact.html`, partner program → `/partner-programme/`) | Copied word for word for now; **Phase 6 must rewrite every canonical/og:url to the new clean URL** |
+| careers.html, gci.html | main script crashed at `selectService` (null element): solution finder, socials, Escape-closes-menu never ran | Only the parts that ran were ported; nothing crashes |
+| origennt_partner_program.html | main script crashed (no `#mobileMenu`): hamburger and search did nothing | Shared header now provides a working mobile menu + search |
+| careers.html | every application was POSTed **twice** (two racing submit handlers) | **Fixed** — posts once (deliberate deviation) |
+| services-for-business.html | called `new Razorpay` without loading checkout.js → pay crashed | Loads it like the other pages (D8) |
+| talent-acquisition.html, payroll-compliance.html | Razorpay key was the placeholder `YOUR_RAZORPAY_KEY_ID` → paid checkout never worked | Kept as deployed (D8) |
+| web_digital_v2.html | enquiry form used placeholder Web3Forms key `YOUR_WEB3FORMS_KEY` but showed "sent" | Kept as deployed — **needs a decision** (one-line switch to the real key) |
+| management-consulting_.html, growth-leak-audit.html | "AI" features call api.anthropic.com from the browser with no key → always fall back | Kept as deployed — **needs a decision** (server route or remove) |
+| founders_circle.html | checkout calls `/api/founders-circle/*`, which never existed | Same "Payment setup is not configured" toast as live |
+| campus-ambassador.html | form never posts anywhere; relies on the WhatsApp message | Kept |
+| growth/growth_v2, affiliate, careers, business-registration, management-consulting_ | links to files that don't exist (`origennt-growth.html`, `approach.html`, `terms.html`, `affiliates.html`, `services-for-businesses.html`, `proprietorship-registration.html`, …) | Kept (still 404) — candidates for redirects at go-live |
+| studio.html | several small bugs in the downloaded HTML export and compare mode (see page notes) | Kept |
+| executive-search.html, services-for-business.html | two `<meta name="description">` tags | Kept on executive-search; only the first is emitted on services-for-business |

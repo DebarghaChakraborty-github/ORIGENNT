@@ -1,0 +1,13 @@
+{
+  "html": "../../../campus-ambassador.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(standalone)/campus-ambassador/page.module.css",
+      "marker": "campusAmbassadorPage",
+      "region": "*"
+    }
+  ]
+}

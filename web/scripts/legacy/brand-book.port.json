@@ -1,0 +1,13 @@
+{
+  "html": "../../../brand-book.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(standalone)/brand-book/page.module.css",
+      "marker": "brandBookPage",
+      "region": "*"
+    }
+  ]
+}

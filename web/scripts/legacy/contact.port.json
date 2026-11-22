@@ -1,0 +1,13 @@
+{
+  "html": "../../../contact.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/contact/page.module.css",
+      "marker": "contactPage",
+      "region": "*"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "html": "../../../origennt_partner_program.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-origennt_partner_program.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(site)/partner-program/page.module.css",
+      "marker": "partnerProgramPage",
+      "region": "*"
+    }
+  ]
+}
