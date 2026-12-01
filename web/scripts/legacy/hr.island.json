@@ -1,0 +1,11 @@
+{
+  "html": "../../../ORIGENNT-HR/index.html",
+  "out": "../../app/hr/(dashboard)/_legacy/island.ts",
+  "replace": [
+    { "in": "markup", "from": "class=\"logo\" href=\"/\"", "to": "class=\"logo\" href=\"/hr\"" },
+    { "in": "script:ORIGENNT-HR/index.js", "from": "const AUTH_SESSION='/api/auth/session';", "to": "const AUTH_SESSION='/api/hr/auth/session';" },
+    { "in": "script:ORIGENNT-HR/index.js", "from": "if(location.hostname==='hr.origennt.com'){location.href='/'}", "to": "if(['hr.origennt.com','origennt.com','www.origennt.com'].includes(location.hostname)){location.href='/hr/login'}" },
+    { "in": "script:ORIGENNT-HR/index.js", "from": "location.hostname === 'hr.origennt.com'", "to": "['hr.origennt.com','origennt.com','www.origennt.com'].includes(location.hostname)", "count": 2 },
+    { "in": "script:ORIGENNT-HR/index.js", "from": "location.replace('/login.html');", "to": "location.replace('/hr/login');", "count": 2 }
+  ]
+}

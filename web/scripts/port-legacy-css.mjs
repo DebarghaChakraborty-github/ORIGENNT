@@ -68,6 +68,8 @@ walk(doc, [], "head");
 const blocks = [];
 for (const ins of cfg.insert ?? []) ins.css = await readFile(rel(ins.file), "utf8");
 const lastHead = styles.map((s) => s.where).lastIndexOf("head");
+// Page without head <style> blocks (e.g. ORIGENNT-HR, which links an external stylesheet): inserts come first.
+if (lastHead === -1) for (const ins of cfg.insert ?? []) if (ins.afterHeadStyles) blocks.push({ label: ins.file, css: ins.css });
 styles.forEach((s, i) => {
   blocks.push({ label: s.id || `style#${i}`, css: s.css });
   if (i === lastHead) for (const ins of cfg.insert ?? []) if (ins.afterHeadStyles) blocks.push({ label: ins.file, css: ins.css });

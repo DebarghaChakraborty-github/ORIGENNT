@@ -1,3 +1,4 @@
+import PageLoader from "@/components/layout/PageLoader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 
@@ -5,6 +6,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
+      <PageLoader />
       <SiteHeader />
       {children}
       <SiteFooter />

@@ -70,7 +70,7 @@ export const viewport: Viewport = {
 
 /**
  * /founders-circle (was founders_circle.html). CSS (4 style blocks) is in page.module.css, generated from
- * scripts/legacy/founders-circle.port.json. The old page-loader.js is replaced by the root PageLoader.
+ * scripts/legacy/founders-circle.port.json. The old page-loader.js is replaced by the shared PageLoader (group layout).
  */
 export default function Page() {
   return (

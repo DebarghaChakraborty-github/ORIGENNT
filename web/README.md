@@ -24,6 +24,10 @@ Old site for side-by-side comparison: `node scripts/serve-legacy.mjs` → http:/
 | `app/(site)/` | Pages with the homepage header + footer (`layout.tsx`); the homepage is `app/(site)/page.tsx`, sections in `_home/sections/` |
 | `app/(sidebar)/<route>/` | Pages with the dark left sidebar (each renders `SidebarShell`) |
 | `app/(standalone)/<route>/` | Pages with their own one-off navigation |
+| `app/launchpad`, `app/offers`, `app/hr/login`, `app/hr/(dashboard)` | Phase 5 sub-apps, ported as legacy islands (below); no seal loader |
+| `app/api/launchpad/*`, `app/api/offers/*`, `app/api/hr`, `app/api/hr/auth/*` | Sub-app APIs (Razorpay + Supabase + Resend, Razorpay, Apps Script + session cookie) |
+| `proxy.ts` | Serves the old `launchpad.origennt.com` / `hr.origennt.com` URLs from the merged routes; `/hr` only with a valid HR session |
+| `components/legacy/` | `LegacyIsland` (renders a ported sub-app page) + `LegacyScripts` (runs its old scripts after hydration) |
 | `components/layout/` | `SiteHeader` + `MobileNav`, `SiteFooter`, `PageLoader` (seal loader), `SidebarShell` |
 | `components/ui/Reveal.tsx` | `RevealObserver` (adds `visible` to `.reveal` on scroll) and `<Reveal>` |
 | `components/forms/EnquiryForm.tsx` | Web3Forms form (key from `WEB3FORMS_KEY`, see `lib/web3forms.ts`) |
@@ -57,3 +61,18 @@ Manual steps (homepage-style and standalone pages):
 4. **Head** — copy title/meta/OG/JSON-LD word for word into `metadata` (absolute URLs; there's no
    `metadataBase` on purpose — it strips the trailing slash from `https://origennt.com/`).
 5. **Check** at 375 / 768 / 1440 px against the old page (`npm run build && npm run start`, old site on 5600).
+
+## Sub-app pages (legacy islands, Phase 5)
+
+`launchpad`, `offers` and the two HR pages keep their old markup and scripts unchanged (decision D14):
+
+1. `node scripts/port-legacy-island.mjs scripts/legacy/<page>.island.json` → `app/<route>/_legacy/island.ts`
+   (body markup, scripts in order, head tags, JSON-LD; base64 images extracted). URL changes go in the config's
+   `replace` list; each must match the expected number of times or the tool fails.
+2. CSS: `node scripts/port-legacy-css.mjs scripts/legacy/<page>.port.json` (linked stylesheets via `insert`).
+3. The page renders `<LegacyIsland id=… island={island} className={marker + font variables} />`.
+
+Local testing of the sub-app APIs: run `node scripts/mock-subapp-backends.mjs` (stand-in for the HR Apps Script and
+the launchpad Supabase table) and copy the "Local testing" block of `.env.example` into `.env.local`; HR login is
+then `tester` / `correct-horse`. Never point these variables at production while testing. Old sub-domains can be tried locally with a Host header, e.g.
+`curl -H "Host: launchpad.origennt.com" http://localhost:3000/api/health`.

@@ -53,6 +53,9 @@ export const legacyRoutes = {
   "contact_us.html": "/contact-us",
   "studio.html": "/studio",
   "brand-book.html": "/brand-book",
+  // Phase 5 (sub-apps, D13). Only offers lived on origennt.com; launchpad.origennt.com and hr.origennt.com
+  // keep their old URLs through proxy.ts (host rewrites), so they need no redirects.
+  "offers/index.html": "/offers",
 } as const;
 
 export type LegacyFile = keyof typeof legacyRoutes;

@@ -1,0 +1,8 @@
+{
+  "html": "../../../ORIGENNT-HR/login.html",
+  "out": "../../app/hr/login/_legacy/island.ts",
+  "replace": [
+    { "in": "script:ORIGENNT-HR/login.js", "from": "login: \"/api/auth/login\"", "to": "login: \"/api/hr/auth/login\"" },
+    { "in": "script:ORIGENNT-HR/login.js", "from": "session: \"/api/auth/session\"", "to": "session: \"/api/hr/auth/session\"" }
+  ]
+}

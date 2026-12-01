@@ -9,17 +9,22 @@ const MIN_VISIBLE_MS = 700;
 const FAILSAFE_MS = 2600;
 const FADE_MS = 700;
 
+// The loader lives in the route-group layouts (not the root layout, so the Phase 5 sub-apps don't get it).
+// A client-side navigation into another group mounts a new instance: it must not show again.
+let shownThisDocument = false;
+
 /**
  * The ORIGENNT seal loader (port of assets/page-loader.js and the #orx-page-loader markup/CSS of the
  * old index.html). It is server-rendered, so it covers the first paint, and closes once the window
  * has loaded (shown at least 700 ms, never longer than 2.6 s). It only runs on a full page load,
- * not on client-side navigations.
+ * not on client-side navigations (also not when navigating into another route group, which mounts a new one).
  */
 export default function PageLoader() {
   const [message, setMessage] = useState(0);
-  const [phase, setPhase] = useState<"visible" | "hiding" | "gone">("visible");
+  const [phase, setPhase] = useState<"visible" | "hiding" | "gone">(() => (shownThisDocument ? "gone" : "visible"));
 
   useEffect(() => {
+    if (shownThisDocument) return;
     const started = performance.now();
     let closed = false;
     const timers: number[] = [];
@@ -33,6 +38,7 @@ export default function PageLoader() {
         return;
       }
       closed = true;
+      shownThisDocument = true;
       window.clearInterval(rotate);
       setPhase("hiding");
       document.documentElement.classList.add("orx-loader-ready");

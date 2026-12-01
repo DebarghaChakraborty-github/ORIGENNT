@@ -1,0 +1,2 @@
+{ "html": "../../../offers/index.html", "insert": [], "regions": {}, "stateTokens": [],
+  "outputs": [{ "file": "../../app/offers/page.module.css", "marker": "offersPage", "region": "*" }] }

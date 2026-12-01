@@ -44,7 +44,7 @@ Phase 1 can start without these. Phase 2 cannot.
 - [ ] **Duplicates — keep which?** `growth` vs `growth_v2` · `web_digital` vs `web_digital_v2` · `contact` vs `contact_us` vs `enquiry` · `insight` vs `insights` · `management-c` (article) vs `management-consulting_` (service page)
 - [ ] **Unlinked pages:** `studio`, `brand-book`, `founders_circle` — migrate (campaign pages) or drop?
 - [ ] **Management Consulting URL:** make `/management-consulting` the `management-consulting_` page?
-- [ ] **Sub-apps:** merge launchpad/offers/HR into the same Next.js app (recommended) or keep separate Vercel projects?
+- [x] **Sub-apps:** merge launchpad/offers/HR into the same Next.js app (recommended) or keep separate Vercel projects? → **Merge** (2026-12-01, D13)
 - [ ] **URL style:** clean URLs (`/about`) + 301 from `/about.html` (recommended) or keep `.html`?
 - [ ] **Sitemap:** generate from real routes (recommended) or build the ~115 missing pages?
 
@@ -54,7 +54,7 @@ Record answers here:
 Duplicates:
 Unlinked pages:
 Management Consulting URL:
-Sub-apps:
+Sub-apps: merge into the same app (2026-12-01) — MIGRATION_LOG D13
 URL style:
 Sitemap:
 ```
@@ -176,6 +176,14 @@ Days = convert + extract images + side-by-side check, for one developer.
 
 Razorpay's webhook URL is changed in the Razorpay dashboard **only at cutover**.
 
+**As built (Phase 5):** pages at `app/launchpad`, `app/offers`, `app/hr/login`, `app/hr/(dashboard)`; APIs at
+`app/api/launchpad/*`, `app/api/offers/*`, `app/api/hr` + `app/api/hr/auth/*`; `proxy.ts` (Next 16's middleware)
+guards `/hr` and keeps the old `launchpad.origennt.com` / `hr.origennt.com` URLs working once those domains point at
+this project — so the Razorpay webhook URL can stay the same. Root `api/hr.js` was not ported (unauthenticated,
+unused). Details: MIGRATION_LOG D13–D18 and §5 "Phase 5". Go-live needs: attach both sub-domains to the project, copy
+the env vars from the old launchpad/HR projects (same `CRON_SECRET` and `HR_SESSION_SECRET`), set
+`RAZORPAY_ALLOW_LIVE=true` with the live keys.
+
 ## 8. SEO, URLs, redirects, and going live (Phase 6)
 
 This is the only phase that leaves the local machine:
@@ -275,12 +283,12 @@ Start each lead session with:
 
 | Phase | Status | Branch / PR | Notes |
 | --- | --- | --- | --- |
-| Step 0 — decisions | Mostly answered | — | 2026-11-20/21: keep sidebar nav, keep all pages (duplicates too), clean URLs, Razorpay as deployed, insights form blank (MIGRATION_LOG §2). Open: sub-apps (Phase 5), sitemap (Phase 6) |
+| Step 0 — decisions | Mostly answered | — | 2026-11-20/21: keep sidebar nav, keep all pages (duplicates too), clean URLs, Razorpay as deployed, insights form blank (MIGRATION_LOG §2). 2026-12-01: sub-apps merged (D13). Open: sitemap (Phase 6) |
 | 1 — Foundations + homepage | **Done** (approved 2026-11-20) | local branch `claude/zen-pare-8b164c` (not pushed) | `web/` scaffolded (Next.js 16.4 App Router, TS strict). Shared foundations built. Homepage matches old `index.html` at 375/768/1440 px (same page heights, 0.005–0.017% pixel diff = image anti-aliasing). See Phase 1 notes below. |
 | 2 — Simple pages | **Done** (approved 2026-11-21) | local branch `claude/zen-pare-8b164c` (not pushed) | 10 pages migrated (about, services, strategy, our-approach, organizational-design, privacy-policy, terms-of-use, insights, insight, what-is-management-consulting). All match the old pages at 375/768/1440 px (identical heights; ≤0.09% pixels, explained in MIGRATION_LOG §5). Decisions D2–D6 in MIGRATION_LOG §2. |
 | 3 — Service pages | **In review** | local branch `claude/zen-pare-8b164c` (not pushed) | All 20 pages migrated (incl. duplicates kept per D7). See MIGRATION_LOG §5 "Phases 3 + 4". |
 | 4 — Heavy pages | **In review** | local branch `claude/zen-pare-8b164c` (not pushed) | All 8 pages migrated. Every old page now has a route (39 + Search Console file). See MIGRATION_LOG §5. |
-| 5 — Sub-apps | Not started | | |
+| 5 — Sub-apps | **In review** | local branch `claude/phase5-subapps-69003c` (not pushed; cut from `claude/zen-pare-8b164c`) | launchpad, offers, HR login + dashboard migrated (legacy islands, D14) + 13 API routes in TypeScript + `proxy.ts`. Pages match the old ones at 375/768/1440 px (0 % except font smoothing on the HR login); 61/61 API tests. Two live bugs found and fixed: launchpad APIs crash, offers APIs missing. See MIGRATION_LOG §5 "Phase 5". |
 | 6 — Cutover | Not started | | |
 
 ### Phase 1 notes (for review and for later phases)
