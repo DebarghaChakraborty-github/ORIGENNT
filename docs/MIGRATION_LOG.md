@@ -252,7 +252,7 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 - Shared additions during review: `GoogleAnalytics` component, converter drops inline `on*` attributes and lists
   them, ESLint exemptions for ported markup, `(sidebar)` home links are deliberate full page loads.
 
-### Phases 3 + 4 — all remaining pages (in review, 2026-11-23)
+### Phases 3 + 4 — all remaining pages (done, approved 2026-12-05; commit 9058e0e)
 - **28 pages migrated** (20 service/sidebar pages, 4 homepage-style pages, 4 standalone pages) by 12 agents
   (6 Sonnet for standard pages, 6 Opus for the complex/heavy ones) from `docs/migration/PORTING_BRIEF.md` +
   `scripts/scaffold-page.mjs` (now handles all three page families). Decisions D7–D12 (§2).
