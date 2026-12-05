@@ -1,0 +1,10 @@
+/* Phase 6 (D21): campus ambassador — ticker stays in its band; on phones the top bar drops its label pill so the
+   "Apply Now" button stays on screen. */
+.ticker-wrap {
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .topbar .tb-pill {
+    display: none;
+  }
+}

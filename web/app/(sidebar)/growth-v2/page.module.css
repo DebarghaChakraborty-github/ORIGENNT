@@ -512,6 +512,38 @@ html:where(:has(.growthV2Page)){scroll-behavior:smooth;}
 @media(max-width:640px){
   :where(html:has(.growthV2Page)) :global(.gcx-rhythm-row){grid-template-columns:1fr;}
 }
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.growthV2Page)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.growthV2Page)) :global(.meta-ribbon),
+:where(html:has(.growthV2Page)) :global(
+.svc-tabs),
+:where(html:has(.growthV2Page)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.growthV2Page)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.growthV2Page)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.growthV2Page)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.growthV2Page)) :global(.marquee-wrap),
+:where(html:has(.growthV2Page)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
+/*  ── fixes/topbar-links-phone.css ──  */
+@media (max-width: 640px) {
+  :where(html:has(.growthV2Page)) :global(.topbar-links),
+:where(html:has(.growthV2Page)) :global(
+  .topnav-links) {
+    display: none;
+  }
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

@@ -4470,6 +4470,13 @@ html:where(:has(.partnerProgramPage)){width:100%;max-width:100%;overflow-x:clip;
  :where(html:has(.partnerProgramPage)) :global(.partner-page) :global(#commercial-model) :global(.commercial-structure-card) h3{font-size:24px!important}
 }
 @media(prefers-reduced-motion:reduce){:where(html:has(.partnerProgramPage)) :global(.partner-page) :global(#commercial-model) :global(.commercial-card-photo) img{transition:none!important}:where(html:has(.partnerProgramPage)) :global(.partner-page) :global(#commercial-model) :global(.commercial-structure-card):hover :global(.commercial-card-photo) img{transform:none!important}}
+/*  ── fixes/site-header.css ──  */
+:where(html:has(.partnerProgramPage)) :global(.main-nav) :global(.nav-inner) {
+  position: relative;
+}
+:where(html:has(.partnerProgramPage)) :global(.main-nav) :global(.nav-item):global(.has-menu) {
+  position: static;
+}
 @keyframes heroBreath {
   from { transform:scale(1.04) translate3d(0,0,0); }
   to { transform:scale(1.10) translate3d(-1%,1%,0); }

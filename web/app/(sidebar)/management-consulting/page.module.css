@@ -392,7 +392,131 @@ html:where(:has(.managementConsultingPage)){scroll-behavior:smooth;}
 :where(html:has(.managementConsultingPage)) object,
 :where(html:has(.managementConsultingPage)) svg,
 :where(html:has(.managementConsultingPage)) video{display:block;vertical-align:middle}:where(html:has(.managementConsultingPage)) img,
-:where(html:has(.managementConsultingPage)) video{max-width:100%;height:auto}:where(html:has(.managementConsultingPage)) [hidden]:where(:not([hidden=until-found])){display:none}
+:where(html:has(.managementConsultingPage)) video{max-width:100%;height:auto}:where(html:has(.managementConsultingPage)) [hidden]:where(:not([hidden=until-found])){display:none}/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.managementConsultingPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.managementConsultingPage)) :global(.meta-ribbon),
+:where(html:has(.managementConsultingPage)) :global(
+.svc-tabs),
+:where(html:has(.managementConsultingPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.managementConsultingPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.managementConsultingPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.managementConsultingPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.managementConsultingPage)) :global(.marquee-wrap),
+:where(html:has(.managementConsultingPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
+/*  ── fixes/management-consulting.css ──  */
+:where(html:has(.managementConsultingPage)) :global(.hamburger) {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 300;
+  background: var(--black);
+  border: none;
+  padding: 13px;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+:where(html:has(.managementConsultingPage)) :global(.hamburger) span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--white);
+}
+:where(html:has(.managementConsultingPage)) :global(.overlay) {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+}
+@media (max-width: 1024px) {
+  :root:where(:has(.managementConsultingPage)) {
+    --sidebar: 0px;
+  }
+  :where(html:has(.managementConsultingPage)) :global(.sidebar) {
+    transform: translateX(-300px);
+  }
+  :where(html:has(.managementConsultingPage)) :global(.sidebar):global(.open) {
+    transform: translateX(0);
+  }
+  :where(html:has(.managementConsultingPage)) :global(.main) {
+    margin-left: 0;
+  }
+  :where(html:has(.managementConsultingPage)) :global(.topbar) {
+    left: 0;
+    padding: 0 20px 0 76px;
+  }
+  :where(html:has(.managementConsultingPage)) :global(.hamburger) {
+    display: flex;
+  }
+  :where(html:has(.managementConsultingPage)) :global(.overlay):global(.show) {
+    display: block;
+  }
+}
+@media (max-width: 640px) {
+  :where(html:has(.managementConsultingPage)) :global(.topbar) :global(.back-link) {
+    display: none;
+  }
+}
+@media (max-width: 1024px) {
+  :where(html:has(.managementConsultingPage)) :global(.hero-inner),
+:where(html:has(.managementConsultingPage)) :global(
+  .what-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .how-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .whom-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .calc-inner),
+:where(html:has(.managementConsultingPage)) :global(
+  .cta-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  :where(html:has(.managementConsultingPage)) :global(.main) section,
+:where(html:has(.managementConsultingPage)) :global(
+  .main) :global(.meta-ribbon),
+:where(html:has(.managementConsultingPage)) :global(
+  .main) :global(.hero-strip) {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  :where(html:has(.managementConsultingPage)) :global(.hero-strip),
+:where(html:has(.managementConsultingPage)) :global(
+  .db-row) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  :where(html:has(.managementConsultingPage)) :global(.practice-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .outcome-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .sq-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .calc-toggle-grid),
+:where(html:has(.managementConsultingPage)) :global(
+  .ai-header),
+:where(html:has(.managementConsultingPage)) :global(
+  .cta-form-row),
+:where(html:has(.managementConsultingPage)) :global(
+  .insight-stat-row) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

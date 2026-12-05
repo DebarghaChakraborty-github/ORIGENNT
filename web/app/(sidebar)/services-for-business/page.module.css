@@ -448,7 +448,30 @@ html:where(:has(.servicesForBusinessPage)){scroll-behavior:smooth;}
 :where(html:has(.servicesForBusinessPage)) object,
 :where(html:has(.servicesForBusinessPage)) svg,
 :where(html:has(.servicesForBusinessPage)) video{display:block;vertical-align:middle}:where(html:has(.servicesForBusinessPage)) img,
-:where(html:has(.servicesForBusinessPage)) video{max-width:100%;height:auto}:where(html:has(.servicesForBusinessPage)) [hidden]:where(:not([hidden=until-found])){display:none}
+:where(html:has(.servicesForBusinessPage)) video{max-width:100%;height:auto}:where(html:has(.servicesForBusinessPage)) [hidden]:where(:not([hidden=until-found])){display:none}/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.servicesForBusinessPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.servicesForBusinessPage)) :global(.meta-ribbon),
+:where(html:has(.servicesForBusinessPage)) :global(
+.svc-tabs),
+:where(html:has(.servicesForBusinessPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.servicesForBusinessPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.servicesForBusinessPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.servicesForBusinessPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.servicesForBusinessPage)) :global(.marquee-wrap),
+:where(html:has(.servicesForBusinessPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

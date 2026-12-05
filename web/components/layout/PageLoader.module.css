@@ -254,6 +254,7 @@
   --orx-liquid-shadow:0 12px 34px rgba(22,15,16,.09), inset 0 1px 0 rgba(255,255,255,.82); }
 :where(html:has(.pageLoader)) :where(:global(#orx-page-loader)) :where(a,button,input,select,textarea,[tabindex]):focus-visible,
 :where(html:has(.pageLoader)) :where(a,button,input,select,textarea,[tabindex]):focus-visible:where(:global(#orx-page-loader)){outline-color:#c91425!important;box-shadow:0 0 0 3px rgba(201,20,37,.18)!important;}
+/*  ── fixes/site-header.css ──  */
 @keyframes orxLoaderSpin{to{transform:rotate(360deg)}}
 @keyframes orxLoaderPulse{0%,100%{transform:scale(.985);opacity:.45}50%{transform:scale(1.025);opacity:.95}}
 @keyframes orxLoaderBreath{0%,100%{transform:scale(.99)}50%{transform:scale(1)}}

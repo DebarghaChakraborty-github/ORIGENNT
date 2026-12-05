@@ -4253,6 +4253,13 @@ html:where(:has(.careersPage)){font-size:clamp(14px,.35vw + 12px,18px);-webkit-t
 @media(prefers-reduced-motion:reduce){:where(html:has(.careersPage)) :global(.career-finder-card),
 :where(html:has(.careersPage)) :global(.career-action-primary){transition:none!important}:where(html:has(.careersPage)) :global(.career-finder-card):hover,
 :where(html:has(.careersPage)) :global(.career-action-primary):hover{transform:none}}
+/*  ── fixes/site-header.css ──  */
+:where(html:has(.careersPage)) :global(.main-nav) :global(.nav-inner) {
+  position: relative;
+}
+:where(html:has(.careersPage)) :global(.main-nav) :global(.nav-item):global(.has-menu) {
+  position: static;
+}
 @keyframes heroBreath {
   from { transform:scale(1.04) translate3d(0,0,0); }
   to { transform:scale(1.10) translate3d(-1%,1%,0); }

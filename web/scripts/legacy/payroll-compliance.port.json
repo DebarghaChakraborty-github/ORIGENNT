@@ -1,6 +1,15 @@
 {
   "html": "../../../payroll-compliance.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/payroll-compliance.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

@@ -1,0 +1,12 @@
+/* Phase 6 (D21): studio — the toolbar buttons can be swiped sideways on small screens instead of sticking out. */
+#toolbar,
+#toolbar .tb-group {
+  min-width: 0;
+}
+#toolbar .tb-group {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#toolbar .tb-group::-webkit-scrollbar {
+  display: none;
+}

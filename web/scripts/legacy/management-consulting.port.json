@@ -4,6 +4,14 @@
     {
       "afterHeadStyles": true,
       "file": "tailwind-cdn-preflight.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/management-consulting.css"
     }
   ],
   "regions": {},

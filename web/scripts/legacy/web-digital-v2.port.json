@@ -1,6 +1,11 @@
 {
   "html": "../../../web_digital_v2.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

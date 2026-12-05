@@ -549,7 +549,46 @@ html:where(:has(.affiliatePage)) { scroll-behavior: smooth; font-size: 16px; }
 :where(html:has(.affiliatePage)) object,
 :where(html:has(.affiliatePage)) svg,
 :where(html:has(.affiliatePage)) video{display:block;vertical-align:middle}:where(html:has(.affiliatePage)) img,
-:where(html:has(.affiliatePage)) video{max-width:100%;height:auto}:where(html:has(.affiliatePage)) [hidden]:where(:not([hidden=until-found])){display:none}
+:where(html:has(.affiliatePage)) video{max-width:100%;height:auto}:where(html:has(.affiliatePage)) [hidden]:where(:not([hidden=until-found])){display:none}/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.affiliatePage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.affiliatePage)) :global(.meta-ribbon),
+:where(html:has(.affiliatePage)) :global(
+.svc-tabs),
+:where(html:has(.affiliatePage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.affiliatePage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.affiliatePage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.affiliatePage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.affiliatePage)) :global(.marquee-wrap),
+:where(html:has(.affiliatePage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
+/*  ── fixes/topbar-links-phone.css ──  */
+@media (max-width: 640px) {
+  :where(html:has(.affiliatePage)) :global(.topbar-links),
+:where(html:has(.affiliatePage)) :global(
+  .topnav-links) {
+    display: none;
+  }
+}
+/*  ── fixes/affiliate.css ──  */
+@media (max-width: 640px) {
+  :where(html:has(.affiliatePage)) :global(.hero-inner),
+:where(html:has(.affiliatePage)) :global(
+  .calc-wrap) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 @keyframes blobFloat {
   0%   { transform: translate(0, 0) scale(1); }

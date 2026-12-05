@@ -157,4 +157,28 @@ html:where(:has(.termsOfUsePage)){scroll-behavior:smooth;}
   :where(html:has(.termsOfUsePage)) :global(.def-grid){grid-template-columns:1fr;}
 }
 @media(max-width:640px){:where(html:has(.termsOfUsePage)) :global(.footer-top){grid-template-columns:1fr;}}
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.termsOfUsePage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.termsOfUsePage)) :global(.meta-ribbon),
+:where(html:has(.termsOfUsePage)) :global(
+.svc-tabs),
+:where(html:has(.termsOfUsePage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.termsOfUsePage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.termsOfUsePage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.termsOfUsePage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.termsOfUsePage)) :global(.marquee-wrap),
+:where(html:has(.termsOfUsePage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes fu{to{opacity:1;transform:none;}}

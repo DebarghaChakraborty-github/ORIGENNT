@@ -1,6 +1,11 @@
 {
   "html": "../../../insights.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/insights.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

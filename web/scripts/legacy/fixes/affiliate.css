@@ -1,0 +1,7 @@
+/* Phase 6 (D21): affiliate — hero and calculator columns fit the screen on phones. */
+@media (max-width: 640px) {
+  .hero-inner,
+  .calc-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

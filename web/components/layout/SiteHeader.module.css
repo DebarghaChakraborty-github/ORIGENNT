@@ -749,3 +749,12 @@ html:global(.orx-cursor-ready):where(:has(.siteHeader):not(:has([data-legacy-chr
 }
 @media(prefers-reduced-motion:reduce){:where(html:has(.siteHeader):not(:has([data-legacy-chrome]))) :where(:global(.utility), :global(.main-nav), :global(.mobile-menu-layer)) :where(:global(.btn),:global(.navcta),:global(.primary-button),:global(.lp-launch-button),:global(.orx-festive-trigger),:global(#orx-festive-trigger),:global(.profile-card),:global(.orx-question),:global(.orx-map-node),:global(.offer),:global(.hero-tab)),
 :where(html:has(.siteHeader):not(:has([data-legacy-chrome]))) :where(:global(.btn),:global(.navcta),:global(.primary-button),:global(.lp-launch-button),:global(.orx-festive-trigger),:global(#orx-festive-trigger),:global(.profile-card),:global(.orx-question),:global(.orx-map-node),:global(.offer),:global(.hero-tab)):where(:global(.utility), :global(.main-nav), :global(.mobile-menu-layer)){transition:none!important}}
+/*  ── fixes/site-header.css ──  */
+:where(html:has(.siteHeader):not(:has([data-legacy-chrome]))) :where(:global(.utility), :global(.main-nav), :global(.mobile-menu-layer)) :global(.main-nav) :global(.nav-inner),
+:where(html:has(.siteHeader):not(:has([data-legacy-chrome]))) :global(.main-nav):where(:global(.utility), :global(.main-nav), :global(.mobile-menu-layer)) :global(.nav-inner) {
+  position: relative;
+}
+:where(html:has(.siteHeader):not(:has([data-legacy-chrome]))) :where(:global(.utility), :global(.main-nav), :global(.mobile-menu-layer)) :global(.main-nav) :global(.nav-item):global(.has-menu),
+:where(html:has(.siteHeader):not(:has([data-legacy-chrome]))) :global(.main-nav):where(:global(.utility), :global(.main-nav), :global(.mobile-menu-layer)) :global(.nav-item):global(.has-menu) {
+  position: static;
+}

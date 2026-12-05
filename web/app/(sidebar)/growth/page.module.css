@@ -450,6 +450,38 @@ html:where(:has(.growthPage)){scroll-behavior:smooth;}
 }
 @media(max-width:640px){:where(html:has(.growthPage)) :global(.hero-strip){grid-template-columns:1fr 1fr;}:where(html:has(.growthPage)) :global(.pr-grid){grid-template-columns:1fr;}:where(html:has(.growthPage)) :global(.footer-top){grid-template-columns:1fr;}:where(html:has(.growthPage)) :global(.shift-inner){grid-template-columns:1fr;}:where(html:has(.growthPage)) :global(.cta-row2),
 :where(html:has(.growthPage)) :global(.rzp-row){grid-template-columns:1fr;}:where(html:has(.growthPage)) :global(.q-stats){grid-template-columns:1fr 1fr;}}
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.growthPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.growthPage)) :global(.meta-ribbon),
+:where(html:has(.growthPage)) :global(
+.svc-tabs),
+:where(html:has(.growthPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.growthPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.growthPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.growthPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.growthPage)) :global(.marquee-wrap),
+:where(html:has(.growthPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
+/*  ── fixes/topbar-links-phone.css ──  */
+@media (max-width: 640px) {
+  :where(html:has(.growthPage)) :global(.topbar-links),
+:where(html:has(.growthPage)) :global(
+  .topnav-links) {
+    display: none;
+  }
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

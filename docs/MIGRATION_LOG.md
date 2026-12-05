@@ -108,6 +108,7 @@ web-hr/         app/page.tsx (dashboard at / and /index.html) · app/login/page.
 | D18 | 2026-12-01 | Seal loader moved from the root layout into the `(site)`/`(sidebar)`/`(standalone)` layouts + 404 page; it now remembers it has run, so it shows once per full page load as before | No visible change on the 39 pages; the offers page has no loader, as before |
 | D19 | 2026-12-05 | Old links to pages that **never existed** (typos such as `terms.html`, `approach.html`, `affiliates.html`, `origennt-growth.html`, `web-digital-services`) now **301 to the obvious existing page** (`deadLinkRedirects` in `lib/routes.ts`). The links in the pages stay as they were | No more dead ends from those links |
 | D20 | 2026-12-05 | **Go-live SEO (Phase 6, local part):** every page's canonical (and `og:url`, where the page has one) is its new clean URL (several old ones pointed at non-existent or other pages); `/sitemap.xml` generated from the real routes (40 URLs, replaces the hand-written one with ~130 URLs); `/robots.txt` as before; every old `*.html` URL → 301 to its new URL; old PDFs/images not referenced by any page but publicly linkable (`company_profile.pdf`, `brochures/Web_Digital_Brochure.pdf`, `assets/origennt_seal.png`, `assets/career_advice.webp`, `origennt_logo.png`) copied to the same URLs; the launchpad security headers apply site-wide | Titles, descriptions, OG, robots and JSON-LD otherwise unchanged (checked against the old pages) |
+| D21 | 2026-12-05 | **Layout fixes on top of the legacy CSS** (your request: "alignment issues all over the pages"). Until now old layout bugs were reproduced on purpose (D7, "exactly as deployed"); they are now fixed. Fixes are hand-written files in `web/scripts/legacy/fixes/*.css`, appended after a page's legacy CSS by `port-legacy-css.mjs` (`"insert": [{ "atEnd": true, … }]`), scoped like every legacy rule; the generated CSS is still never edited by hand. What changed: header dropdowns centred on the header (were hanging off the page); no page scrolls sideways any more at 375/768/1440 px; management-consulting got a phone/tablet layout (it had none) | Pages look the same on desktop; on phones/tablets nothing sticks out or scrolls sideways |
 
 ---
 
@@ -350,6 +351,26 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
   - Sub-apps (`web-launchpad`, `web-hr`) re-checked in Phase 5 (61/61 API tests, visual 0 %).
   - Not done locally: Lighthouse (not installed), a real payment, real form submissions (would send real emails).
 
+### Layout fixes (2026-12-05, decision D21)
+- **Header "What We Do" / "Industries" / "About" dropdowns** (homepage, careers, partner-program, global-consulting-
+  index, enquiry, contact-us): each 860 px panel was centred on its own button, so near the screen edges it hung out
+  of the page (at 1280 px "What We Do" started 91 px off the left edge, "About" ended 71 px past the right edge);
+  the hidden "About" panel also made those pages 55–77 px wider than the screen at 1440 px (the "68 px horizontal
+  scroll" noted in Phase 1). Panels are now centred under the header: always inside the page (checked 1100–1920 px).
+- **Sideways scrolling removed** (`fixes/sidebar-common.css` + page files): terms-of-use, talent-acquisition,
+  payroll-compliance, audit-solutions, services-for-business, campus, growth, growth-v2, business-registration,
+  affiliate, web-digital, web-digital-v2 (phones/tablets; web-digital also at 1440), insights (phones/tablets),
+  campus-ambassador and studio (cut-off top-bar buttons). Causes: decorative backgrounds and scroll-reveal elements
+  starting off to the side, tickers without clipping, tab/info strips that can't wrap (now swipeable), top bars too
+  wide for phones (section links hidden below 640 px, the button stays), a giant watermark on insights.
+- **management-consulting** had no phone/tablet layout: its 300 px sidebar always showed and the page was 1,204 px
+  wide on phones. Now like the other sidebar pages below 1024 px (menu button + sidebar slides in, tested), and
+  its grids stack into one column on phones.
+- **Check:** scan of all 40 pages at 375/768/1440 px: page width = screen width everywhere. Remaining: the pulsing
+  ring of the chat button on /web-digital-v2 is cut at the screen edge (no scrolling). Desktop (1440) comparison
+  against the old pages for every changed page: identical heights, 0–0.6 % pixels (web-digital-v2 1.9 %, its charts,
+  as before) — the fixes only act where something stuck out, plus phones/tablets.
+
 ---
 
 ## 6. Old bugs found (fixed or reproduced)
@@ -358,7 +379,7 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 | --- | --- | --- |
 | 12 nav/footer links | pointed to `management-consulting.html`, which never existed | Now `/management-consulting` (D5) |
 | Sidebar on ~10 pages | links to `services/*.html` (folder never existed) | Canonical sidebar links to real routes |
-| index.html | 68 px horizontal scroll at 1440 px | Reproduced (visual parity); fix later if wanted |
+| index.html (and the 5 other homepage-style pages) | 68 px horizontal scroll at 1440 px — caused by the hidden "About" dropdown panel | **Fixed** (D21) |
 | careers.html, origennt_partner_program.html | JS errors on null elements (plan §2) | To handle in Phase 4 |
 | terms-of-use.html, insights.html | smooth-scroll script threw on `href="#"` | New components guard it (browser default jump to top) |
 | insights.html | "Execution Diagnostic" button links to a placeholder `https://forms.gle/YOUR_GFORM_ID` | **Kept — needs the real Google Form URL** |

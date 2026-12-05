@@ -20,7 +20,8 @@
  * Config:
  *   {
  *     "html": "../index.html",                       // legacy page
- *     "insert": [{ "afterHeadStyles": true, "file": "scripts/legacy/tailwind-cdn-index.css" }],
+ *     "insert": [{ "afterHeadStyles": true, "file": "scripts/legacy/tailwind-cdn-index.css" },
+ *                { "atEnd": true, "file": "scripts/legacy/fixes/<page>.css" }],   // layout fixes (D21), win the cascade
  *     "outputs": [
  *       { "file": "app/page.module.css", "marker": "home", "region": "*" },   // every rule
  *       { "file": "components/layout/SiteHeader.module.css", "marker": "siteHeader",
@@ -74,6 +75,9 @@ styles.forEach((s, i) => {
   blocks.push({ label: s.id || `style#${i}`, css: s.css });
   if (i === lastHead) for (const ins of cfg.insert ?? []) if (ins.afterHeadStyles) blocks.push({ label: ins.file, css: ins.css });
 });
+// Layout fixes on top of the legacy CSS (Phase 6, decision D21): appended after every legacy block, so they win
+// the cascade, and scoped exactly like the legacy rules. Hand-written, in scripts/legacy/fixes/.
+for (const ins of cfg.insert ?? []) if (ins.atEnd) blocks.push({ label: ins.file, css: ins.css });
 
 /* ---------- 2. region token sets (class + id names present inside each region) ---------- */
 const attr = (n, name) => n.attrs?.find((a) => a.name === name)?.value;

@@ -4,6 +4,10 @@
     {
       "afterHeadStyles": true,
       "file": "tailwind-cdn-index.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/site-header.css"
     }
   ],
   "regions": {},

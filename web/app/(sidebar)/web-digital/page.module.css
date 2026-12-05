@@ -797,6 +797,30 @@ html:where(:has(.webDigitalPage)){scroll-behavior:smooth;-webkit-text-size-adjus
   :where(html:has(.webDigitalPage)) :global(.ps-grid3){grid-template-columns:1fr;}
   :where(html:has(.webDigitalPage)) :global(.ps-stats-row){grid-template-columns:1fr 1fr;}
 }
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.webDigitalPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.webDigitalPage)) :global(.meta-ribbon),
+:where(html:has(.webDigitalPage)) :global(
+.svc-tabs),
+:where(html:has(.webDigitalPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.webDigitalPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.webDigitalPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.webDigitalPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.webDigitalPage)) :global(.marquee-wrap),
+:where(html:has(.webDigitalPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
 @keyframes slideInL{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:none;}}

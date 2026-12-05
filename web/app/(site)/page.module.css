@@ -3835,6 +3835,13 @@ html:where(:has(.home)){font-size:clamp(14px,.35vw + 12px,18px);-webkit-text-siz
 }
 @media(prefers-reduced-motion:reduce){:where(html:has(.home)) :global(#profile) :global(.profile-card),
 :where(html:has(.home)) :global(#profile) :global(.profile-card):before{transition:none}}
+/*  ── fixes/site-header.css ──  */
+:where(html:has(.home)) :global(.main-nav) :global(.nav-inner) {
+  position: relative;
+}
+:where(html:has(.home)) :global(.main-nav) :global(.nav-item):global(.has-menu) {
+  position: static;
+}
 @keyframes heroBreath {
   from { transform:scale(1.04) translate3d(0,0,0); }
   to { transform:scale(1.10) translate3d(-1%,1%,0); }

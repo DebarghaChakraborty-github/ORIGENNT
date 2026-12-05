@@ -387,6 +387,30 @@ html:where(:has(.auditSolutionsPage)){scroll-behavior:smooth;}
   :where(html:has(.auditSolutionsPage)) :global(.pricing-note){padding:20px 32px;}
 }
 @media(max-width:700px){:where(html:has(.auditSolutionsPage)) :global(.audit-grid){grid-template-columns:1fr;}:where(html:has(.auditSolutionsPage)) :global(.pkg-grid){grid-template-columns:1fr;}:where(html:has(.auditSolutionsPage)) :global(.dark-stats){grid-template-columns:1fr;}}
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.auditSolutionsPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.auditSolutionsPage)) :global(.meta-ribbon),
+:where(html:has(.auditSolutionsPage)) :global(
+.svc-tabs),
+:where(html:has(.auditSolutionsPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.auditSolutionsPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.auditSolutionsPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.auditSolutionsPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.auditSolutionsPage)) :global(.marquee-wrap),
+:where(html:has(.auditSolutionsPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

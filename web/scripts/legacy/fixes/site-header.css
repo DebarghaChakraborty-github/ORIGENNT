@@ -1,0 +1,11 @@
+/*
+ * Phase 6 (D21): header dropdowns ("What We Do", "Industries", "About"). Each 860 px panel was centred on its own
+ * button, so near the screen edges it hung outside the page (and, while hidden, made the page 55–77 px wider
+ * than the screen at 1440 px). Panels are now centred on the header instead: always inside the page.
+ */
+.main-nav .nav-inner {
+  position: relative;
+}
+.main-nav .nav-item.has-menu {
+  position: static;
+}

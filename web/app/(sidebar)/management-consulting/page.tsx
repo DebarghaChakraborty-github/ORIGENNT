@@ -32,7 +32,7 @@ export default function Page() {
   return (
     <>
       <LegacyRazorpayScript />
-      <SidebarShell classes="compact" overlay="none" hamburger={false} active="/management-consulting" />
+      <SidebarShell classes="compact" overlay="overlay" active="/management-consulting" />
       <main className={`main ${s.managementConsultingPage} ${libreBaskerville.variable} ${outfit300to900.variable}`}>
         {/* TOPBAR */}
         <div className="topbar">

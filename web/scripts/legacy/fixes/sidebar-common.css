@@ -1,0 +1,30 @@
+/*
+ * Layout fixes (Phase 6, decision D21) for pages with the dark left sidebar. Appended after the page's legacy CSS
+ * by port-legacy-css.mjs (so they win the cascade) and scoped to the page like every legacy rule.
+ * The legacy pages stuck out sideways on phones/tablets (decorative hero backgrounds, scroll-reveal elements
+ * starting off to the side, tickers), which made the whole page scroll horizontally.
+ */
+
+/* The content column never scrolls sideways; decorative overflow is clipped (sticky elements keep working). */
+.main {
+  overflow-x: clip;
+}
+
+/* Rows of tabs / chips / info cells that cannot wrap: swipe them sideways instead of letting them stick out. */
+.meta-ribbon,
+.svc-tabs,
+.toc-inner {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.meta-ribbon::-webkit-scrollbar,
+.svc-tabs::-webkit-scrollbar,
+.toc-inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tickers: the moving track must stay inside its band. */
+.marquee-wrap,
+.ticker-wrap {
+  overflow: hidden;
+}

@@ -473,6 +473,30 @@ html:where(:has(.talentAcquisitionPage)){scroll-behavior:smooth;}
   :where(html:has(.talentAcquisitionPage)) :global(.ip-stats){grid-template-columns:1fr 1fr;}
   :where(html:has(.talentAcquisitionPage)) :global(.cs-metrics){flex-direction:column;}
 }
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.talentAcquisitionPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.talentAcquisitionPage)) :global(.meta-ribbon),
+:where(html:has(.talentAcquisitionPage)) :global(
+.svc-tabs),
+:where(html:has(.talentAcquisitionPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.talentAcquisitionPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.talentAcquisitionPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.talentAcquisitionPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.talentAcquisitionPage)) :global(.marquee-wrap),
+:where(html:has(.talentAcquisitionPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}
 @keyframes panelIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}

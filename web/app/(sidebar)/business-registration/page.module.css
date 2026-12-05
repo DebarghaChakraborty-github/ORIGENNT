@@ -427,6 +427,30 @@ html:where(:has(.businessRegistrationPage)){scroll-behavior:smooth;}
   :where(html:has(.businessRegistrationPage)) :global(.ec-stats),
 :where(html:has(.businessRegistrationPage)) :global(.ec-who-grid){grid-template-columns:1fr 1fr;}
 }
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.businessRegistrationPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.businessRegistrationPage)) :global(.meta-ribbon),
+:where(html:has(.businessRegistrationPage)) :global(
+.svc-tabs),
+:where(html:has(.businessRegistrationPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.businessRegistrationPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.businessRegistrationPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.businessRegistrationPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.businessRegistrationPage)) :global(.marquee-wrap),
+:where(html:has(.businessRegistrationPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}
 @keyframes hzoom{to{transform:scale(1);}}

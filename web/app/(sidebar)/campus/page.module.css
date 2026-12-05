@@ -457,6 +457,42 @@ html:where(:has(.campusPage)){scroll-behavior:smooth;}
   :where(html:has(.campusPage)) :global(.company-offering),
 :where(html:has(.campusPage)) :global(.student-journey){grid-template-columns:1fr;}
 }
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.campusPage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.campusPage)) :global(.meta-ribbon),
+:where(html:has(.campusPage)) :global(
+.svc-tabs),
+:where(html:has(.campusPage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.campusPage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.campusPage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.campusPage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.campusPage)) :global(.marquee-wrap),
+:where(html:has(.campusPage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
+/*  ── fixes/campus.css ──  */
+:where(html:has(.campusPage)) :global(.aud-switch) {
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  :where(html:has(.campusPage)) :global(.data-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(html:has(.campusPage)) :global(.cv-row) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

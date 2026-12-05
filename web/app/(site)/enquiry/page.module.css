@@ -4134,7 +4134,13 @@ html:where(:has(.enquiryPage)),
 :where(html:has(.enquiryPage)) object,
 :where(html:has(.enquiryPage)) svg,
 :where(html:has(.enquiryPage)) video{display:block;vertical-align:middle}:where(html:has(.enquiryPage)) img,
-:where(html:has(.enquiryPage)) video{max-width:100%;height:auto}:where(html:has(.enquiryPage)) [hidden]:where(:not([hidden=until-found])){display:none}:where(html:has(.enquiryPage)) :global(.container){width:100%}@media (min-width: 640px){:where(html:has(.enquiryPage)) :global(.container){max-width:640px}}@media (min-width: 768px){:where(html:has(.enquiryPage)) :global(.container){max-width:768px}}@media (min-width: 1024px){:where(html:has(.enquiryPage)) :global(.container){max-width:1024px}}@media (min-width: 1280px){:where(html:has(.enquiryPage)) :global(.container){max-width:1280px}}@media (min-width: 1536px){:where(html:has(.enquiryPage)) :global(.container){max-width:1536px}}:where(html:has(.enquiryPage)) :global(.visible){visibility:visible}
+:where(html:has(.enquiryPage)) video{max-width:100%;height:auto}:where(html:has(.enquiryPage)) [hidden]:where(:not([hidden=until-found])){display:none}:where(html:has(.enquiryPage)) :global(.container){width:100%}@media (min-width: 640px){:where(html:has(.enquiryPage)) :global(.container){max-width:640px}}@media (min-width: 768px){:where(html:has(.enquiryPage)) :global(.container){max-width:768px}}@media (min-width: 1024px){:where(html:has(.enquiryPage)) :global(.container){max-width:1024px}}@media (min-width: 1280px){:where(html:has(.enquiryPage)) :global(.container){max-width:1280px}}@media (min-width: 1536px){:where(html:has(.enquiryPage)) :global(.container){max-width:1536px}}:where(html:has(.enquiryPage)) :global(.visible){visibility:visible}/*  ── fixes/site-header.css ──  */
+:where(html:has(.enquiryPage)) :global(.main-nav) :global(.nav-inner) {
+  position: relative;
+}
+:where(html:has(.enquiryPage)) :global(.main-nav) :global(.nav-item):global(.has-menu) {
+  position: static;
+}
 @keyframes heroBreath {
   from { transform:scale(1.04) translate3d(0,0,0); }
   to { transform:scale(1.10) translate3d(-1%,1%,0); }

@@ -1,6 +1,11 @@
 {
   "html": "../../../studio.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/studio.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

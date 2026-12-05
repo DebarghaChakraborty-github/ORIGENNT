@@ -1,0 +1,7 @@
+/* Phase 6 (D21): in-page top bar — on phones its section links + button don't fit in one row; keep the button. */
+@media (max-width: 640px) {
+  .topbar-links,
+  .topnav-links {
+    display: none;
+  }
+}

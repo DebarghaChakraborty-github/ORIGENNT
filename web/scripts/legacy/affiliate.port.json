@@ -4,6 +4,18 @@
     {
       "afterHeadStyles": true,
       "file": "tailwind-cdn-preflight.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/topbar-links-phone.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/affiliate.css"
     }
   ],
   "regions": {},

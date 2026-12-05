@@ -1,0 +1,17 @@
+/* Phase 6 (D21): insights — the faint "EXECUTE" watermark behind the final call-to-action was wider than phones and
+   tablets (page scrolled sideways); it is now clipped to its section. The top bar's section links don't fit below
+   900 px, and on phones the "Insights" label goes too, so the diagnostic button stays on screen. */
+.final-cta {
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .tb-nav-link {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .tb-sep,
+  .tb-section {
+    display: none;
+  }
+}

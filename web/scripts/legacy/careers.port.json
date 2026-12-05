@@ -1,6 +1,11 @@
 {
   "html": "../../../careers.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/site-header.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

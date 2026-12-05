@@ -1,6 +1,11 @@
 {
   "html": "../../../campus-ambassador.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/campus-ambassador.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

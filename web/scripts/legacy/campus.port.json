@@ -1,6 +1,15 @@
 {
   "html": "../../../campus.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/campus.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

@@ -1,6 +1,15 @@
 {
   "html": "../../../growth.html",
-  "insert": [],
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/topbar-links-phone.css"
+    }
+  ],
   "regions": {},
   "stateTokens": [],
   "outputs": [

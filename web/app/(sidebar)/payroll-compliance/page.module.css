@@ -404,6 +404,36 @@ html:where(:has(.payrollCompliancePage)){scroll-behavior:smooth;}
   :where(html:has(.payrollCompliancePage)) footer{flex-direction:column;gap:14px;align-items:flex-start;padding:32px;}
 }
 @media(max-width:640px){:where(html:has(.payrollCompliancePage)) :global(.hero-strip){grid-template-columns:1fr 1fr;}:where(html:has(.payrollCompliancePage)) :global(.cal-grid){grid-template-columns:1fr;}}
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.payrollCompliancePage)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.payrollCompliancePage)) :global(.meta-ribbon),
+:where(html:has(.payrollCompliancePage)) :global(
+.svc-tabs),
+:where(html:has(.payrollCompliancePage)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.payrollCompliancePage)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.payrollCompliancePage)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.payrollCompliancePage)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.payrollCompliancePage)) :global(.marquee-wrap),
+:where(html:has(.payrollCompliancePage)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
+/*  ── fixes/payroll-compliance.css ──  */
+@media (max-width: 640px) {
+  :where(html:has(.payrollCompliancePage)) :global(.hero-strip) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
 @keyframes hzoom{to{transform:scale(1);}}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fl{to{opacity:1;transform:none;}}

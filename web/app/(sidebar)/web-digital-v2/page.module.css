@@ -593,6 +593,30 @@ html:where(:has(.webDigitalV2Page)){scroll-behavior:smooth;-webkit-text-size-adj
   :where(html:has(.webDigitalV2Page)) :global(.portfolio-grid){grid-template-columns:1fr;}
   :where(html:has(.webDigitalV2Page)) footer :global(.footer-top){grid-template-columns:1fr;}
 }
+/*  ── fixes/sidebar-common.css ──  */
+:where(html:has(.webDigitalV2Page)) :global(.main) {
+  overflow-x: clip;
+}
+:where(html:has(.webDigitalV2Page)) :global(.meta-ribbon),
+:where(html:has(.webDigitalV2Page)) :global(
+.svc-tabs),
+:where(html:has(.webDigitalV2Page)) :global(
+.toc-inner) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:where(html:has(.webDigitalV2Page)) :global(.meta-ribbon)::-webkit-scrollbar,
+:where(html:has(.webDigitalV2Page)) :global(
+.svc-tabs)::-webkit-scrollbar,
+:where(html:has(.webDigitalV2Page)) :global(
+.toc-inner)::-webkit-scrollbar {
+  display: none;
+}
+:where(html:has(.webDigitalV2Page)) :global(.marquee-wrap),
+:where(html:has(.webDigitalV2Page)) :global(
+.ticker-wrap) {
+  overflow: hidden;
+}
 @keyframes fu{to{opacity:1;transform:none;}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
 @keyframes floatGlow{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-30px,30px) scale(1.1);}}

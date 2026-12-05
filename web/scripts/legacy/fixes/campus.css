@@ -1,0 +1,12 @@
+/* Phase 6 (D21): campus — audience switch buttons wrap; chart rows and the data grid fit the screen. */
+.aud-switch {
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .data-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cv-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}

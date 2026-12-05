@@ -1,0 +1,94 @@
+/*
+ * Phase 6 (D21): the old management-consulting_.html had no phone/tablet layout at all: its fixed 300 px sidebar
+ * always showed and the content started 300 px in, so on phones the page was 1,204 px wide. It now behaves like
+ * every other sidebar page below 1024 px (same rules as about.html): sidebar hidden behind the menu button.
+ */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 300;
+  background: var(--black);
+  border: none;
+  padding: 13px;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--white);
+}
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+}
+@media (max-width: 1024px) {
+  :root {
+    --sidebar: 0px;
+  }
+  .sidebar {
+    transform: translateX(-300px);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main {
+    margin-left: 0;
+  }
+  .topbar {
+    left: 0;
+    padding: 0 20px 0 76px;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .overlay.show {
+    display: block;
+  }
+}
+@media (max-width: 640px) {
+  .topbar .back-link {
+    display: none;
+  }
+}
+
+/* Content grids: the old page only had desktop layouts, so on phones every grid stayed 2–4 columns wide and the
+   text was squeezed to one word per line. Stack them like the other sidebar pages do. */
+@media (max-width: 1024px) {
+  .hero-inner,
+  .what-grid,
+  .how-grid,
+  .whom-grid,
+  .calc-inner,
+  .cta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .main section,
+  .main .meta-ribbon,
+  .main .hero-strip {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero-strip,
+  .db-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .practice-grid,
+  .outcome-grid,
+  .sq-grid,
+  .calc-toggle-grid,
+  .ai-header,
+  .cta-form-row,
+  .insight-stat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
