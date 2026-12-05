@@ -58,6 +58,23 @@ export const legacyRoutes = {
   "offers/index.html": "/offers",
 } as const;
 
+/**
+ * Phase 6 (decision D19): links that already pointed at files that never existed on the old site (typos or
+ * planned pages, see MIGRATION_LOG §6) now redirect permanently to the obvious existing page. The pages' links
+ * themselves stay as they were (D7).
+ */
+export const deadLinkRedirects: Record<string, string> = {
+  "/origennt-growth.html": "/growth",
+  "/proprietorship-registration.html": "/business-registration",
+  "/consulting-services.html": "/services",
+  "/services-for-businesses.html": "/services-for-business",
+  "/web-digital-services.html": "/web-digital-v2", // old pages only ever linked to web_digital_v2.html
+  "/web-digital-services": "/web-digital-v2",
+  "/approach.html": "/our-approach",
+  "/terms.html": "/terms-of-use",
+  "/affiliates.html": "/affiliate",
+};
+
 export type LegacyFile = keyof typeof legacyRoutes;
 
 /** Resolve an old relative/absolute link ("services/strategy.html", "../about.html#x", "https://origennt.com/gci.html"). */

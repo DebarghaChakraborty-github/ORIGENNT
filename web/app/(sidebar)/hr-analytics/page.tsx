@@ -10,6 +10,7 @@ import s from "./page.module.css";
 
 // <head> of the old hr-analytics.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/hr-analytics" },
   title: "HR Analytics — ORIGENNT | Workforce Intelligence & People Data",
   description:
     "ORIGENNT HR Analytics — attrition prediction, compensation benchmarking, workforce dashboards, hiring funnel analytics. Data-driven HR for Indian businesses.",

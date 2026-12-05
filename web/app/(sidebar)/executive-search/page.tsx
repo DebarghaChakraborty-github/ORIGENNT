@@ -12,6 +12,7 @@ import RzpModal from "./_components/RzpModal";
 
 // <head> of the old executive-search.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/executive-search" },
   title: "Executive Search - ORIGENNT",
   description:
     "Origennt - Strategic Talent Engineering from Odisha, India serving global clients with data-driven recruitment solutions.",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     title: "Origennt – Management Consulting Services",
     description:
       "Professional recruitment, cxo, vpo, vp, director, payroll, staffing and HR consulting services across India.",
-    url: "https://origennt.com/",
+    url: "https://origennt.com/executive-search",
     type: "website",
   },
   // The old page had a second <meta name="description"> (kept word for word; logged for review).

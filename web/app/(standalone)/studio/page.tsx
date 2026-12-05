@@ -12,6 +12,7 @@ import s from "./page.module.css";
 // <head> of the old studio.html, word for word. The old <link rel="icon" id="favicon-el"> held a 1x1 GIF
 // placeholder that the script replaced with the logo on DOMContentLoaded, so the icon is the logo directly.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/studio" },
   title: "ORIGENNT Website Experience Studio",
   icons: { icon: { url: "/images/studio/origennt-logo.png", type: "image/png" } },
 };

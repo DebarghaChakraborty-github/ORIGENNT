@@ -13,6 +13,7 @@ import RzpModal from "./_components/RzpModal";
 
 // <head> of the old talent-acquisition.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/talent-acquisition" },
   title: "Talent Acquisition — ORIGENNT",
 };
 

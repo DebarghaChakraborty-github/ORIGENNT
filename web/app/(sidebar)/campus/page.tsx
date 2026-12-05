@@ -10,6 +10,7 @@ import { CollegeEnquiryButton, CompanyEnquiryButton } from "./_components/Enquir
 
 // <head> of the old campus.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/campus" },
   title: "Campus Recruitment — ORIGENNT",
 };
 

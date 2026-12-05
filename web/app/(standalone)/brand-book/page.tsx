@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   description:
     "Explore the official ORIGENNT Brand Book: our philosophy, connected business model, consulting approach, workforce and implementation capabilities, and brand principles. View online or download the PDF.",
   robots: "index,follow,max-image-preview:large",
-  alternates: { canonical: "https://origennt.com/brand-book.html" },
+  alternates: { canonical: "https://origennt.com/brand-book" },
   openGraph: {
     type: "website",
     siteName: "ORIGENNT",
     title: "The ORIGENNT Brand Book",
     description:
       "Discover the thinking, identity and connected capabilities behind ORIGENNT. Read online or download the official Brand Book.",
-    url: "https://origennt.com/brand-book.html",
+    url: "https://origennt.com/brand-book",
     images: ["https://origennt.com/assets/origennt-logo-transparent.png"],
   },
   icons: { icon: [{ url: "https://origennt.com/assets/origennt-logo-transparent.png" }] },

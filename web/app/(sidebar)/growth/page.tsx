@@ -12,6 +12,7 @@ import { RevealObserver } from "@/components/ui/Reveal";
 
 // <head> of the old growth.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/growth" },
   title: "ORIGENNT Growth — Build. Grow. Scale.",
   description:
     "ORIGENNT Growth builds the revenue systems, acquisition funnels, and scale architecture your business needs. Diagnostic-led, system-built, outcome-measured. For serious Indian founders.",

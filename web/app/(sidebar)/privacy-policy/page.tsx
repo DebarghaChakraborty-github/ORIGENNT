@@ -9,6 +9,7 @@ import StickyNavSpy from "./_components/StickyNavSpy";
 
 // <head> of the old privacy-policy.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/privacy-policy" },
   title: "Privacy Policy — ORIGENNT",
 };
 

@@ -11,6 +11,7 @@ import Numbers from "./_components/Numbers";
 
 // <head> of the old organizational-design.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/organizational-design" },
   title: "Organisational Design — ORIGENNT",
 };
 

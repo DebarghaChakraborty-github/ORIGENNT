@@ -14,6 +14,7 @@ import BrRzpModal from "./_components/BrRzpModal";
 
 // <head> of the old business-registration.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/business-registration" },
   title: "Business Registration — All Entity Types | ORIGENNT India",
   description:
     "ORIGENNT handles all business registrations in India — Private Limited, LLP, OPC, Partnership, Sole Proprietorship, Section 8, Nidhi, Producer Company. Expert paperwork assistance from ₹4,999.",

@@ -11,6 +11,7 @@ import s from "./page.module.css";
 
 // <head> of the old audit-solutions.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/audit-solutions" },
   title: "Audit Solutions — ORIGENNT",
 };
 

@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   keywords:
     "what is management consulting, management consulting definition, Origennt, business advisory, strategy consulting, organisation design, change management, Odisha, Bhubaneswar",
   robots: "index, follow, max-image-preview:large",
-  alternates: { canonical: "https://origennt.com/management-consulting.html" },
+  alternates: { canonical: "https://origennt.com/what-is-management-consulting" },
   icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
   openGraph: {
     title: "What Is Management Consulting? | ORIGENNT",
     description:
       "Diagnose, design, deliver, sustain — how ORIGENNT's management consulting practice actually works, and what falls under it.",
-    url: "https://origennt.com/management-consulting.html",
+    url: "https://origennt.com/what-is-management-consulting",
     type: "website",
     locale: "en_IN",
     siteName: "ORIGENNT",

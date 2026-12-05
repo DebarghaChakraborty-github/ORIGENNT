@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "web design India, website development Bhubaneswar, e-commerce development India, business website India, Next.js agency India, WordPress development Odisha, AI automation India, management consulting web agency, premium web design India, international web agency India, web services MSMEs, web design UK, web agency UAE, website development USA",
   icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
   alternates: {
-    canonical: "https://origennt.com/web-digital-services",
+    canonical: "https://origennt.com/web-digital",
     languages: {
       en: "https://origennt.com/web-digital-services",
       "en-gb": "https://origennt.com/web-digital-services",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "Web & Digital Services — ORIGENNT | Strategy-Led Web Agency India",
     description:
       "Premium websites, e-commerce, and AI automation — built around your business strategy. Serving India, UK, USA and UAE. 60-day support. 100% code ownership.",
-    url: "https://origennt.com/web-digital-services",
+    url: "https://origennt.com/web-digital",
     type: "website",
     images: [{ url: "https://origennt.com/og-web-services.jpg" }],
     locale: "en_IN",

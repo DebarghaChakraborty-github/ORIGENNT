@@ -8,6 +8,7 @@ import s from "./page.module.css";
 
 // <head> of the old about.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/about" },
   title: "About Us — ORIGENNT",
 };
 

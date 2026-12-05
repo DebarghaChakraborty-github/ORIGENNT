@@ -12,6 +12,7 @@ import AffiliateEffects from "./_components/AffiliateEffects";
 
 // <head> of the old affiliate.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/affiliate" },
   title: "Affiliate Partner Program — ORIGENNT | Partner. Earn. Scale.",
   description:
     "ORIGENNT's Affiliate Partner Program. Industry-best commission rates, real-time tracking, lifetime cookies, and projected earnings dashboards. Join India's fastest-growing HR consultancy's partner network.",

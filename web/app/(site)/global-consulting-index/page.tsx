@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   authors: [{ name: "ORIGENNT Private Limited" }],
   publisher: "ORIGENNT Private Limited",
   robots: "index,follow",
-  alternates: { canonical: "https://origennt.com/global-consulting-index.html" },
+  alternates: { canonical: "https://origennt.com/global-consulting-index" },
   icons: {
     icon: [{ url: "/origennt-icon-64.png", type: "image/png", sizes: "64x64" }],
     apple: [{ url: "/origennt-icon-64.png", sizes: "64x64" }],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Global Consulting Index | ORIGENNT",
     description:
       "A structured lens for examining the conditions that make a business easier to lead, operate, scale and transform.",
-    url: "https://origennt.com/global-consulting-index.html",
+    url: "https://origennt.com/global-consulting-index",
     images: [ogImage],
   },
   twitter: {

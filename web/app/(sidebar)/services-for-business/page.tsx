@@ -11,6 +11,7 @@ import s from "./page.module.css";
 
 // <head> of the old services-for-business.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/services-for-business" },
   title: "Services for Businesses — ORIGENNT | Execution Systems for MSMEs & SMEs",
   description:
     "Origennt - Strategic Talent Engineering from Odisha, India serving global clients with data-driven recruitment solutions.",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Origennt – Management Consulting Services",
     description: "Professional recruitment, training, staffing and HR consulting services across India.",
-    url: "https://origennt.com/",
+    url: "https://origennt.com/services-for-business",
     type: "website",
   },
 };

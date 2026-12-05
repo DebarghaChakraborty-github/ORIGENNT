@@ -10,6 +10,7 @@ import s from "./page.module.css";
 
 // <head> of the old learning-development.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/learning-development" },
   title: "Learning & Development — ORIGENNT | Corporate Training & Capability Building",
   description:
     "ORIGENNT Learning & Development — training needs analysis, leadership development, compliance training, skills gap closing, and managed L&D programs for Indian businesses.",

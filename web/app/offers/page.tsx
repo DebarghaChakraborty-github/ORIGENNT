@@ -3,7 +3,7 @@ import LegacyIsland from "@/components/legacy/LegacyIsland";
 import { island } from "./_legacy/island";
 import s from "./page.module.css";
 
-export const metadata: Metadata = { title: island.title };
+export const metadata: Metadata = { title: island.title, alternates: { canonical: "https://origennt.com/offers" } };
 
 /**
  * /offers (was offers/index.html). Legacy island (D14): old markup + old script unchanged. The page already

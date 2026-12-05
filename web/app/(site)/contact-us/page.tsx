@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   publisher: "ORIGENNT Private Limited",
   referrer: "strict-origin-when-cross-origin",
   robots: "index,follow,max-image-preview:large",
-  alternates: { canonical: "https://origennt.com/contact.html" },
+  alternates: { canonical: "https://origennt.com/contact-us" },
   icons: {
     icon: [{ url: "/origennt-icon-64.png", type: "image/png", sizes: "64x64" }],
     apple: [{ url: "/origennt-icon-64.png", sizes: "64x64" }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "ORIGENNT",
     title: ogTitle,
     description: ogDescription,
-    url: "https://origennt.com/contact.html",
+    url: "https://origennt.com/contact-us",
     images: [{ url: ogImage, alt: "ORIGENNT — Structure. Intelligence. Implementation." }],
     locale: "en_IN",
   },

@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   keywords:
     "web design India, website development Bhubaneswar, e-commerce development India, business website India, Next.js agency India, WordPress development Odisha, AI automation India",
   icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
-  alternates: { canonical: "https://origennt.com/web-digital-services" },
+  alternates: { canonical: "https://origennt.com/web-digital-v2" },
   openGraph: {
     title: "Web & Digital Services — ORIGENNT | Strategy-Led Web Agency India",
     description: "Premium websites, e-commerce, and AI automation — built around your business strategy.",
-    url: "https://origennt.com/web-digital-services",
+    url: "https://origennt.com/web-digital-v2",
     type: "website",
   },
 };

@@ -19,9 +19,9 @@ import SmeContact from "./_components/sections/SmeContact";
 import WhoItsFor from "./_components/sections/WhoItsFor";
 import s from "./page.module.css";
 
-// <head> of the old founders_circle.html, word for word (canonical/og:url are the www .html URL, as deployed).
+// <head> of the old founders_circle.html, word for word, except canonical/og:url (were the www .html URL; Phase 6: new clean URL).
 const title = "Founders’ Circle in Bhubaneswar | ORIGENNT";
-const url = "https://www.origennt.com/founders_circle.html";
+const url = "https://origennt.com/founders-circle";
 const ogImage = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&h=630&q=85";
 
 export const metadata: Metadata = {

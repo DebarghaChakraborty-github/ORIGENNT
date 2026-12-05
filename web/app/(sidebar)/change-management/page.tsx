@@ -10,6 +10,7 @@ import s from "./page.module.css";
 
 // <head> of the old change-management.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/change-management" },
   title: "Change Management — ORIGENNT | Organisational Transformation & Change Advisory",
   description:
     "ORIGENNT Change Management — structured transformation advisory, change readiness diagnostics, stakeholder engagement, and resistance mitigation for Indian businesses.",

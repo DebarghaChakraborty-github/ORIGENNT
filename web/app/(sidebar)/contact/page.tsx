@@ -11,6 +11,7 @@ import VisitCounter from "./_components/VisitCounter";
 
 // <head> of the old contact.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/contact" },
   title: "Contact — ORIGENNT | Global Management Consulting",
 };
 

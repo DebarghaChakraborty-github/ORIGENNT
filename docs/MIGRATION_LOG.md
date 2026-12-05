@@ -106,7 +106,8 @@ web-hr/         app/page.tsx (dashboard at / and /index.html) · app/login/page.
 | D16 | 2026-12-01 | **The HR dashboard needs a session on the server** (`web-hr/proxy.ts` checks the cookie on `/` and `/index.html` and redirects to `/login.html`). The old dashboard HTML was served to anyone and its script then sent logged-out visitors to `/login.html` | Same outcome for visitors; nothing of the dashboard is sent without a session |
 | D17 | 2026-12-01 | Sub-app payment routes read the Razorpay keys through `razorpayConfig()`: **live keys need `RAZORPAY_ALLOW_LIVE=true`** (Phase 1 rule); test keys work as before. Offers' `razorpay` npm SDK replaced by the same REST calls (`lib/razorpay/rest.ts`, no new dependency) | Set `RAZORPAY_ALLOW_LIVE=true` together with the live keys at go-live |
 | D18 | 2026-12-01 | Seal loader moved from the root layout into the `(site)`/`(sidebar)`/`(standalone)` layouts + 404 page; it now remembers it has run, so it shows once per full page load as before | No visible change on the 39 pages; the offers page has no loader, as before |
-| — | open | Step 0 leftover: sitemap (Phase 6) | — |
+| D19 | 2026-12-05 | Old links to pages that **never existed** (typos such as `terms.html`, `approach.html`, `affiliates.html`, `origennt-growth.html`, `web-digital-services`) now **301 to the obvious existing page** (`deadLinkRedirects` in `lib/routes.ts`). The links in the pages stay as they were | No more dead ends from those links |
+| D20 | 2026-12-05 | **Go-live SEO (Phase 6, local part):** every page's canonical (and `og:url`, where the page has one) is its new clean URL (several old ones pointed at non-existent or other pages); `/sitemap.xml` generated from the real routes (40 URLs, replaces the hand-written one with ~130 URLs); `/robots.txt` as before; every old `*.html` URL → 301 to its new URL; old PDFs/images not referenced by any page but publicly linkable (`company_profile.pdf`, `brochures/Web_Digital_Brochure.pdf`, `assets/origennt_seal.png`, `assets/career_advice.webp`, `origennt_logo.png`) copied to the same URLs; the launchpad security headers apply site-wide | Titles, descriptions, OG, robots and JSON-LD otherwise unchanged (checked against the old pages) |
 
 ---
 
@@ -204,6 +205,8 @@ Config (`vercel.json`, `CNAME`, `robots.txt`, `sitemap.xml`) → Phase 6 (`next.
 | `launchpad/favicon.png`, `apple-touch-icon.png`, `og-image.png`, `robots.txt`, `sitemap.xml`, `llms.txt` | `web-launchpad/public/` (same names, same URLs) | 5 | copied |
 | launchpad/index.html base64 images (5, 3 unique) | `web-launchpad/public/images/<hash>.webp` | 5 | extracted by `port-legacy-island.mjs` |
 | `offers/assets/**` | `public/offers/assets/**` (same URLs) | 5 | copied (readme.md files left out) |
+| `company_profile.pdf`, `brochures/Web_Digital_Brochure.pdf`, `assets/origennt_seal.png`, `assets/career_advice.webp`, `origennt_logo.png` | `public/` (same paths) | 6 | copied so their old public URLs keep working (D20) |
+| `robots.txt`, `sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` | 6 | generated (D20) |
 
 All other images on the old pages are hot-linked (Unsplash, simpleicons, Google Maps/Calendar) and stay as they are.
 
@@ -277,7 +280,7 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 - **Not tested end to end:** payments (no keys locally, D8), real form submissions (would send real emails /
   WhatsApp messages), hCaptcha after client-side navigation.
 
-### Phase 5 — sub-apps and APIs (in review, 2026-12-01)
+### Phase 5 — sub-apps and APIs (done, approved 2026-12-05; commits a9ba900, 8886a3c)
 - **Before building:** a Haiku agent listed every env var and outside service the sub-apps use (now in
   `web/.env.example`), and read-only checks of the live sites showed: `launchpad.origennt.com`, `origennt.com/offers/`
   and `hr.origennt.com` serve exactly the repo files; every launchpad API except `/api/health` crashes; the offers
@@ -324,6 +327,29 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 - **Not tested:** a real (test-mode) Razorpay payment, because no Razorpay test keys are configured locally; real
   Supabase, Resend or Apps Script calls.
 
+### Phase 6 — go-live preparation, local part (done 2026-12-05; nothing pushed or deployed)
+- **Redirects:** every old URL (41: the 39 pages, the never-existing `management-consulting.html`, `offers/index.html`)
+  answers **301** to its new clean URL; 9 old dead links (typos) 301 to the obvious page (D19).
+- **SEO (D20):** canonical on every page = its clean URL (and `og:url` where present); `/sitemap.xml` generated
+  from the real routes (40 URLs, all 200); `/robots.txt` same rules as before; the Search Console file still at
+  `/google9f84cde3f0341212.html`. Old public PDFs/images copied to the same URLs.
+- **Security headers site-wide:** `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`,
+  `Permissions-Policy` (from the old launchpad `vercel.json`; nothing on the site uses camera/microphone/geolocation).
+- **Go-live checklist:** `docs/GO_LIVE.md` (local check, push, the three Vercel projects, Search Console, rollback,
+  open choices).
+- **Final QA (production build, Edge, old site on :5600):**
+  - Redirects 41/41 + dead-link redirects OK. Crawl of every page's links and assets: the only dead reference left
+    is the favicon `assets/origennt-logo-transparent.png` on /brand-book (404 on the live site too, §6).
+  - Head tags old vs new for all 40 pages: title, description, OG title/image, robots and JSON-LD identical,
+    except the known second description tag on /services-for-business (only the first is emitted); canonicals as
+    intended (D20).
+  - Every page at 375 / 768 / 1440 px after scrolling through it (lazy images and reveal effects loaded): identical
+    page size, except /careers, /partner-program, /global-consulting-index, /enquiry, /contact-us at 375 (25–29 px
+    taller, the shared footer, known since Phase 4); pixel differences 0–1 % everywhere (font/image smoothing,
+    tickers and slideshows). No new JavaScript errors.
+  - Sub-apps (`web-launchpad`, `web-hr`) re-checked in Phase 5 (61/61 API tests, visual 0 %).
+  - Not done locally: Lighthouse (not installed), a real payment, real form submissions (would send real emails).
+
 ---
 
 ## 6. Old bugs found (fixed or reproduced)
@@ -337,7 +363,7 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 | terms-of-use.html, insights.html | smooth-scroll script threw on `href="#"` | New components guard it (browser default jump to top) |
 | insights.html | "Execution Diagnostic" button links to a placeholder `https://forms.gle/YOUR_GFORM_ID` | **Kept — needs the real Google Form URL** |
 | insight.html | write form says "minimum 200 words" but checks 100 characters; "What makes this different" field is never sent; filter counts (28/12/9/…) are static while 8 articles exist | Kept as-is (content decisions) |
-| Canonical / og:url tags (several pages) | point at URLs that don't exist (e.g. management-c → `/management-consulting.html`, contact_us → `/contact.html`, partner program → `/partner-programme/`) | Copied word for word for now; **Phase 6 must rewrite every canonical/og:url to the new clean URL** |
+| Canonical / og:url tags (several pages) | point at URLs that don't exist (e.g. management-c → `/management-consulting.html`, contact_us → `/contact.html`, partner program → `/partner-programme/`); 4 pages' og:url pointed at the homepage | **Fixed in Phase 6** (D20): every page's canonical/og:url = its new clean URL |
 | careers.html, gci.html | main script crashed at `selectService` (null element): solution finder, socials, Escape-closes-menu never ran | Only the parts that ran were ported; nothing crashes |
 | origennt_partner_program.html | main script crashed (no `#mobileMenu`): hamburger and search did nothing | Shared header now provides a working mobile menu + search |
 | careers.html | every application was POSTed **twice** (two racing submit handlers) | **Fixed** — posts once (deliberate deviation) |
@@ -347,7 +373,7 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 | management-consulting_.html, growth-leak-audit.html | "AI" features call api.anthropic.com from the browser with no key → always fall back | Kept as deployed — **needs a decision** (server route or remove) |
 | founders_circle.html | checkout calls `/api/founders-circle/*`, which never existed | Same "Payment setup is not configured" toast as live |
 | campus-ambassador.html | form never posts anywhere; relies on the WhatsApp message | Kept |
-| growth/growth_v2, affiliate, careers, business-registration, management-consulting_ | links to files that don't exist (`origennt-growth.html`, `approach.html`, `terms.html`, `affiliates.html`, `services-for-businesses.html`, `proprietorship-registration.html`, …) | Kept (still 404) — candidates for redirects at go-live |
+| growth/growth_v2, affiliate, careers, business-registration, management-consulting_ | links to files that don't exist (`origennt-growth.html`, `approach.html`, `terms.html`, `affiliates.html`, `services-for-businesses.html`, `proprietorship-registration.html`, …) | Links kept; **Phase 6: those URLs now 301 to the obvious page** (D19) |
 | studio.html | several small bugs in the downloaded HTML export and compare mode (see page notes) | Kept |
 | executive-search.html, services-for-business.html | two `<meta name="description">` tags | Kept on executive-search; only the first is emitted on services-for-business |
 | launchpad/api/_lib.js | requires `./catalogue.json`, but the file was committed as `catalogue` (no extension) → **every launchpad API except /api/health crashes on the live site** (checked 2026-12-01: 500 `FUNCTION_INVOCATION_FAILED`), so launchpad checkout cannot start | **Fixed** — `lib/launchpad/catalogue.json` |
@@ -357,4 +383,5 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 | ORIGENNT-HR/index.js | on a 401 or network error away from hr.origennt.com it silently switches to built-in demo employees | Kept (HR stays on hr.origennt.com, D13) |
 | ORIGENNT-HR dashboard | no logout button (the logout API exists, nothing calls it); login ignores "Keep me signed in" (always 8 h) | Kept as deployed |
 | launchpad/api/reminders.js | Bearer token compared with `!==` (not timing-safe); reads at most 1000 drafts per run; reminders/expiry rely on database defaults for `checkout_started_at`/`expires_at` | Compare made timing-safe (same results); the rest kept |
+| brand-book.html, ORIGENNT-HR pages | favicon `https://origennt.com/assets/origennt-logo-transparent.png` does not exist (404 live) | Kept (needs a decision: point at an existing logo) |
 | ORIGENNT-HR/api/hr.js, auth/login.js | `HR_API_SECRET` is sent to Apps Script as a URL parameter (ends up in logs) | Kept (it is the Apps Script contract) |

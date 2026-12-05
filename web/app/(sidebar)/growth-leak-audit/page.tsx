@@ -13,6 +13,7 @@ import AuditEffects from "./_components/AuditEffects";
 
 // <head> of the old growth-leak-audit.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/growth-leak-audit" },
   title: "Growth Leak Audit | ORIGENNT Private Limited",
   description:
     "Identify hidden revenue drains with ORIGENNT's 47-point Growth Leak Audit for MSMEs. Get a 15-page executive report on hiring, ops, and scalability. Apply free.",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Origennt – Management Consulting Services",
     description: "Professional recruitment, training, staffing and HR consulting services across India.",
-    url: "https://origennt.com/",
+    url: "https://origennt.com/growth-leak-audit",
     type: "website",
   },
 };

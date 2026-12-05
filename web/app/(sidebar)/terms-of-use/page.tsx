@@ -10,6 +10,7 @@ import s from "./page.module.css";
 
 // <head> of the old terms-of-use.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/terms-of-use" },
   title: "Terms of Use — ORIGENNT",
   description:
     "Terms of Use — ORIGENNT Private Limited. Legal terms governing use of the ORIGENNT website, services, and digital platforms.",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Terms of Use — ORIGENNT Private Limited",
     description: "Legal terms governing use of the ORIGENNT website, services, and digital platforms.",
-    url: "https://origennt.com/terms-of-use.html",
+    url: "https://origennt.com/terms-of-use",
   },
 };
 

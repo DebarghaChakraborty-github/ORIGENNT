@@ -13,6 +13,7 @@ import RzpModal from "./_components/RzpModal";
 
 // <head> of the old payroll-compliance.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/payroll-compliance" },
   title: "Payroll & Compliance — ORIGENNT",
 };
 

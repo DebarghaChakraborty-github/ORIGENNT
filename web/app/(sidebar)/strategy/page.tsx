@@ -8,6 +8,7 @@ import s from "./page.module.css";
 
 // <head> of the old strategy.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/strategy" },
   title: "Strategy & Transformation — ORIGENNT",
   description:
     "Origennt - Strategic Talent Engineering from Odisha, India serving global clients with data-driven recruitment solutions.",

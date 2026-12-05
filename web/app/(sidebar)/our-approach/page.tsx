@@ -10,6 +10,7 @@ import RoiCalculator from "./_components/RoiCalculator";
 
 // <head> of the old our-approach.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/our-approach" },
   title: "Our Approach — ORIGENNT | HR Consulting & People Strategy, Bhubaneswar",
   description:
     "ORIGENNT's consulting approach: Strategy-led, human-centred, data-informed. How we engage clients across talent, compliance, analytics and transformation — rooted in our MOA and regulatory authorisation.",

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   authors: [{ name: "ORIGENNT Private Limited" }],
   publisher: "ORIGENNT Private Limited",
   robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
-  alternates: { canonical: "https://origennt.com/careers.html" },
+  alternates: { canonical: "https://origennt.com/careers" },
   icons: {
     icon: [{ url: "/origennt-icon-64.png", type: "image/png", sizes: "64x64" }],
     apple: [{ url: "/origennt-icon-64.png", sizes: "64x64" }],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Careers at ORIGENNT | Make Work Matter",
     description:
       "Find your pathway with ORIGENNT: internships, referrals, freelance expertise, employment and institutional collaboration.",
-    url: "https://origennt.com/careers.html",
+    url: "https://origennt.com/careers",
     images: [{ url: ogImage, alt: "ORIGENNT — Structure. Intelligence. Implementation." }],
   },
   twitter: {

@@ -13,6 +13,7 @@ import DiscoveryForm from "./_components/DiscoveryForm";
 
 // <head> of the old management-consulting_.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/management-consulting" },
   title: "Management Consulting — ORIGENNT | Strategic Advisory for MSMEs & SMEs",
   description:
     "ORIGENNT Management Consulting — Strategic advisory for MSMEs and SMEs. Organisation design, business transformation, and growth strategy from Odisha, India.",

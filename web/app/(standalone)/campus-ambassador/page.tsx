@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   keywords:
     "campus ambassador program India, paid internship India students, earn money college India, student ambassador program Bhubaneswar, ORIGENNT internship, campus marketing jobs India",
   robots: "index, follow, max-image-preview:large",
-  alternates: { canonical: "https://origennt.com/campus-ambassador-program" },
+  alternates: { canonical: "https://origennt.com/campus-ambassador" },
   verification: { google: "google9f84cde3f0341212.html" },
   icons: { icon: [{ url: "/favicon.png", type: "image/svg+xml" }] },
   openGraph: {
     title: "Campus Ambassador Program India | ORIGENNT",
     description: "Earn ₹20K+ monthly while studying. Join ORIGENNT as a Campus Ambassador and build your career early.",
     type: "website",
-    url: "https://origennt.com/campus-ambassador-program",
+    url: "https://origennt.com/campus-ambassador",
     images: ["https://origennt.com/assets/campus-banner.jpg"],
   },
   twitter: {

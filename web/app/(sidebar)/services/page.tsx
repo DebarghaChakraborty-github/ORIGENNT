@@ -9,6 +9,7 @@ import ServiceFilters from "./_components/ServiceFilters";
 
 // <head> of the old services.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/services" },
   title: "All Services — ORIGENNT",
 };
 

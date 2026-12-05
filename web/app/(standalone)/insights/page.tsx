@@ -9,6 +9,7 @@ import InsightsEffects from "./_components/InsightsEffects";
 
 // <head> of the old insights.html, word for word.
 export const metadata: Metadata = {
+  alternates: { canonical: "https://origennt.com/insights" },
   title: "ORIGENNT Insights — Execution Intelligence for MSMEs & SMEs",
   description:
     "ORIGENNT Insights is a structured thinking system on MSME & SME execution. Workforce, operations, and growth frameworks. Businesses fail due to execution systems, not ideas.",
