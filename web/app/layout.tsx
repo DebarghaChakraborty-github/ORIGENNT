@@ -13,8 +13,8 @@ export const metadata: Metadata = {
  *   app/(site)/        pages with the homepage header + footer (index, careers, contact_us, enquiry, gci, partner program)
  *   app/(sidebar)/     pages with the dark left sidebar (29 old pages)
  *   app/(standalone)/  pages with their own one-off chrome (insights, campus-ambassador, studio, …)
- *   app/launchpad, app/offers, app/hr  the Phase 5 sub-apps — never had the seal loader, so no group layout
- * suppressHydrationWarning: the sub-apps' old head scripts set classes on <html>/<body> before hydration.
+ *   app/offers                         the Phase 5 offers page — never had the seal loader, so no group layout
+ * suppressHydrationWarning: legacy-island pages (D14) may set classes on <html>/<body> before hydration.
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -18,18 +18,19 @@ export default function Page() {
       <SidebarShell classes="classic" overlay="overlay" active="/about" />
       <div className={`main ${s.aboutPage} ${libreBaskerville.variable} ${outfit300to600.variable}`}>
         <header className="topbar">
-          <a href="/" className="back-link">Home</a>
-          {" "}
-          <Link href="/contact" className="topbar-cta">Engage Us</Link>
+          <a href="/" className="back-link">
+            Home
+          </a>{" "}
+          <Link href="/contact" className="topbar-cta">
+            Engage Us
+          </Link>
         </header>
         {/* Hero */}
         <section className="hero">
           <div className="hero-bg-circle"></div>
           <div className="hero-bg-circle2"></div>
           <div className="hero-eyebrow">
-            ORIGENNT{" "}
-            <span>/</span>
-            {" "}About Us
+            ORIGENNT <span>/</span> About Us
           </div>
           <h1 className="hero-h1">
             Strategic talent
@@ -42,7 +43,9 @@ export default function Page() {
             </em>
           </h1>
           <p className="hero-sub">
-            ORIGENNT is a management consultancy and full-spectrum HR services firm — incorporated under the Companies Act, 2013, MSME verified, and headquartered in Bhubaneswar. We are on a mission to redefine how organisations attract, develop, and retain talent across India.
+            ORIGENNT is a management consultancy and full-spectrum HR services firm — incorporated under the Companies
+            Act, 2013, MSME verified, and headquartered in Bhubaneswar. We are on a mission to redefine how
+            organisations attract, develop, and retain talent across India.
           </p>
           <div className="hero-strip">
             <div className="hero-strip-cell">
@@ -74,13 +77,20 @@ export default function Page() {
             </h2>
             <div className="body-text" style={{ marginTop: "28px" }}>
               <p>
-                ORIGENNT was founded with a single conviction: that great organisations are built by great people, and that great people deserve a partner who takes their careers as seriously as their employers take their business.
+                ORIGENNT was founded with a single conviction: that great organisations are built by great people, and
+                that great people deserve a partner who takes their careers as seriously as their employers take their
+                business.
               </p>
               <p>
-                Headquartered in the rapidly growing Infocity corridor of Bhubaneswar, we built our practice at the intersection of India's HR evolution and Odisha's emergence as a business destination. What began as a local consulting practice has expanded into a 173-service platform serving enterprises across IT/ITES, BFSI, manufacturing, e-commerce, and emerging sectors.
+                Headquartered in the rapidly growing Infocity corridor of Bhubaneswar, we built our practice at the
+                intersection of India's HR evolution and Odisha's emergence as a business destination. What began as a
+                local consulting practice has expanded into a 173-service platform serving enterprises across IT/ITES,
+                BFSI, manufacturing, e-commerce, and emerging sectors.
               </p>
               <p>
-                We are registered under the Companies Act, 2013 with core objects focused exclusively on Management Consultancy and Human Resource Functions. Our MSME verification reflects our commitment to building a lean, high-impact practice — not a bloated firm.
+                We are registered under the Companies Act, 2013 with core objects focused exclusively on Management
+                Consultancy and Human Resource Functions. Our MSME verification reflects our commitment to building a
+                lean, high-impact practice — not a bloated firm.
               </p>
             </div>
           </div>
@@ -90,7 +100,9 @@ export default function Page() {
               <div className="origin-card-label">Registered Entity</div>
               <div className="origin-card-h">Origennt Private Limited</div>
               <div className="origin-card-p">
-                {"Incorporated under Companies Act, 2013. Core objects: Management Consultancy & Human Resource Functions. MSME Verified. No medical or clinical roles."}
+                {
+                  "Incorporated under Companies Act, 2013. Core objects: Management Consultancy & Human Resource Functions. MSME Verified. No medical or clinical roles."
+                }
               </div>
             </div>
             <div className="origin-card-2">
@@ -115,36 +127,40 @@ export default function Page() {
         <section className="mvv reveal">
           <div className="label">Purpose</div>
           <h2 className="h2">
-            What drives{" "}
-            <em>us.</em>
+            What drives <em>us.</em>
           </h2>
           <div className="mvv-grid">
             <div className="mvv-card">
               <span className="mvv-icon">◎</span>
               <div className="mvv-title">Our Mission</div>
               <div className="mvv-text">
-                To deliver strategic HR excellence and management consulting that creates measurable competitive advantage for every organisation and meaningful career growth for every individual we serve.
+                To deliver strategic HR excellence and management consulting that creates measurable competitive
+                advantage for every organisation and meaningful career growth for every individual we serve.
               </div>
             </div>
             <div className="mvv-card">
               <span className="mvv-icon">◈</span>
               <div className="mvv-title">Our Vision</div>
               <div className="mvv-text">
-                To become India's most trusted full-spectrum HR and management consulting partner — known for precision, integrity, and outcomes that outlast any individual engagement.
+                To become India's most trusted full-spectrum HR and management consulting partner — known for precision,
+                integrity, and outcomes that outlast any individual engagement.
               </div>
             </div>
             <div className="mvv-card">
               <span className="mvv-icon">◇</span>
               <div className="mvv-title">Our Commitment</div>
               <div className="mvv-text">
-                Dedicated support, 99.8% SLA compliance, an average 12-day time-to-hire, and a philosophy that every client relationship is a long-term partnership — not a transactional placement.
+                Dedicated support, 99.8% SLA compliance, an average 12-day time-to-hire, and a philosophy that every
+                client relationship is a long-term partnership — not a transactional placement.
               </div>
             </div>
           </div>
         </section>
         {/* Numbers */}
         <section className="numbers reveal">
-          <div className="label" style={{ color: "rgba(255,255,255,.5)" }}>By the Numbers</div>
+          <div className="label" style={{ color: "rgba(255,255,255,.5)" }}>
+            By the Numbers
+          </div>
           <h2 className="h2" style={{ color: "var(--white)" }}>
             Performance that
             <br />
@@ -224,7 +240,8 @@ export default function Page() {
             </h2>
             <div className="body-text" style={{ marginTop: "24px" }}>
               <p>
-                At ORIGENNT, values aren't a wall poster. They are built into how we engage, how we deliver, and how we hold ourselves accountable — every single day.
+                At ORIGENNT, values aren't a wall poster. They are built into how we engage, how we deliver, and how we
+                hold ourselves accountable — every single day.
               </p>
             </div>
           </div>
@@ -234,7 +251,8 @@ export default function Page() {
               <div>
                 <div className="val-title">Precision Over Volume</div>
                 <div className="val-desc">
-                  We believe in doing fewer things better. Every candidate we place, every strategy we deliver, reflects meticulous craft — not mass output.
+                  We believe in doing fewer things better. Every candidate we place, every strategy we deliver, reflects
+                  meticulous craft — not mass output.
                 </div>
               </div>
             </div>
@@ -243,7 +261,8 @@ export default function Page() {
               <div>
                 <div className="val-title">Client Partnership</div>
                 <div className="val-desc">
-                  We embed alongside leadership teams rather than handing over reports. Implementation accountability is non-negotiable for us.
+                  We embed alongside leadership teams rather than handing over reports. Implementation accountability is
+                  non-negotiable for us.
                 </div>
               </div>
             </div>
@@ -252,7 +271,8 @@ export default function Page() {
               <div>
                 <div className="val-title">Integrity Without Exception</div>
                 <div className="val-desc">
-                  99.8% compliance accuracy is not a marketing number — it is our standard. We will not take shortcuts in our legal, financial, or ethical obligations.
+                  99.8% compliance accuracy is not a marketing number — it is our standard. We will not take shortcuts
+                  in our legal, financial, or ethical obligations.
                 </div>
               </div>
             </div>
@@ -261,7 +281,8 @@ export default function Page() {
               <div>
                 <div className="val-title">Speed That Respects Quality</div>
                 <div className="val-desc">
-                  Our 12-day average time-to-hire is achieved through a pre-vetted pool of 50,000+ candidates and AI-assisted matching — not by lowering the bar.
+                  Our 12-day average time-to-hire is achieved through a pre-vetted pool of 50,000+ candidates and
+                  AI-assisted matching — not by lowering the bar.
                 </div>
               </div>
             </div>
@@ -270,7 +291,8 @@ export default function Page() {
               <div>
                 <div className="val-title">Individual-First</div>
                 <div className="val-desc">
-                  Whether it is an enterprise or a fresh graduate, we treat every engagement with the same seriousness. Careers matter as much as clients.
+                  Whether it is an enterprise or a fresh graduate, we treat every engagement with the same seriousness.
+                  Careers matter as much as clients.
                 </div>
               </div>
             </div>
@@ -279,7 +301,8 @@ export default function Page() {
               <div>
                 <div className="val-title">Odisha-Proud, India-Ready</div>
                 <div className="val-desc">
-                  We are rooted in Bhubaneswar and proud of it. Our geographic origin does not limit our ambition — we operate pan-India and are expanding fast.
+                  We are rooted in Bhubaneswar and proud of it. Our geographic origin does not limit our ambition — we
+                  operate pan-India and are expanding fast.
                 </div>
               </div>
             </div>
@@ -299,7 +322,9 @@ export default function Page() {
               <div className="tl-content">
                 <div className="tl-title">Incorporated in Bhubaneswar</div>
                 <div className="tl-text">
-                  {"Origennt Private Limited is incorporated under the Companies Act, 2013, headquartered at Infocity Area, Bhubaneswar, Odisha. Core objects defined: Management Consultancy & Human Resource Functions."}
+                  {
+                    "Origennt Private Limited is incorporated under the Companies Act, 2013, headquartered at Infocity Area, Bhubaneswar, Odisha. Core objects defined: Management Consultancy & Human Resource Functions."
+                  }
                 </div>
                 <div className="tl-tag">Formation</div>
               </div>
@@ -309,7 +334,8 @@ export default function Page() {
               <div className="tl-content">
                 <div className="tl-title">{"MSME Verification & Initial Portfolio"}</div>
                 <div className="tl-text">
-                  MSME verification secured. Initial service portfolio launched across B2C career services and B2B talent acquisition. First enterprise clients onboarded across IT/ITES and manufacturing.
+                  MSME verification secured. Initial service portfolio launched across B2C career services and B2B
+                  talent acquisition. First enterprise clients onboarded across IT/ITES and manufacturing.
                 </div>
                 <div className="tl-tag">Growth</div>
               </div>
@@ -319,7 +345,9 @@ export default function Page() {
               <div className="tl-content">
                 <div className="tl-title">{"180+ Enterprise Clients & 247+ Active Placements"}</div>
                 <div className="tl-text">
-                  Platform expands to 173 services across 11 categories. Payroll operations scale to 18,500+ employees. Internship programme achieves 68% conversion to full-time positions. Executive Search unit reaches 34% market positioning.
+                  Platform expands to 173 services across 11 categories. Payroll operations scale to 18,500+ employees.
+                  Internship programme achieves 68% conversion to full-time positions. Executive Search unit reaches 34%
+                  market positioning.
                 </div>
                 <div className="tl-tag">Scale</div>
               </div>
@@ -329,7 +357,8 @@ export default function Page() {
               <div className="tl-content">
                 <div className="tl-title">Bangalore Office Opens — Tech Park, Whitefield</div>
                 <div className="tl-text">
-                  First expansion beyond Odisha. The Bangalore office opens in the Whitefield Tech Park to serve the South India IT corridor and strengthen executive search capabilities in the technology sector.
+                  First expansion beyond Odisha. The Bangalore office opens in the Whitefield Tech Park to serve the
+                  South India IT corridor and strengthen executive search capabilities in the technology sector.
                 </div>
                 <div className="tl-tag">Expansion</div>
               </div>
@@ -339,7 +368,8 @@ export default function Page() {
               <div className="tl-content">
                 <div className="tl-title">Mumbai Office Launches — Bandra Kurla Complex</div>
                 <div className="tl-text">
-                  ORIGENNT enters Mumbai's financial district with a dedicated BFSI and corporate consulting practice. The BKC office completes a three-city presence — Bhubaneswar, Bangalore, and Mumbai.
+                  ORIGENNT enters Mumbai's financial district with a dedicated BFSI and corporate consulting practice.
+                  The BKC office completes a three-city presence — Bhubaneswar, Bangalore, and Mumbai.
                 </div>
                 <div className="tl-tag">Expansion</div>
               </div>
@@ -348,7 +378,9 @@ export default function Page() {
         </section>
         {/* Expansion Map */}
         <section className="expansion reveal">
-          <div className="label" style={{ color: "rgba(255,255,255,.5)" }}>Geographic Presence</div>
+          <div className="label" style={{ color: "rgba(255,255,255,.5)" }}>
+            Geographic Presence
+          </div>
           <h2 className="h2" style={{ color: "var(--white)" }}>
             Where we are
             <br />
@@ -405,7 +437,9 @@ export default function Page() {
             <div className="sector-cell">
               <span className="sector-icon">💻</span>
               <div className="sector-name">IT / ITES</div>
-              <div className="sector-desc">Software, SaaS, IT services, BPO, KPO and technology-enabled businesses.</div>
+              <div className="sector-desc">
+                Software, SaaS, IT services, BPO, KPO and technology-enabled businesses.
+              </div>
             </div>
             <div className="sector-cell">
               <span className="sector-icon">🏦</span>
@@ -415,27 +449,37 @@ export default function Page() {
             <div className="sector-cell">
               <span className="sector-icon">🏭</span>
               <div className="sector-name">Manufacturing</div>
-              <div className="sector-desc">Industrial, FMCG, auto-components, process industries and blue-collar operations.</div>
+              <div className="sector-desc">
+                Industrial, FMCG, auto-components, process industries and blue-collar operations.
+              </div>
             </div>
             <div className="sector-cell">
               <span className="sector-icon">🛒</span>
               <div className="sector-name">{"E-Commerce & Retail"}</div>
-              <div className="sector-desc">D2C brands, marketplaces, quick commerce, and omnichannel retail operations.</div>
+              <div className="sector-desc">
+                D2C brands, marketplaces, quick commerce, and omnichannel retail operations.
+              </div>
             </div>
             <div className="sector-cell">
               <span className="sector-icon">🏗️</span>
               <div className="sector-name">Infrastructure</div>
-              <div className="sector-desc">Construction, real estate, logistics, warehousing and facility management.</div>
+              <div className="sector-desc">
+                Construction, real estate, logistics, warehousing and facility management.
+              </div>
             </div>
             <div className="sector-cell">
               <span className="sector-icon">🎓</span>
               <div className="sector-name">{"Education & Skilling"}</div>
-              <div className="sector-desc">Ed-tech, vocational training institutes, universities and skill development centres.</div>
+              <div className="sector-desc">
+                Ed-tech, vocational training institutes, universities and skill development centres.
+              </div>
             </div>
             <div className="sector-cell">
               <span className="sector-icon">🌱</span>
               <div className="sector-name">{"Startups & D2C"}</div>
-              <div className="sector-desc">Seed to Series-B ventures needing HR infrastructure, culture design and talent pipelines.</div>
+              <div className="sector-desc">
+                Seed to Series-B ventures needing HR infrastructure, culture design and talent pipelines.
+              </div>
             </div>
             <div className="sector-cell">
               <span className="sector-icon">🔬</span>
@@ -449,13 +493,15 @@ export default function Page() {
         {/* CTA */}
         <div className="cta reveal">
           <h2 className="cta-h">
-            Ready to build something{" "}
-            <em>remarkable together?</em>
+            Ready to build something <em>remarkable together?</em>
           </h2>
           <div className="cta-btns">
-            <Link href="/contact" className="btn-w">Start a Conversation</Link>
-            {" "}
-            <Link href="/services" className="btn-text">View All 173 Services →</Link>
+            <Link href="/contact" className="btn-w">
+              Start a Conversation
+            </Link>{" "}
+            <Link href="/services" className="btn-text">
+              View All 173 Services →
+            </Link>
           </div>
         </div>
         <footer>
@@ -466,7 +512,7 @@ export default function Page() {
           <div className="footer-copy">© 2026 Origennt Private Limited. All rights reserved.</div>
         </footer>
       </div>
-      <RevealObserver visibleClass="vis" threshold={.08} />
+      <RevealObserver visibleClass="vis" threshold={0.08} />
     </>
   );
 }

@@ -34,15 +34,14 @@ web/
 │  │  ├─ page.tsx, page.module.css, _home/   the homepage
 │  ├─ (sidebar)/<route>/         pages that had the dark left sidebar (SidebarShell inside the page)
 │  ├─ (standalone)/<route>/      pages with one-off chrome
-│  ├─ launchpad/, offers/, hr/login/, hr/(dashboard)/   Phase 5 sub-apps (legacy islands, D14), no seal loader
+│  ├─ offers/                    Phase 5 offers page (legacy island, D14), no seal loader
 │  ├─ api/razorpay/{order,verify}/route.ts
-│  ├─ api/launchpad/*, api/offers/*, api/hr, api/hr/auth/*   Phase 5 route handlers
+│  ├─ api/offers/{create-order,verify-payment}/route.ts   Phase 5
 │  └─ not-found.tsx, globals.css
-├─ proxy.ts                      old sub-domains → merged routes; /hr login guard (Phase 5, D13/D16)
 ├─ components/  layout/ (SiteHeader, MobileNav, SiteFooter, PageLoader, SidebarShell) · ui/ (Reveal)
 │               forms/ (EnquiryForm) · integrations/ (RazorpayButton, ZohoSalesIQ) · legacy/ (LegacyIsland, LegacyScripts)
 ├─ lib/         routes.ts (old file → new URL), site.ts, events.ts, web3forms.ts, razorpay/*, fonts/*,
-│               launchpad/ (server helpers + catalogue.json), offers/ (price list), hr/session.ts
+│               offers/ (price list)
 ├─ styles/      tokens.css
 ├─ public/      images, video, seal, icons (copied from the old site)
 ├─ scripts/     porting tools + per-page port configs (scripts/legacy/*.port.json)
@@ -50,7 +49,16 @@ web/
 ```
 Route groups `(site)`, `(sidebar)`, `(standalone)` don't appear in URLs; they only decide which navigation a page gets.
 Since Phase 5 the seal loader is rendered by those three group layouts (and the 404 page), not by the root layout,
-so the sub-apps, which never had it, don't get it (D18).
+so the offers page, which never had it, doesn't get it (D18).
+
+**Separate apps next to `web/` (Phase 5, D13):** `web-launchpad/` (launchpad.origennt.com) and `web-hr/`
+(hr.origennt.com), each its own Next.js + TypeScript app and Vercel project, with the same URLs as before:
+```
+web-launchpad/  app/page.tsx (the page) · app/api/<create-order|verify-payment|razorpay-webhook|reminders|
+                reminder-optout|resume|health>/route.ts · lib/server.ts, lib/catalogue.json · public/ (old files, same URLs)
+web-hr/         app/page.tsx (dashboard at / and /index.html) · app/login/page.tsx (/login.html) ·
+                app/api/auth/<login|logout|session>, app/api/hr · lib/session.ts · proxy.ts (login guard)
+```
 
 ### How each kind of old code was carried over
 | Old | New | Notes |
@@ -71,8 +79,8 @@ so the sub-apps, which never had it, don't get it (D18).
 | Base64 images inside HTML | files in `web/public/` | |
 | `<head>` title/meta/OG/JSON-LD | `metadata` export + JSON-LD `<script>` per page | Copied word for word. |
 | **Sub-app pages** (launchpad, offers, HR login + dashboard) | "Legacy island" (D14): `scripts/port-legacy-island.mjs` → `_legacy/island.ts` (old body markup verbatim, old scripts, old head tags), rendered by `components/legacy/LegacyIsland.tsx`; CSS (inline `<style>` or the linked `login.css`/`index.css`) via `port-legacy-css.mjs` | Old scripts run unchanged after hydration (`LegacyScripts`); every path change is a counted replacement in `scripts/legacy/<page>.island.json` |
-| **Serverless functions** (`launchpad/api/*.js`, `offers/api/*.js`, `ORIGENNT-HR/api/**/*.js`) | `app/api/launchpad/*`, `app/api/offers/*`, `app/api/hr`, `app/api/hr/auth/*` (`route.ts`) + `lib/launchpad`, `lib/offers`, `lib/hr`, `lib/razorpay/rest.ts` | Line-by-line TypeScript ports: same checks, messages, status codes, cookie flags, `no-store`; webhook signature on the raw body |
-| Headers in `launchpad/vercel.json`, `ORIGENNT-HR/vercel.json` | `headers()` in `next.config.ts` (also for requests on the old sub-domains) | |
+| **Serverless functions** (`launchpad/api/*.js`, `offers/api/*.js`, `ORIGENNT-HR/api/**/*.js`) `web/app/api/offers/*`, `web-launchpad/app/api/*`, `web-hr/app/api/*` (`route.ts`, same paths as before in the two separate apps) + their `lib/` | Line-by-line TypeScript ports: same checks, messages, status codes, cookie flags, `no-store`; webhook signature on the raw body |
+| Headers in `launchpad/vercel.json`, `ORIGENNT-HR/vercel.json` | `headers()` in `web-launchpad/next.config.ts`, `web-hr/next.config.ts` | |
 
 ---
 
@@ -92,12 +100,12 @@ so the sub-apps, which never had it, don't get it (D18).
 | D10 | 2026-11-21 | The 5 other pages with the homepage-style header use the shared `SiteHeader`/`SiteFooter` (their copies only differed in some in-page links that pointed to sections that don't exist on those pages) | Header links go to homepage sections (`/#services`) everywhere |
 | D11 | 2026-11-22 | **Each page loads only its own CSS** (`experimental.cssChunking: { type: "graph", requestCost: 0 }` in `next.config.ts`). The default merged other pages' font files into shared chunks, so names like "Outfit" — which several old pages used *without* loading the font — suddenly resolved and changed their look | A few more CSS requests per page; no cross-page leakage |
 | D12 | 2026-11-22 | Shared component CSS (SiteHeader/SiteFooter/PageLoader modules) is **confined to the component's own elements**. Before, the header module's `.primary-button` rules also restyled buttons in the body of other homepage-style pages (seen on /global-consulting-index) | `port-legacy-css.mjs` region outputs now scope every rule to the region roots (zero specificity change); homepage CSS unchanged |
-| D13 | 2026-12-01 | **Sub-apps merged into this app** (your answer, Phase 5): `/launchpad`, `/offers`, `/hr/login`, `/hr` + `/api/launchpad/*`, `/api/offers/*`, `/api/hr`, `/api/hr/auth/*`. Once `launchpad.origennt.com` and `hr.origennt.com` point at this project (Phase 6), `proxy.ts` serves the old URLs there unchanged (rewrites, not redirects): `/` → the page, `/api/<name>` → the new API, `/login.html`, `/favicon.png`, … | One project, one set of env vars; reminder-email links, the Razorpay webhook URL and HR bookmarks keep working |
-| D14 | 2026-12-01 | Sub-app pages ported as **legacy islands**: the old `<body>` markup is kept byte for byte and the old scripts run unchanged after hydration. They are imperative payment/HR apps that build most of their UI with `innerHTML`, so running the deployed code is the exact-behaviour guarantee. Only URL paths change, each as a counted replacement in `web/scripts/legacy/*.island.json`. CSS and fonts as for every other page | React conversion of these pages can come later, page by page |
+| D13 | 2026-12-01, **revised 2026-12-05** | Sub-apps: first merged into this app (2026-12-01); then, on your decision of 2026-12-05, **LAUNCHPAD and HR are kept as separate apps and separate Vercel projects on their own sub-domains**, each ported to Next.js + TypeScript: `web-launchpad/` (launchpad.origennt.com) and `web-hr/` (hr.origennt.com). **Offers stays in this app** (`/offers`, it lives on origennt.com). Both separate apps keep every old URL and API path (`/api/create-order`, `/login.html`, `/api/auth/session`, …) | Three Vercel projects as today; no sub-domain routing needed; the Razorpay webhook URL and reminder-email links don't change |
+| D14 | 2026-12-01 | Sub-app pages ported as **legacy islands**: the old `<body>` markup is kept byte for byte and the old scripts run unchanged after hydration. They are imperative payment/HR apps that build most of their UI with `innerHTML`, so running the deployed code is the exact-behaviour guarantee. In the separate apps the old URLs are kept, so **no script is changed at all**; replacements (counted, in the `*.island.json` configs) are only for paths that would otherwise break. CSS and fonts as for every other page | React conversion of these pages can come later, page by page |
 | D15 | 2026-12-01 | **Root `api/hr.js` not ported.** The live HR backend is `ORIGENNT-HR/api/hr.js` (session-checked, on hr.origennt.com). The root one has no login check, a hard-coded Apps Script URL, forwards only GET, and nothing calls it | `/api/hr` = the session-checked proxy. ⚠ The root file is still deployed on the current site (§6) |
-| D16 | 2026-12-01 | **`/hr` needs a session on the server** (`proxy.ts` checks the cookie and redirects to the login page). The old dashboard HTML was served to anyone and its script then sent logged-out visitors to `/login.html`. HR script paths: `/api/auth/session` → `/api/hr/auth/session`, `/login.html` → `/hr/login`, logo and 401 → `/hr`. Its "production host" check now also accepts `origennt.com`; otherwise an expired session on the merged site would silently show the fake demo data | Same outcome for visitors; nothing of the dashboard is sent without a session |
+| D16 | 2026-12-01 | **The HR dashboard needs a session on the server** (`web-hr/proxy.ts` checks the cookie on `/` and `/index.html` and redirects to `/login.html`). The old dashboard HTML was served to anyone and its script then sent logged-out visitors to `/login.html` | Same outcome for visitors; nothing of the dashboard is sent without a session |
 | D17 | 2026-12-01 | Sub-app payment routes read the Razorpay keys through `razorpayConfig()`: **live keys need `RAZORPAY_ALLOW_LIVE=true`** (Phase 1 rule); test keys work as before. Offers' `razorpay` npm SDK replaced by the same REST calls (`lib/razorpay/rest.ts`, no new dependency) | Set `RAZORPAY_ALLOW_LIVE=true` together with the live keys at go-live |
-| D18 | 2026-12-01 | Seal loader moved from the root layout into the `(site)`/`(sidebar)`/`(standalone)` layouts + 404 page; it now remembers it has run, so it shows once per full page load as before | No visible change on the 39 pages; the sub-apps have no loader, as before |
+| D18 | 2026-12-01 | Seal loader moved from the root layout into the `(site)`/`(sidebar)`/`(standalone)` layouts + 404 page; it now remembers it has run, so it shows once per full page load as before | No visible change on the 39 pages; the offers page has no loader, as before |
 | — | open | Step 0 leftover: sitemap (Phase 6) | — |
 
 ---
@@ -147,25 +155,25 @@ so the sub-apps, which never had it, don't get it (D18).
 | brand-book.html | `/brand-book` | `app/(standalone)/brand-book/` | 4 | **Migrated** | D7; reveal/glow/nav effects → `BrandBookEffects`; logo extracted; brand-book PDF + page images copied |
 | google9f84cde3f0341212.html | same path | `public/google9f84cde3f0341212.html` | 3 | **Migrated** | Search Console verification file, copied byte-for-byte |
 
-| launchpad/index.html | `/launchpad` (and `launchpad.origennt.com/` via proxy.ts) | `app/launchpad/` | 5 | **Migrated** | D14 island; 3 API paths → `/api/launchpad/*`; head (50 tags + JSON-LD) verbatim; icons → `/launchpad/…`; 3 base64 images extracted; fonts Plus Jakarta Sans 400–800 + Caveat 600 |
-| offers/index.html | `/offers` | `app/offers/` | 5 | **Migrated** | D14 island, no changes needed (it already called `/api/offers/*`, which now exist) |
-| ORIGENNT-HR/login.html (+ login.js, login.css) | `/hr/login` (and `hr.origennt.com/login.html`) | `app/hr/login/` | 5 | **Migrated** | D14 island; API paths → `/api/hr/auth/*`; fonts Inter 400–800 + Libre Baskerville 400/700 |
-| ORIGENNT-HR/index.html (+ index.js, index.css) | `/hr` (and `hr.origennt.com/`) | `app/hr/(dashboard)/` | 5 | **Migrated** | D14 island + D16 login guard; body class `hr-app` set before first paint |
+| launchpad/index.html | `https://launchpad.origennt.com/` (same) | `web-launchpad/app/page.tsx` | 5 | **Migrated** | Separate app (D13). D14 island, script unchanged; head (50 tags + JSON-LD) verbatim; 3 base64 images extracted to `/images/`; fonts Plus Jakarta Sans 400–800 + Caveat 600 |
+| offers/index.html | `/offers` | `web/app/offers/` | 5 | **Migrated** | D14 island, no changes needed (it already called `/api/offers/*`, which now exist) |
+| ORIGENNT-HR/login.html (+ login.js, login.css) | `https://hr.origennt.com/login.html` (same; also `/login`) | `web-hr/app/login/` | 5 | **Migrated** | Separate app (D13). D14 island, login.js unchanged; fonts Inter 400–800 + Libre Baskerville 400/700 |
+| ORIGENNT-HR/index.html (+ index.js, index.css) | `https://hr.origennt.com/` and `/index.html` (same) | `web-hr/app/page.tsx` | 5 | **Migrated** | Separate app (D13). D14 island, index.js unchanged; D16 login guard; body class `hr-app` set before first paint |
 
 Sub-app server code (Phase 5):
 
 | Old function | New route | Notes |
 | --- | --- | --- |
-| launchpad/api/_lib.js, api/catalogue | `lib/launchpad/server.ts`, `lib/launchpad/catalogue.json` | file renamed to `.json` (old bug, §6) |
-| launchpad/api/create-order.js | `app/api/launchpad/create-order/route.ts` | prices from the server catalogue/programmes only |
-| launchpad/api/verify-payment.js | `app/api/launchpad/verify-payment/route.ts` | signature, then Razorpay order + payment must match the draft and be captured |
-| launchpad/api/razorpay-webhook.js | `app/api/launchpad/razorpay-webhook/route.ts` | HMAC on the raw body (`request.arrayBuffer()`) before parsing |
-| launchpad/api/reminders.js | `app/api/launchpad/reminders/route.ts` | Bearer `CRON_SECRET` (compare now timing-safe, same results); Resend; called by Supabase pg_cron |
-| launchpad/api/resume.js, reminder-optout.js, health.js | `app/api/launchpad/{resume,reminder-optout,health}/route.ts` | opt-out keeps `Referrer-Policy: no-referrer` |
-| offers/api/create-order.js, verify-payment.js, catalog.js | `app/api/offers/{create-order,verify-payment}/route.ts`, `lib/offers/catalog.ts` | catalog.js was a data module, not an endpoint |
-| ORIGENNT-HR/api/_lib/session.js | `lib/hr/session.ts` | same cookie, token format and flags: old and new cookies are interchangeable (tested both ways) |
-| ORIGENNT-HR/api/auth/{login,logout,session}.js | `app/api/hr/auth/{login,logout,session}/route.ts` | `redirect` in the responses: `/index.html` → `/hr` |
-| ORIGENNT-HR/api/hr.js | `app/api/hr/route.ts` | session-checked Apps Script proxy with signed identity |
+| launchpad/api/_lib.js, api/catalogue | `web-launchpad/lib/server.ts`, `lib/catalogue.json` | file renamed to `.json` (old bug, §6) |
+| launchpad/api/create-order.js | `web-launchpad/app/api/create-order/route.ts` | prices from the server catalogue/programmes only |
+| launchpad/api/verify-payment.js | `web-launchpad/app/api/verify-payment/route.ts` | signature, then Razorpay order + payment must match the draft and be captured |
+| launchpad/api/razorpay-webhook.js | `web-launchpad/app/api/razorpay-webhook/route.ts` | HMAC on the raw body (`request.arrayBuffer()`) before parsing |
+| launchpad/api/reminders.js | `web-launchpad/app/api/reminders/route.ts` | Bearer `CRON_SECRET` (compare now timing-safe, same results); Resend; called by Supabase pg_cron |
+| launchpad/api/resume.js, reminder-optout.js, health.js | `web-launchpad/app/api/{resume,reminder-optout,health}/route.ts` | opt-out keeps `Referrer-Policy: no-referrer` |
+| offers/api/create-order.js, verify-payment.js, catalog.js | `web/app/api/offers/{create-order,verify-payment}/route.ts`, `web/lib/offers/catalog.ts` | catalog.js was a data module, not an endpoint |
+| ORIGENNT-HR/api/_lib/session.js | `web-hr/lib/session.ts` | same cookie, token format and flags: old and new cookies are interchangeable (tested both ways) |
+| ORIGENNT-HR/api/auth/{login,logout,session}.js | `web-hr/app/api/auth/{login,logout,session}/route.ts` | same paths and responses (`redirect: "/index.html"`) |
+| ORIGENNT-HR/api/hr.js | `web-hr/app/api/hr/route.ts` | session-checked Apps Script proxy with signed identity |
 | api/hr.js (root) | — | **Not ported** (D15) |
 Config (`vercel.json`, `CNAME`, `robots.txt`, `sitemap.xml`) → Phase 6 (`next.config.ts`, `app/robots.ts`, `app/sitemap.ts`).
 
@@ -193,8 +201,8 @@ Config (`vercel.json`, `CNAME`, `robots.txt`, `sitemap.xml`) → Phase 6 (`next.
 | careers / gci / enquiry / contact_us / partner-program base64 icons + logos | — | 4 | byte-identical to `origennt-icon-64.png` / `origennt-logo.png`, reused |
 | `google9f84cde3f0341212.html` | `public/google9f84cde3f0341212.html` | 3 | copied |
 
-| `launchpad/favicon.png`, `apple-touch-icon.png`, `og-image.png`, `robots.txt`, `sitemap.xml`, `llms.txt` | `public/launchpad/` (same names; also served at the old paths on launchpad.origennt.com by proxy.ts) | 5 | copied |
-| launchpad/index.html base64 images (5, 3 unique) | `public/launchpad/images/<hash>.webp` | 5 | extracted by `port-legacy-island.mjs` |
+| `launchpad/favicon.png`, `apple-touch-icon.png`, `og-image.png`, `robots.txt`, `sitemap.xml`, `llms.txt` | `web-launchpad/public/` (same names, same URLs) | 5 | copied |
+| launchpad/index.html base64 images (5, 3 unique) | `web-launchpad/public/images/<hash>.webp` | 5 | extracted by `port-legacy-island.mjs` |
 | `offers/assets/**` | `public/offers/assets/**` (same URLs) | 5 | copied (readme.md files left out) |
 
 All other images on the old pages are hot-linked (Unsplash, simpleicons, Google Maps/Calendar) and stay as they are.
@@ -274,24 +282,26 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
   `web/.env.example`), and read-only checks of the live sites showed: `launchpad.origennt.com`, `origennt.com/offers/`
   and `hr.origennt.com` serve exactly the repo files; every launchpad API except `/api/health` crashes; the offers
   APIs return 404; `hr.origennt.com` runs the session-checked `ORIGENNT-HR/api/hr.js` (§6).
-- **Decisions D13–D18** (§2): sub-apps merged into this app; pages as legacy islands; root `api/hr.js` dropped;
-  `/hr` login guard on the server; live Razorpay keys gated; seal loader moved into the group layouts.
-- **Pages:** `/launchpad`, `/offers`, `/hr/login`, `/hr` (table §3). New tool `web/scripts/port-legacy-island.mjs`
-  (configs `web/scripts/legacy/*.island.json`) and components `LegacyIsland` / `LegacyScripts`.
-  `port-legacy-css.mjs` can now insert an external stylesheet into a page that has no `<style>` blocks (HR).
-- **APIs:** 13 route handlers (table §3). Shared: `lib/razorpay/rest.ts`. `proxy.ts` (Next 16's name for middleware)
-  maps the old sub-domain URLs and guards `/hr`. `next.config.ts` carries the old `vercel.json` headers
-  (launchpad security headers + 1-day cache on og-image/favicon; HR `no-store` + `Cross-Origin-Opener-Policy`).
-- **Not changed:** Razorpay webhook URL, Supabase, Resend, the pg_cron job, Apps Script: all stay as they are until
-  cutover. `CRON_SECRET` and `HR_SESSION_SECRET` must keep their current values at go-live (old reminder links and
-  logged-in sessions stay valid).
+- **Decisions D13–D18** (§2). D13 was revised on 2026-12-05: LAUNCHPAD and HR are **separate apps**
+  (`web-launchpad/`, `web-hr/`, their own Vercel projects and sub-domains); offers is in `web/`.
+- **Pages:** `web-launchpad` `/`; `web-hr` `/` (+ `/index.html`) and `/login.html`; `web` `/offers` (table §3). New tool
+  `web/scripts/port-legacy-island.mjs` (configs in each app's `scripts/legacy/*.island.json`) and components
+  `LegacyIsland` / `LegacyScripts` (a copy in each app). `port-legacy-css.mjs` can now insert an external stylesheet
+  into a page that has no `<style>` blocks (HR).
+- **APIs:** 13 route handlers at their old paths (table §3); `web-hr/proxy.ts` (Next 16's name for middleware)
+  guards the dashboard; each app's `next.config.ts` carries its old `vercel.json` headers (launchpad security headers
+  + 1-day cache on og-image/favicon + `/index.html` → `/`; HR `no-store` + `Cross-Origin-Opener-Policy` + the
+  `/index.html`, `/login.html` names).
+- **Not changed:** Razorpay webhook URL, Supabase, Resend, the pg_cron job, Apps Script, the domains. At go-live each
+  sub-app's Vercel project only needs its root directory switched to `web-launchpad` / `web-hr`, with the same env
+  vars (same `CRON_SECRET` and `HR_SESSION_SECRET`) plus `RAZORPAY_ALLOW_LIVE=true` for launchpad.
 - **Check results (production build, Edge, 375 / 768 / 1440 px, old site on :5600):**
-  - `/offers` and `/hr` (dashboard, after logging in through the new login page): identical page size, **0 %** pixels differ at all widths.
-  - `/launchpad`: identical at 375 and 768 (0 %). At 1440 a straight full-page screenshot was 455 px shorter: the old
+  - offers and the HR dashboard (after logging in through the new login page): identical page size, **0 %** pixels differ at all widths.
+  - launchpad: identical at 375 and 768 (0 %). At 1440 a straight full-page screenshot was 455 px shorter: the old
     page's own CSS (`section{content-visibility:auto;contain-intrinsic-size:auto 900px}`) uses a 900 px placeholder
     for sections not painted yet, and one section had been painted in one run but not the other. After scrolling
     through both pages (every section painted): identical heights and **0 %** difference at all three widths.
-  - `/hr/login`: identical size; 0.2–0.8 % of pixels = text smoothing of the self-hosted fonts (same as earlier phases).
+  - HR login: identical size; 0.2–0.8 % of pixels = text smoothing of the self-hosted fonts (same as earlier phases).
   - Same console errors on both sides (the Vercel speed-insights script 404s locally; offers' card photos, see §6;
     the HR login's session check now gets 401 from the real API instead of 404).
 - **API tests (61/61 passed)** against `next start` with a local stand-in for Apps Script and Supabase (no real
@@ -299,14 +309,18 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
   webhook rejected without a signature and when signed over re-serialised JSON instead of the raw body, accepted over
   the raw body, amount mismatch rejected, other events ignored; reminders Bearer check; resume/opt-out link
   signatures; HR login (wrong/empty/ok), exact cookie flags, `no-store`, session, tampered/expired/foreign-secret
-  cookies, `/hr` blocked when logged out, proxy reserved-parameter stripping + signed identity, logout clears the
+  cookies, dashboard blocked when logged out, proxy reserved-parameter stripping + signed identity, logout clears the
   cookie; old sub-domain URLs (`launchpad.origennt.com/api/razorpay-webhook`, `/api/reminder-optout`,
   `hr.origennt.com/`, `/login.html`, `/api/auth/session`). Cookies issued by the old `session.js` are accepted by
   the new code and the other way round.
-- **Browser flows:** HR login form → dashboard → logout → `/hr` redirects to login. Offers and launchpad checkout
+- **Browser flows:** HR login form → dashboard → logout → dashboard redirects to login. Offers and launchpad checkout
   from the page's own code with Razorpay's checkout.js replaced by a stub: the page calls the new create-order and
   verify-payment routes, verify rejects the forged payment, and the page shows the same message as before.
-- **Local test kit (committed):** `web/scripts/mock-subapp-backends.mjs` + the "Local testing" block in `web/.env.example`.
+- **Local test kit (committed):** `scripts/mock-backends.mjs` + the "Local testing" block of `.env.example` in
+  `web-launchpad/` and `web-hr/`.
+- **Re-checked after the split (2026-12-05):** all three apps build, `tsc` and ESLint clean; the 61 API tests and
+  the visual comparison re-run against the three apps with the same results (launchpad additionally logs a MIME
+  warning for the speed-insights script that 404s locally, because it now sends the old `nosniff` header).
 - **Not tested:** a real (test-mode) Razorpay payment, because no Razorpay test keys are configured locally; real
   Supabase, Resend or Apps Script calls.
 
@@ -340,7 +354,7 @@ All other images on the old pages are hot-linked (Unsplash, simpleicons, Google 
 | offers/index.html | calls `/api/offers/create-order` and `/api/offers/verify-payment`, but the functions sat at `offers/api/*.js` and were never served at those paths → **offers checkout never worked** (live: 404) | **Fixed** — the routes now exist (need Razorpay keys) |
 | offers/index.html | offer-card photos point at `/assets/offers/durga-puja-0N.jpg` (404, also live); the `onerror` fallback shows the hero image instead | Kept as deployed (one-line fix: `/offers/assets/offers/…`) |
 | api/hr.js (root) | **unauthenticated** proxy to the HR Apps Script that adds `HR_API_SECRET` to any request; still deployed with the current origennt.com site (not probed, it would hit the real HR backend) | Not ported (D15). **Recommend removing it from the live site now** |
-| ORIGENNT-HR/index.js | on a 401 or network error away from hr.origennt.com it silently switches to built-in demo employees | Host check widened to origennt.com (D16); demo on network error kept |
+| ORIGENNT-HR/index.js | on a 401 or network error away from hr.origennt.com it silently switches to built-in demo employees | Kept (HR stays on hr.origennt.com, D13) |
 | ORIGENNT-HR dashboard | no logout button (the logout API exists, nothing calls it); login ignores "Keep me signed in" (always 8 h) | Kept as deployed |
 | launchpad/api/reminders.js | Bearer token compared with `!==` (not timing-safe); reads at most 1000 drafts per run; reminders/expiry rely on database defaults for `checkout_started_at`/`expires_at` | Compare made timing-safe (same results); the rest kept |
 | ORIGENNT-HR/api/hr.js, auth/login.js | `HR_API_SECRET` is sent to Apps Script as a URL parameter (ends up in logs) | Kept (it is the Apps Script contract) |

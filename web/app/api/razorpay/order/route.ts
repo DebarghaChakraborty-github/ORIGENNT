@@ -3,7 +3,10 @@ import { createOrder, razorpayConfig } from "@/lib/razorpay/server";
 import type { CreateOrderRequest, CreateOrderResponse } from "@/lib/razorpay/types";
 
 const json = (status: number, body: CreateOrderResponse) => Response.json(body, { status });
-const clean = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+const clean = (v: unknown, max: number) =>
+  String(v ?? "")
+    .trim()
+    .slice(0, max);
 
 /** POST /api/razorpay/order — creates a Razorpay order for a catalog item (price decided here, never by the browser). */
 export async function POST(request: Request) {
@@ -19,7 +22,8 @@ export async function POST(request: Request) {
 
   const productId = clean(body.productId, 64);
   const item = Object.hasOwn(catalog, productId) ? catalog[productId] : undefined;
-  if (!item || (item.testOnly && !config.isTest)) return json(400, { ok: false, error: "This item cannot be booked online." });
+  if (!item || (item.testOnly && !config.isTest))
+    return json(400, { ok: false, error: "This item cannot be booked online." });
 
   const name = clean(body.customer?.name, 120);
   const email = clean(body.customer?.email, 254);
@@ -39,7 +43,14 @@ export async function POST(request: Request) {
       amount: item.amountPaise,
       currency: item.currency,
       receipt: `web_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`.slice(0, 40),
-      notes: { ...extra, product_id: productId, product_name: item.name, customer_name: name, customer_email: email, customer_phone: phone },
+      notes: {
+        ...extra,
+        product_id: productId,
+        product_name: item.name,
+        customer_name: name,
+        customer_email: email,
+        customer_phone: phone,
+      },
     });
     return json(200, {
       ok: true,

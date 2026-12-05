@@ -53,8 +53,8 @@ export const legacyRoutes = {
   "contact_us.html": "/contact-us",
   "studio.html": "/studio",
   "brand-book.html": "/brand-book",
-  // Phase 5 (sub-apps, D13). Only offers lived on origennt.com; launchpad.origennt.com and hr.origennt.com
-  // keep their old URLs through proxy.ts (host rewrites), so they need no redirects.
+  // Phase 5: offers moved into this app. launchpad.origennt.com and hr.origennt.com are their own apps
+  // (web-launchpad/, web-hr/, D13) and keep their old URLs.
   "offers/index.html": "/offers",
 } as const;
 
@@ -66,7 +66,11 @@ export function resolveLegacyHref(href: string): string | null {
   if (!abs && /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) return null; // external, mailto:, tel:, hash
   const rest = abs ? abs[1] : href;
   const [pathAndQuery, hash = ""] = rest.split("#");
-  const path = (pathAndQuery ?? "").split("?")[0]!.replace(/^(\.\.?\/)+/, "").replace(/^\/+/, "").replace(/^services\//, "");
+  const path = (pathAndQuery ?? "")
+    .split("?")[0]!
+    .replace(/^(\.\.?\/)+/, "")
+    .replace(/^\/+/, "")
+    .replace(/^services\//, "");
   const suffix = hash ? `#${hash}` : "";
   if (path === "") return `/${suffix}`;
   if (path in legacyRoutes) return legacyRoutes[path as LegacyFile] + suffix;

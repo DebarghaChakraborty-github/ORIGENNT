@@ -105,7 +105,10 @@ export function buildSearches(): Link[] {
   const q = (s: string) => "https://www.google.com/search?q=" + encodeURIComponent(s);
   const urls: Link[] = [];
   if (checked("gciUsePublic")) {
-    urls.push(["Company profile & public disclosures", q('"' + company + '" company official website annual report financials')]);
+    urls.push([
+      "Company profile & public disclosures",
+      q('"' + company + '" company official website annual report financials'),
+    ]);
     urls.push([
       "Corporate registry / filings",
       q('"' + company + '" ' + country + " company registry corporate filings annual report"),
@@ -118,7 +121,12 @@ export function buildSearches(): Link[] {
   if (checked("gciUseBenchmarks")) {
     urls.push([
       "Industry benchmarks in home market",
-      q(industry + " industry benchmark " + country + " productivity growth profitability SME report official statistics"),
+      q(
+        industry +
+          " industry benchmark " +
+          country +
+          " productivity growth profitability SME report official statistics",
+      ),
     ]);
     urls.push([
       "World Bank firm-level evidence",
@@ -176,7 +184,9 @@ export function gciReportText(): string {
     "\nObjective: " +
     (val("gciObjective") || "Not supplied") +
     "\n\nSELF-ASSESSMENT\n";
-  dims.forEach((d, i) => (out += d[0] + ": " + (vals[i] ? vals[i] + "/5 — " + scaleLabels[vals[i]] : "Not assessed") + "\n"));
+  dims.forEach(
+    (d, i) => (out += d[0] + ": " + (vals[i] ? vals[i] + "/5 — " + scaleLabels[vals[i]] : "Not assessed") + "\n"),
+  );
   out +=
     "\nSelf-reported readiness: " +
     (score === null ? "Not calculated" : score + "/100 across " + rated.length + " rated dimensions") +

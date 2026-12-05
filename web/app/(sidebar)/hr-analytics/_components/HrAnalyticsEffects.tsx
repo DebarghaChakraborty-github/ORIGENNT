@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { $, $input, fmtINR, setupBarFills, setupCarousel, setupCommerce } from "@/app/(sidebar)/_shared/hrServicePageCommon";
+import {
+  $,
+  $input,
+  fmtINR,
+  setupBarFills,
+  setupCarousel,
+  setupCommerce,
+} from "@/app/(sidebar)/_shared/hrServicePageCommon";
 
 /*
  * Port of the old hr-analytics.html inline script (everything beyond cursor/sidebar/reveal, which the shared

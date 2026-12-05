@@ -1,0 +1,2 @@
+{ "html": "../../../launchpad/index.html", "insert": [], "regions": {}, "stateTokens": [],
+  "outputs": [{ "file": "../../app/page.module.css", "marker": "launchpadPage", "region": "*" }] }

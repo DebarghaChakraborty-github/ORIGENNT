@@ -9,31 +9,31 @@ import { LOGO_SRC } from "./logo";
 type Product = { name: string; price: number; old: number | null; badge: string | null; rating: string };
 
 export const PHOTO = {
-  heroTech:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
-  case1:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
-  case2:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
-  case3:'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80',
-  dynamicHero:'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80',
-  dynamicSection:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80',
-  shopHero:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=80',
-  shopP1:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
-  shopP2:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
-  shopP3:'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80',
-  shopP4:'https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=600&q=80',
-  shopP5:'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=600&q=80',
-  shopP6:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80',
-  shopP7:'https://images.unsplash.com/photo-1524532787116-e70228437bbe?auto=format&fit=crop&w=600&q=80',
-  shopP8:'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80',
-  catWomen:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=70',
-  catMen:'https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=500&q=70',
-  catFootwear:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=70',
-  catAccessories:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=70',
-  catNew:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=70',
-  catSale:'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=70'
+  heroTech: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+  case1: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+  case2: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",
+  case3: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
+  dynamicHero: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80",
+  dynamicSection: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80",
+  shopHero: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=80",
+  shopP1: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+  shopP2: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+  shopP3: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80",
+  shopP4: "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=600&q=80",
+  shopP5: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=600&q=80",
+  shopP6: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80",
+  shopP7: "https://images.unsplash.com/photo-1524532787116-e70228437bbe?auto=format&fit=crop&w=600&q=80",
+  shopP8: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80",
+  catWomen: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=70",
+  catMen: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=500&q=70",
+  catFootwear: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=70",
+  catAccessories: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=70",
+  catNew: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=70",
+  catSale: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=70",
 };
 
 function heroFlowSVG(): string {
- return `<svg class="hero-flow-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+  return `<svg class="hero-flow-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
   <path class="flow-line" d="M -50 380 C 200 300, 350 420, 600 340 S 950 260, 1250 320"/>
   <path class="flow-line" d="M -50 120 C 250 180, 400 60, 650 140 S 1000 220, 1250 150"/>
   <path class="flow-line" d="M -50 250 C 300 200, 500 280, 700 230 S 1000 180, 1250 240"/>
@@ -45,9 +45,9 @@ function heroFlowSVG(): string {
 }
 
 export function siteHTML(t: Theme): string {
- t = t || ({} as Theme);
- const fam = t.family;
- const heroInner = `
+  t = t || ({} as Theme);
+  const fam = t.family;
+  const heroInner = `
       <span class="s-eyebrow">Global Management Consulting</span>
       <h1 class="s-h1">We build the businesses of tomorrow.</h1>
       <p class="s-hero-sub">ORIGENNT partners with ambitious organisations across Growth, Operations, and Workforce to design and execute transformation that compounds — from strategy through to measurable outcomes.</p>
@@ -56,25 +56,30 @@ export function siteHTML(t: Theme): string {
         <a class="btn ghost">View our practices</a>
       </div>`;
 
- let heroBlock;
- if(fam==='fam-photoreal'){
-   heroBlock = `<header class="s-hero"><div class="s-hero-photo-wrap"><img src="${PHOTO.heroTech}" alt=""><div class="s-hero-inner">${heroInner}</div></div></header>`;
- } else if(fam==='fam-animhero'){
-   heroBlock = `<header class="s-hero">${heroFlowSVG()}<div class="s-hero-inner">${heroInner}</div></header>`;
- } else if(fam==='fam-dynamic'){
-   heroBlock = `<header class="s-hero"><div class="hero-photo-bg" style="background-image:url('${PHOTO.dynamicHero}')"></div><div class="s-hero-inner">${heroInner}</div></header>`;
- } else {
-   heroBlock = `<header class="s-hero"><div class="s-hero-inner">${heroInner}</div></header>`;
- }
+  let heroBlock;
+  if (fam === "fam-photoreal") {
+    heroBlock = `<header class="s-hero"><div class="s-hero-photo-wrap"><img src="${PHOTO.heroTech}" alt=""><div class="s-hero-inner">${heroInner}</div></div></header>`;
+  } else if (fam === "fam-animhero") {
+    heroBlock = `<header class="s-hero">${heroFlowSVG()}<div class="s-hero-inner">${heroInner}</div></header>`;
+  } else if (fam === "fam-dynamic") {
+    heroBlock = `<header class="s-hero"><div class="hero-photo-bg" style="background-image:url('${PHOTO.dynamicHero}')"></div><div class="s-hero-inner">${heroInner}</div></header>`;
+  } else {
+    heroBlock = `<header class="s-hero"><div class="s-hero-inner">${heroInner}</div></header>`;
+  }
 
- const caseMedia = (fam==='fam-photoreal')
-   ? [`<div class="case-media"><img src="${PHOTO.case1}" alt=""></div>`,`<div class="case-media"><img src="${PHOTO.case2}" alt=""></div>`,`<div class="case-media"><img src="${PHOTO.case3}" alt=""></div>`]
-   : ['<div class="case-media"></div>','<div class="case-media"></div>','<div class="case-media"></div>'];
+  const caseMedia =
+    fam === "fam-photoreal"
+      ? [
+          `<div class="case-media"><img src="${PHOTO.case1}" alt=""></div>`,
+          `<div class="case-media"><img src="${PHOTO.case2}" alt=""></div>`,
+          `<div class="case-media"><img src="${PHOTO.case3}" alt=""></div>`,
+        ]
+      : ['<div class="case-media"></div>', '<div class="case-media"></div>', '<div class="case-media"></div>'];
 
- const tiltAttr = fam==='fam-interactive' ? ' data-tilt' : '';
- const spotlightEl = fam==='fam-interactive' ? '<div class="spotlight" id="spotlightEl"></div>' : '';
+  const tiltAttr = fam === "fam-interactive" ? " data-tilt" : "";
+  const spotlightEl = fam === "fam-interactive" ? '<div class="spotlight" id="spotlightEl"></div>' : "";
 
- return `
+  return `
   <nav class="s-nav">
     <div class="s-logo"><img class="logo-mark" src="${LOGO_SRC}" alt="">ORIGENNT</div>
     <ul class="s-links">
@@ -124,7 +129,9 @@ export function siteHTML(t: Theme): string {
     </div>
   </section>
 
-  ${fam==='fam-dynamic' ? `
+  ${
+    fam === "fam-dynamic"
+      ? `
   <section class="s-section" id="practices">
     <div class="dyn-photo-band">
       <img src="${PHOTO.dynamicSection}" alt="">
@@ -140,7 +147,8 @@ export function siteHTML(t: Theme): string {
         </div>
       </div>
     </div>
-  </section>` : `
+  </section>`
+      : `
   <section class="s-section alt" id="practices">
     <div class="container">
       <div class="s-head">
@@ -153,7 +161,8 @@ export function siteHTML(t: Theme): string {
         <div class="practice-card"${tiltAttr}><div class="practice-num">Pillar 03</div><h3>Workforce</h3><p>Organisational design, talent strategy, and change management that make transformation stick.</p></div>
       </div>
     </div>
-  </section>`}
+  </section>`
+  }
 
   <section class="s-section" id="industries">
     <div class="container">
@@ -276,28 +285,41 @@ export function siteHTML(t: Theme): string {
 }
 
 const PRODUCTS: Product[] = [
-  {name:'Classic Wool Coat',price:228,old:290,badge:'-20%',rating:'★★★★★'},
-  {name:'Everyday Leather Tote',price:180,old:null,badge:'New',rating:'★★★★☆'},
-  {name:'Structured Blazer',price:210,old:260,badge:'-19%',rating:'★★★★★'},
-  {name:'Minimalist Sneakers',price:145,old:null,badge:'Bestseller',rating:'★★★★★'},
-  {name:'Cashmere Scarf',price:95,old:120,badge:'-21%',rating:'★★★★☆'},
-  {name:'Tailored Trousers',price:135,old:null,badge:null,rating:'★★★★☆'},
-  {name:'Signature Sunglasses',price:120,old:150,badge:'-20%',rating:'★★★★★'},
-  {name:'Heritage Watch',price:310,old:null,badge:'New',rating:'★★★★★'}
+  { name: "Classic Wool Coat", price: 228, old: 290, badge: "-20%", rating: "★★★★★" },
+  { name: "Everyday Leather Tote", price: 180, old: null, badge: "New", rating: "★★★★☆" },
+  { name: "Structured Blazer", price: 210, old: 260, badge: "-19%", rating: "★★★★★" },
+  { name: "Minimalist Sneakers", price: 145, old: null, badge: "Bestseller", rating: "★★★★★" },
+  { name: "Cashmere Scarf", price: 95, old: 120, badge: "-21%", rating: "★★★★☆" },
+  { name: "Tailored Trousers", price: 135, old: null, badge: null, rating: "★★★★☆" },
+  { name: "Signature Sunglasses", price: 120, old: 150, badge: "-20%", rating: "★★★★★" },
+  { name: "Heritage Watch", price: 310, old: null, badge: "New", rating: "★★★★★" },
 ];
-const SHOP_PHOTOS = [PHOTO.shopP1,PHOTO.shopP2,PHOTO.shopP3,PHOTO.shopP4,PHOTO.shopP5,PHOTO.shopP6,PHOTO.shopP7,PHOTO.shopP8];
+const SHOP_PHOTOS = [
+  PHOTO.shopP1,
+  PHOTO.shopP2,
+  PHOTO.shopP3,
+  PHOTO.shopP4,
+  PHOTO.shopP5,
+  PHOTO.shopP6,
+  PHOTO.shopP7,
+  PHOTO.shopP8,
+];
 
 /* ---- USD → INR display helper (indicative rate, for presentation purposes) ---- */
 export const USD_INR_RATE = 83;
-export function inr(usd: number): string { return '₹'+Math.round(usd*USD_INR_RATE).toLocaleString('en-IN'); }
+export function inr(usd: number): string {
+  return "₹" + Math.round(usd * USD_INR_RATE).toLocaleString("en-IN");
+}
 
 function productCard(p: Product, i: number, usePhoto: boolean): string {
-  const media = usePhoto ? `<img src="${SHOP_PHOTOS[i%SHOP_PHOTOS.length]}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">` : '';
+  const media = usePhoto
+    ? `<img src="${SHOP_PHOTOS[i % SHOP_PHOTOS.length]}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">`
+    : "";
   return `<div class="product-card">
-    <div class="product-media">${media}${p.badge?`<span class="product-badge">${p.badge}</span>`:''}</div>
+    <div class="product-media">${media}${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}</div>
     <div class="product-info">
       <h4>${p.name}</h4>
-      <div class="product-price">$${p.price}${p.old?`<span class="old">$${p.old}</span>`:''}<span class="price-inr">${inr(p.price)}</span></div>
+      <div class="product-price">$${p.price}${p.old ? `<span class="old">$${p.old}</span>` : ""}<span class="price-inr">${inr(p.price)}</span></div>
       <div class="product-rating">${p.rating}</div>
     </div>
   </div>`;
@@ -316,22 +338,28 @@ export function siteHTMLShop(t: Theme): string {
       </div>`;
 
   let heroBlock;
-  if(fam==='fam-shop-bigphoto'){
+  if (fam === "fam-shop-bigphoto") {
     heroBlock = `<header class="s-hero"><div class="s-hero-photo-wrap"><img src="${PHOTO.shopHero}" alt=""><div class="s-hero-inner">${heroInner}</div></div></header>`;
   } else {
     heroBlock = `<header class="s-hero"><div class="s-hero-inner">${heroInner}</div></header>`;
   }
 
-  const flashCountdown = fam==='fam-shop-flashsale' ? `
+  const flashCountdown =
+    fam === "fam-shop-flashsale"
+      ? `
       <div class="countdown" style="justify-content:center;margin:26px auto 0;">
         <div>12<span>HRS</span></div><div>34<span>MIN</span></div><div>09<span>SEC</span></div>
-      </div>` : '';
+      </div>`
+      : "";
 
-  const filterRow = fam==='fam-shop-marketplace' ? `
+  const filterRow =
+    fam === "fam-shop-marketplace"
+      ? `
       <div class="filter-chip-row">
         <span class="filter-chip on">All</span><span class="filter-chip">Women</span><span class="filter-chip">Men</span>
         <span class="filter-chip">Accessories</span><span class="filter-chip">Footwear</span><span class="filter-chip">Under $150 (${inr(150)})</span>
-      </div>` : '';
+      </div>`
+      : "";
 
   return `
   <div class="shop-annbar">Free worldwide shipping on orders over $150 (${inr(150)}) · 30-day easy returns</div>
@@ -372,7 +400,7 @@ export function siteHTMLShop(t: Theme): string {
       <div class="s-head"><div class="s-kicker">Featured</div><h2 class="s-h2">This week's edit.</h2></div>
       ${filterRow}
       <div class="product-grid">
-        ${PRODUCTS.map((p,i)=>productCard(p,i,usePhoto)).join('')}
+        ${PRODUCTS.map((p, i) => productCard(p, i, usePhoto)).join("")}
       </div>
     </div>
   </section>

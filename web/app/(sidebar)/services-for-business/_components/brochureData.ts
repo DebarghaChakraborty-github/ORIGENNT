@@ -138,7 +138,11 @@ export const brochureData = {
   },
 } as const;
 
-export const brochurePrices = { workforce: "₹42,000/month", operations: "₹38,000/month", growth: "₹45,000/month" } as const;
+export const brochurePrices = {
+  workforce: "₹42,000/month",
+  operations: "₹38,000/month",
+  growth: "₹45,000/month",
+} as const;
 export const brochureAmounts = { workforce: 42000, operations: 38000, growth: 45000 } as const;
 export const brochureNames = {
   workforce: "Workforce Execution System",

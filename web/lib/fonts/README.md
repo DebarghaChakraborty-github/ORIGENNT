@@ -30,7 +30,3 @@ Files (each comment says which old pages use it)
 - `playfair-display-600-700.ts` → `playfairDisplay600to700` — Playfair Display ital,wght@0,600;0,700;1,500 — studio. (Both styles at 500–700; extras unused.)
 - `playfair-display.ts` → `playfairDisplay` — Playfair Display ital,wght@0,400;0,500;0,700;1,400;1,500 — insights.
 - `space-grotesk.ts` → `spaceGrotesk` — Space Grotesk wght@400;500;600;700 — studio.
-- `caveat-600.ts` → `caveat600` — Caveat wght@600 — launchpad.
-- `inter-400-800.ts` → `inter400to800` — Inter wght@400;500;600;700;800 — HR login.
-- `libre-baskerville-400-700.ts` → `libreBaskerville400to700` — Libre Baskerville wght@400;700 (no italic) — HR login.
-- `plus-jakarta-sans.ts` → `plusJakartaSans` — Plus Jakarta Sans wght@400;500;600;800 — launchpad.

@@ -1,0 +1,5 @@
+{
+  "html": "../../../ORIGENNT-HR/login.html",
+  "out": "../../app/login/_legacy/island.ts",
+  "replace": []
+}

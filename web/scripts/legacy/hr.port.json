@@ -1,2 +1,0 @@
-{ "html": "../../../ORIGENNT-HR/index.html", "insert": [{ "afterHeadStyles": true, "file": "../../../ORIGENNT-HR/index.css" }], "regions": {}, "stateTokens": [],
-  "outputs": [{ "file": "../../app/hr/(dashboard)/page.module.css", "marker": "hrDashboardPage", "region": "*" }] }

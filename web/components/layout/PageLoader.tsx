@@ -9,7 +9,7 @@ const MIN_VISIBLE_MS = 700;
 const FAILSAFE_MS = 2600;
 const FADE_MS = 700;
 
-// The loader lives in the route-group layouts (not the root layout, so the Phase 5 sub-apps don't get it).
+// The loader lives in the route-group layouts (not the root layout, so the offers page, which never had it, doesn't get it).
 // A client-side navigation into another group mounts a new instance: it must not show again.
 let shownThisDocument = false;
 
