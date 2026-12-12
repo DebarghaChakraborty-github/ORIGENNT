@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 
 const REQUIRED = ["fname", "fphone", "femail", "fcollege", "fcity", "fcourse", "fwhy"] as const;
@@ -67,6 +69,7 @@ export default function CampusForm() {
       why: get("fwhy").value,
     };
 
+    saveSubmission("campus-ambassador", data);
     // Build WhatsApp message as fallback delivery
     const waMsg = encodeURIComponent(
       `🎯 *New Campus Ambassador Application*\n\n` +

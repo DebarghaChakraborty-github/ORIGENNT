@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useState, type FormEvent } from "react";
 
 type Status = { kind: "" | "error" | "success"; text: string };
@@ -37,6 +39,7 @@ export default function EnquiryContactForm({ accessKey }: { accessKey: string })
     }
     setBusy(true);
     try {
+      saveSubmission("enquiry", form);
       const response = await fetch(form.action, {
         method: "POST",
         body: new FormData(form),

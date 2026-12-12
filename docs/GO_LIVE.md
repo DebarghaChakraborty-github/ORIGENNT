@@ -28,7 +28,10 @@ Push the local branch (`nextjs-migration`, same commit as `claude/phase5-subapps
 
 1. Project Settings → General → **Root Directory: `web`**, Framework Preset: Next.js (build/output defaults).
 2. Environment variables (Production + Preview):
-   - `WEB3FORMS_KEY` — the Web3Forms access key the old pages used.
+   - `WEB3FORMS_KEY` — the Web3Forms access key the old pages used (`efb5c1b3-…`). **Without it every form fails.**
+   - `SUPABASE_URL`, `SUPABASE_SECRET_KEY` — the **same values as the LAUNCHPAD project**. Every website form is then
+     also saved in Supabase (table `form_submissions`). First run `web/supabase/form_submissions.sql` once in the
+     Supabase SQL Editor. Without these two vars forms still work (email only), nothing is saved.
    - `NEXT_PUBLIC_RAZORPAY_KEY_ID` — the live key id the old pages had in their source (D8). Leave it out of Preview.
    - For the offers checkout: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_ALLOW_LIVE=true` (Production only;
      use test keys in Preview).
@@ -48,7 +51,10 @@ Push the local branch (`nextjs-migration`, same commit as `claude/phase5-subapps
 5. After deploy: `https://launchpad.origennt.com/api/health` → `{"ok":true,…}`; the checkout should now start
    (on the old deployment every launchpad API crashed).
 
-## 5. HR — its existing Vercel project (hr.origennt.com)
+## 5. HR — its existing Vercel project (hr.origennt.com) — **skip: not used** (your call, 2026-12-12)
+
+HR was an experiment and nothing on the site links to it. Don't point any Vercel project at `web-hr`. The steps
+below stay only in case you want it later.
 
 1. Root Directory: **`web-hr`**, Framework: Next.js.
 2. Keep the env vars (`HR_SESSION_SECRET`, `HR_APPS_SCRIPT_URL`, `HR_API_SECRET`, `HR_IDENTITY_SIGNING_SECRET` —
@@ -65,6 +71,15 @@ answer 301 to the new ones, so existing rankings carry over.
 Vercel → Deployments → the last static deployment → **Instant Rollback** (main project); for LAUNCHPAD/HR, set the
 root directory back to `launchpad` / `ORIGENNT-HR` and redeploy, or roll back the same way. The old files are still
 in the repo, untouched.
+
+## Where form submissions go (2026-12-12, D22)
+
+Every form still emails you through Web3Forms exactly as before. In addition, the browser sends a copy to
+`/api/forms`, which saves it in Supabase → Table editor → `form_submissions` (columns: time, form, page, name, email,
+phone, all fields as JSON). Forms covered: home enquiry, contact, contact-us, enquiry, careers, partner-program,
+campus-ambassador, growth-leak-audit, web-digital (enquiry, lead, map lead), web-digital-v2 (its placeholder email
+key means those were lost before; now they are at least saved), one_to_one. Payments (offers, founders-circle,
+executive-search, launchpad) are unchanged.
 
 ## Open choices (not blocking go-live)
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 /*
@@ -88,6 +90,7 @@ export default function CareerApplicationForm({
     let formOk = false; // first old script: response.ok && result.success (JSON required)
     let upgradeOk = false; // second old script: response.ok && data.success !== false
     try {
+      saveSubmission("careers", form);
       const response = await fetch(ENDPOINT, {
         method: "POST",
         body: new FormData(form),

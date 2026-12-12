@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useState, type FormEvent, type MouseEvent } from "react";
 import { openLegacyRazorpay } from "@/lib/legacy-razorpay";
 import { fmtINR, useDigital } from "./DigitalProvider";
@@ -75,6 +77,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     const form = e.currentTarget;
     setEnqBtn({ text: "Sending…", disabled: true });
     try {
+      saveSubmission("web-digital-enquiry", form);
       const r = await fetch(WEB3FORMS, { method: "POST", body: new FormData(form) });
       const d = (await r.json()) as { success?: boolean };
       // old behaviour: on success the button keeps "Sending…" (disabled) and the form is not reset
@@ -91,6 +94,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     e.preventDefault();
     const form = e.currentTarget;
     setLcBtn({ text: "Saving…", disabled: true });
+    saveSubmission("web-digital-lead", form);
     try {
       await fetch(WEB3FORMS, { method: "POST", body: new FormData(form) });
     } catch {}
@@ -103,6 +107,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     e.preventDefault();
     const form = e.currentTarget;
     setMlBtn({ text: "Sending…", disabled: true });
+    saveSubmission("web-digital-map-lead", form);
     try {
       await fetch(WEB3FORMS, { method: "POST", body: new FormData(form) });
     } catch {}

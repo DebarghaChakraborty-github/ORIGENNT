@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useState, type FormEvent, type MouseEvent } from "react";
 import { useV2, type V2Modal } from "./V2Provider";
 
@@ -28,6 +30,7 @@ export default function Modals() {
     const form = e.currentTarget;
     setBtn({ text: "Sending…", disabled: true });
     try {
+      saveSubmission("web-digital-v2-enquiry", form);
       await fetch(WEB3FORMS, { method: "POST", body: new FormData(form) });
     } catch {}
     setOpen("enquiry", false);

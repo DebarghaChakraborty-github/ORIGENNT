@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
@@ -16,6 +18,7 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
     const form = e.currentTarget;
     setSending(true);
     try {
+      saveSubmission("contact", form);
       const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
       if (response.ok) {
         setSent(true);

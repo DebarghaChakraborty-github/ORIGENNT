@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
 import { openLegacyRazorpay } from "@/lib/legacy-razorpay";
@@ -805,6 +807,7 @@ Return ONLY this JSON (no markdown):
       `ORIGENNT Growth Audit System — origennt.com`;
 
     try {
+      saveSubmission("growth-leak-audit", { ...fd, report_id: rid });
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },

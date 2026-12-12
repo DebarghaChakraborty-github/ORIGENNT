@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 const VENTURE = "Venture / Joint Development Discussion";
@@ -70,6 +72,7 @@ export default function PartnerApplicationForm({ accessKey }: { accessKey: strin
     setSubmit({ disabled: true, label: "Submitting…" });
     setStatus({ success: false, error: false, text: "Sending your partnership enquiry securely…" });
     try {
+      saveSubmission("partner-program", form);
       const response = await fetch(form.action, {
         method: "POST",
         body: new FormData(form),

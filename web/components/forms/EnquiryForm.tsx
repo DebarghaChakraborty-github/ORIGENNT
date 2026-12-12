@@ -1,5 +1,7 @@
 "use client";
 
+import { saveSubmission } from "@/lib/forms/save";
+
 import { useState, type FormEvent, type ReactNode } from "react";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
@@ -40,6 +42,7 @@ export default function EnquiryForm({
   const [status, setStatus] = useState<Status>({ state: "idle", message: "" });
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    saveSubmission("home-enquiry", event.currentTarget);
     if (mode !== "ajax") return; // native POST
     event.preventDefault();
     const form = event.currentTarget;
