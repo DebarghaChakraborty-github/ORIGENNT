@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import ZohoSalesIQ from "@/components/integrations/ZohoSalesIQ";
 import { RevealObserver } from "@/components/ui/Reveal";
-import FestiveWidget from "./_home/FestiveWidget";
 import HomeEffects from "./_home/HomeEffects";
 import { homeJsonLd } from "./_home/jsonLd";
 import About from "./_home/sections/About";
@@ -114,7 +113,6 @@ export default function HomePage() {
         <Contact />
         <GoogleReviews />
       </main>
-      <FestiveWidget />
       <RevealObserver />
       <HomeEffects />
       <ZohoSalesIQ />
