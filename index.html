@@ -3721,6 +3721,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #C91425!important;outline
 @media(max-width:560px){.orx-careers-feature{padding-block:54px}.orx-careers-shell{padding:24px 18px;border-radius:22px;gap:28px}.orx-careers-overline{letter-spacing:.1em}.orx-careers-paths{gap:7px}.orx-careers-paths span{font-size:10px;padding:8px 10px}.orx-careers-visual{min-height:330px;border-radius:16px}.orx-careers-image-inset{right:12px;top:12px;width:45%;height:31%;border-width:3px}.orx-careers-image-caption{left:18px;right:18px;bottom:18px;align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){.orx-careers-image-main{transition:none}}
 </style>
+<style id="orx-nav-dropdown-fix">/* Centre header dropdowns on the header bar, not their button, so they never run off the left edge. */.main-nav .nav-inner{position:relative}.main-nav .nav-item.has-menu{position:static}</style>
 </head>
 
 <body>
@@ -6078,33 +6079,6 @@ DEPLOYMENT CHECKLIST
 </script>
 
 
-<!-- Floating festive offer concierge -->
-<div id="orx-festive-widget">
-  <section id="orx-festive-panel" role="dialog" aria-modal="false" aria-labelledby="orx-festive-title" aria-hidden="true">
-    <div class="orx-festive-panel-head">
-      <span class="orx-festive-eyebrow">ORIGENNT · Seasonal desk</span>
-      <h2 id="orx-festive-title">Explore festive offers.</h2>
-      <p>Tell us what you are looking for. Our team can confirm the current offer, scope and eligibility.</p>
-      <button id="orx-festive-close" type="button" aria-label="Close festive offers">×</button>
-    </div>
-    <div class="orx-festive-panel-body">
-      <p class="orx-festive-question">What would you like help with?</p>
-      <div class="orx-festive-options" role="group" aria-label="Choose a service area">
-        <button class="orx-festive-option" type="button" data-offer-choice="Business growth & consulting" aria-pressed="true"><span>Business growth &amp; consulting</span><span>↗</span></button>
-        <button class="orx-festive-option" type="button" data-offer-choice="Branding & digital presence" aria-pressed="false"><span>Branding &amp; digital presence</span><span>↗</span></button>
-        <button class="orx-festive-option" type="button" data-offer-choice="Career & professional services" aria-pressed="false"><span>Career &amp; professional services</span><span>↗</span></button>
-        <button class="orx-festive-option" type="button" data-offer-choice="Something else" aria-pressed="false"><span>Something else</span><span>↗</span></button>
-      </div>
-      <p id="orx-festive-selection" aria-live="polite">Selected: Business growth &amp; consulting</p>
-      <a id="orx-festive-whatsapp" class="orx-festive-cta" href="/offers/">Explore festive offers <span aria-hidden="true">↗</span></a>
-      <p class="orx-festive-fineprint">Offers, pricing and availability are confirmed by the ORIGENNT team. No discount is implied until confirmed.</p>
-    </div>
-  </section>
-  <button id="orx-festive-trigger" type="button" aria-expanded="false" aria-controls="orx-festive-panel">
-    <span class="orx-festive-icon" aria-hidden="true">✦</span>
-    <span class="orx-festive-trigger-copy"><strong>Check festive offers</strong><small>Find the right offer for you</small></span>
-  </button>
-</div>
 <script id="orx-festive-offer-widget-script">
 (() => {
   const widget = document.getElementById('orx-festive-widget');
