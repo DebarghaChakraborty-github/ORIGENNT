@@ -1,0 +1,22 @@
+{
+  "html": "../../../growth_v2.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/topbar-links-phone.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/growth-v2/page.module.css",
+      "marker": "growthV2Page",
+      "region": "*"
+    }
+  ]
+}

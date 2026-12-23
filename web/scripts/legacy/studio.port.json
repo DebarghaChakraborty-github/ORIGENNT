@@ -1,0 +1,18 @@
+{
+  "html": "../../../studio.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/studio.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(standalone)/studio/page.module.css",
+      "marker": "studioPage",
+      "region": "*"
+    }
+  ]
+}

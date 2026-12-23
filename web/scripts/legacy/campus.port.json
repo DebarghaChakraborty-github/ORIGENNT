@@ -1,0 +1,22 @@
+{
+  "html": "../../../campus.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/campus.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/campus/page.module.css",
+      "marker": "campusPage",
+      "region": "*"
+    }
+  ]
+}

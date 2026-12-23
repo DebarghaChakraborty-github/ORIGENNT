@@ -1,0 +1,18 @@
+{
+  "html": "../../../terms-of-use.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/terms-of-use/page.module.css",
+      "marker": "termsOfUsePage",
+      "region": "*"
+    }
+  ]
+}

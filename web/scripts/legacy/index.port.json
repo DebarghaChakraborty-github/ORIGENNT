@@ -1,0 +1,79 @@
+{
+  "html": "../../../index.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-index.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/site-header.css"
+    }
+  ],
+  "regions": {
+    "header": [
+      ".utility",
+      "#mainNav",
+      "#mobileMenu"
+    ],
+    "footer": [
+      "footer.footer"
+    ],
+    "loader": [
+      "#orx-page-loader"
+    ]
+  },
+  "stateTokens": [
+    "scrolled",
+    "open",
+    "menu-open",
+    "active",
+    "visible",
+    "in-view",
+    "is-hidden",
+    "is-open",
+    "orx-loader-ready",
+    "orx-cursor-ready",
+    "orx-cursor-mousedown",
+    "done",
+    "is-hover",
+    "is-image",
+    "is-cta",
+    "is-dark"
+  ],
+  "outputs": [
+    {
+      "file": "../../app/(site)/page.module.css",
+      "marker": "home",
+      "region": "*"
+    },
+    {
+      "file": "../../components/layout/SiteHeader.module.css",
+      "marker": "siteHeader",
+      "region": "header",
+      "roots": [
+        ".utility",
+        ".main-nav",
+        ".mobile-menu-layer"
+      ],
+      "unlessAttr": "data-legacy-chrome"
+    },
+    {
+      "file": "../../components/layout/SiteFooter.module.css",
+      "marker": "siteFooter",
+      "region": "footer",
+      "roots": [
+        ".footer"
+      ],
+      "unlessAttr": "data-legacy-chrome"
+    },
+    {
+      "file": "../../components/layout/PageLoader.module.css",
+      "marker": "pageLoader",
+      "region": "loader",
+      "roots": [
+        "#orx-page-loader"
+      ]
+    }
+  ]
+}

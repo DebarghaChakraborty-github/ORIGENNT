@@ -1,0 +1,13 @@
+{
+  "html": "../../../our-approach.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/our-approach/page.module.css",
+      "marker": "ourApproachPage",
+      "region": "*"
+    }
+  ]
+}

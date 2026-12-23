@@ -4,8 +4,46 @@
     {
       "name": "origennt-site",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["C:\\Users\\KIIT\\AppData\\Local\\Temp\\claude\\C--Users-KIIT-Desktop-New-folder--4--ORIGENNT\\dd05c72f-fead-4a2c-b07f-30890747f23e\\scratchpad\\serve.js", ".", "5500"],
+      "runtimeArgs": [
+        "C:\\Users\\KIIT\\AppData\\Local\\Temp\\claude\\C--Users-KIIT-Desktop-New-folder--4--ORIGENNT\\dd05c72f-fead-4a2c-b07f-30890747f23e\\scratchpad\\serve.js",
+        ".",
+        "5500"
+      ],
       "port": 5500
+    },
+    {
+      "name": "legacy-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "web/scripts/serve-legacy.mjs",
+        "5600"
+      ],
+      "port": 5600
+    },
+    {
+      "name": "web-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "web-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
     }
   ]
 }

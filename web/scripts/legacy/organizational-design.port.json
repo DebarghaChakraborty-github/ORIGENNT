@@ -1,0 +1,13 @@
+{
+  "html": "../../../organizational-design.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/organizational-design/page.module.css",
+      "marker": "organizationalDesignPage",
+      "region": "*"
+    }
+  ]
+}

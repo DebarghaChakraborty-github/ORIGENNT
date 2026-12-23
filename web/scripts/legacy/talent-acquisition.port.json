@@ -1,0 +1,18 @@
+{
+  "html": "../../../talent-acquisition.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/talent-acquisition/page.module.css",
+      "marker": "talentAcquisitionPage",
+      "region": "*"
+    }
+  ]
+}

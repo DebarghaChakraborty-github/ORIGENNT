@@ -1,0 +1,7 @@
+{
+  "html": "../../../launchpad/index.html",
+  "out": "../../app/_legacy/island.ts",
+  "assetDir": "../../public/images",
+  "assetUrl": "/images",
+  "replace": []
+}

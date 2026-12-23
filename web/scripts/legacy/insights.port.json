@@ -1,0 +1,18 @@
+{
+  "html": "../../../insights.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/insights.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(standalone)/insights/page.module.css",
+      "marker": "insightsPage",
+      "region": "*"
+    }
+  ]
+}

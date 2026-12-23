@@ -1,0 +1,13 @@
+{
+  "html": "../../../change-management.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/change-management/page.module.css",
+      "marker": "changeManagementPage",
+      "region": "*"
+    }
+  ]
+}

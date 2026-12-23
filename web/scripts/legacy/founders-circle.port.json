@@ -1,0 +1,13 @@
+{
+  "html": "../../../founders_circle.html",
+  "insert": [],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(standalone)/founders-circle/page.module.css",
+      "marker": "foundersCirclePage",
+      "region": "*"
+    }
+  ]
+}

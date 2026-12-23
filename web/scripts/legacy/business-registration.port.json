@@ -1,0 +1,18 @@
+{
+  "html": "../../../business-registration.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/business-registration/page.module.css",
+      "marker": "businessRegistrationPage",
+      "region": "*"
+    }
+  ]
+}

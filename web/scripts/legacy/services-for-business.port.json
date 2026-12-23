@@ -1,0 +1,22 @@
+{
+  "html": "../../../services-for-business.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-preflight.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/services-for-business/page.module.css",
+      "marker": "servicesForBusinessPage",
+      "region": "*"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "html": "../../../executive-search.html",
+  "insert": [
+    {
+      "afterHeadStyles": true,
+      "file": "tailwind-cdn-preflight.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/executive-search/page.module.css",
+      "marker": "executiveSearchPage",
+      "region": "*"
+    }
+  ]
+}

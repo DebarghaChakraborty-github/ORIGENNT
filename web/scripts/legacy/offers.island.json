@@ -1,0 +1,7 @@
+{
+  "html": "../../../offers/index.html",
+  "out": "../../app/offers/_legacy/island.ts",
+  "assetDir": "../../public/offers/images",
+  "assetUrl": "/offers/images",
+  "replace": []
+}

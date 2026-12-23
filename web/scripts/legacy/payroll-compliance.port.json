@@ -1,0 +1,22 @@
+{
+  "html": "../../../payroll-compliance.html",
+  "insert": [
+    {
+      "atEnd": true,
+      "file": "fixes/sidebar-common.css"
+    },
+    {
+      "atEnd": true,
+      "file": "fixes/payroll-compliance.css"
+    }
+  ],
+  "regions": {},
+  "stateTokens": [],
+  "outputs": [
+    {
+      "file": "../../app/(sidebar)/payroll-compliance/page.module.css",
+      "marker": "payrollCompliancePage",
+      "region": "*"
+    }
+  ]
+}
