@@ -25,11 +25,18 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// The old site served LAUNCHPAD at /launchpad/ too; it now lives only on its own domain.
+const launchpadRedirect = {
+  source: "/launchpad/:path*",
+  destination: "https://launchpad.origennt.com/",
+  statusCode: 301 as const,
+};
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async redirects() {
-    return [...legacyRedirects, ...deadLinks];
+    return [...legacyRedirects, ...deadLinks, launchpadRedirect];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
