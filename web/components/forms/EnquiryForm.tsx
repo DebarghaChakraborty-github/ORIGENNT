@@ -2,7 +2,8 @@
 
 import { saveSubmission } from "@/lib/forms/save";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import styles from "./EnquiryForm.module.css";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
@@ -12,67 +13,97 @@ type Props = {
   /** Email subject Web3Forms uses for the notification. */
   subject: string;
   fromName?: string;
-  /**
-   * "native" (default): a plain POST form, exactly like the old pages — the visitor lands on the
-   * Web3Forms confirmation page. Works without JavaScript.
-   * "ajax": submits with fetch and shows the result in the form's status line instead.
-   */
-  mode?: "native" | "ajax";
-  /** Class of the element that shows the ajax status; rendered at the end of the form. */
-  statusClassName?: string;
+  submitLabel?: string;
   className?: string;
   id?: string;
-  /** The page's own fields and submit button (each old page has its own form layout). */
+  /** The form's heading and fields. The submit button and result are rendered here. */
   children: ReactNode;
 };
 
-type Status = { state: "idle" | "sending" | "ok" | "error"; message: string };
+type State = "idle" | "sending" | "sent" | "error";
 
-/** Web3Forms enquiry form shared by the index, contact, careers, enquiry and partner pages. */
+/**
+ * Homepage enquiry form. Sends with fetch, so the visitor stays on the page: the card turns green with a tick on
+ * success, and keeps everything typed on failure. Without JavaScript it still posts normally to Web3Forms.
+ */
 export default function EnquiryForm({
   accessKey,
   subject,
   fromName = "ORIGENNT Website",
-  mode = "native",
-  statusClassName = "form-status",
+  submitLabel = "Send Enquiry →",
   className,
   id,
   children,
 }: Props) {
-  const [status, setStatus] = useState<Status>({ state: "idle", message: "" });
+  const [state, setState] = useState<State>("idle");
+  const [height, setHeight] = useState<number>();
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The button that had focus is gone, so move focus to the result (screen readers announce it).
+  useEffect(() => {
+    if (state !== "sent") return;
+    successRef.current?.focus({ preventScroll: true });
+    successRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [state]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    saveSubmission("home-enquiry", event.currentTarget);
-    if (mode !== "ajax") return; // native POST
     event.preventDefault();
+    if (state === "sending") return;
     const form = event.currentTarget;
-    setStatus({ state: "sending", message: "Sending…" });
+    const body = new FormData(form);
+    setState("sending");
+    saveSubmission("home-enquiry", form);
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: new FormData(form),
+        body,
       });
-      const result = (await response.json().catch(() => ({}))) as { success?: boolean; message?: string };
-      if (response.ok && result.success) {
-        form.reset();
-        setStatus({ state: "ok", message: "Thank you. Your enquiry has been sent — our team will follow up." });
-      } else {
-        setStatus({ state: "error", message: result.message ?? "The enquiry could not be sent. Please try again." });
-      }
+      const result = (await response.json().catch(() => ({}))) as { success?: boolean };
+      if (!response.ok || !result.success) throw new Error("rejected");
+      // Keep the card's size on wide screens so the section does not jump.
+      setHeight(window.innerWidth > 900 ? form.offsetHeight : undefined);
+      form.reset();
+      setState("sent");
     } catch {
-      setStatus({ state: "error", message: "Network error. Please check your connection and try again." });
+      setState("error");
     }
   }
 
+  const sent = state === "sent";
   return (
-    <form className={className} id={id} action={WEB3FORMS_ENDPOINT} method="POST" onSubmit={onSubmit}>
+    <form
+      className={className}
+      id={id}
+      action={WEB3FORMS_ENDPOINT}
+      method="POST"
+      onSubmit={onSubmit}
+      data-sent={sent || undefined}
+      style={sent ? { background: "#0b7a43", minHeight: height } : undefined}
+    >
       <input type="hidden" name="access_key" value={accessKey} /> <input type="hidden" name="subject" value={subject} />{" "}
       <input type="hidden" name="from_name" value={fromName} />
-      {children}
-      {mode === "ajax" && (
-        <div className={statusClassName} data-state={status.state} aria-live="polite">
-          {status.message}
+      {/* Hidden, not removed, so "Send another" brings the same fields back. */}
+      <div style={{ display: sent ? "none" : "contents" }}>
+        {children}
+        <button className="primary-button form-submit" type="submit" disabled={state === "sending"}>
+          {state === "sending" ? "Sending…" : submitLabel}
+        </button>
+        <div className={`form-status${state === "error" ? " error" : ""}`} aria-live="polite">
+          {state === "error" && "Your enquiry could not be sent. Please try again, or message us on WhatsApp."}
+        </div>
+      </div>
+      {sent && (
+        <div ref={successRef} className={styles.success} role="status" tabIndex={-1}>
+          <svg className={styles.tick} viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="36" cy="36" r="33" />
+            <path d="M22 37.5 32 47.5 51 27" pathLength={1} />
+          </svg>
+          <div className={styles.title}>Enquiry sent</div>
+          <div className={styles.text}>Thank you. Our team will review it and get back to you.</div>
+          <button type="button" className={styles.again} onClick={() => setState("idle")}>
+            Send another enquiry
+          </button>
         </div>
       )}
     </form>

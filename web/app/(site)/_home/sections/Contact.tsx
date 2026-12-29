@@ -84,10 +84,6 @@ export default function Contact() {
             </div>
           </div>
           <SpamGuard />
-          <button className="primary-button form-submit" type="submit">
-            Send Enquiry →
-          </button>
-          <div className="form-status" id="formStatus" aria-live="polite"></div>
         </EnquiryForm>
       </div>
     </section>
