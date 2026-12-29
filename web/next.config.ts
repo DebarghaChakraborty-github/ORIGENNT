@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { deadLinkRedirects, legacyRoutes } from "./lib/routes";
+import { deadLinkRedirects, legacyRoutes, routes } from "./lib/routes";
 
 // Phase 6: every old URL (about.html, origennt_partner_program.html, offers/index.html, …) answers with a
 // permanent 301 to its new clean URL (decision D4; the list is legacyRoutes in lib/routes.ts).
@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [...legacyRedirects, ...deadLinks, launchpadRedirect];
+  },
+  // The 1:1 booking page is a plain HTML file in public/, served at its clean address.
+  async rewrites() {
+    return [{ source: routes.bookMeeting, destination: "/book-a-meeting.html" }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

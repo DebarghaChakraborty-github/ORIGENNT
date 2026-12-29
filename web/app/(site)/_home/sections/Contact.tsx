@@ -1,6 +1,7 @@
 import Link from "next/link";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { web3formsKey } from "@/lib/web3forms";
+import { routes } from "@/lib/routes";
 import { whatsappUrl } from "@/lib/site";
 
 // CONTACT
@@ -22,7 +23,10 @@ export default function Contact() {
             </a>{" "}
             <Link className="ghost-button" href="/enquiry">
               Send an Enquiry →
-            </Link>
+            </Link>{" "}
+            <a className="ghost-button" href={routes.bookMeeting}>
+              Book a 1:1 Meeting →
+            </a>
           </div>
         </div>
         <EnquiryForm

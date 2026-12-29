@@ -75,9 +75,10 @@ export const deadLinkRedirects: Record<string, string> = {
   "/affiliates.html": "/affiliate",
   // Dead addresses Google still had (Search Console 404 report, 2026-12-29)
   "/campus-ambassador-program": "/campus-ambassador",
-  "/book-a-1-to-1.html": "/one_to_one.html",
+  "/book-a-1-to-1.html": "/book-a-meeting",
   "/services/executive-search.html": "/executive-search",
   "/mission.html": "/about",
+  "/one_to_one.html": "/book-a-meeting", // the 1:1 booking page got a cleaner address
 };
 
 export type LegacyFile = keyof typeof legacyRoutes;
@@ -110,6 +111,7 @@ export const routes = {
   contact: "/contact",
   contactUs: "/contact-us",
   enquiry: "/enquiry",
+  bookMeeting: "/book-a-meeting", // plain HTML page: public/book-a-meeting.html (rewrite in next.config.ts)
   globalConsultingIndex: "/global-consulting-index",
   partnerProgram: "/partner-program",
   offers: "/offers/",
