@@ -1,5 +1,6 @@
 "use client";
 
+import Captcha, { readCaptcha, resetCaptcha } from "@/components/forms/Captcha";
 import { saveSubmission } from "@/lib/forms/save";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react";
@@ -648,6 +649,12 @@ export default function AuditApp({ web3formsKey }: { web3formsKey: string }) {
         showToast("Please select your biggest operational challenge.", "error");
         return;
       }
+      // Web3Forms rejects the lead email without a captcha token. If the widget cannot load, still give the report.
+      const captcha = readCaptcha(document.getElementById("step3"));
+      if (!captcha.token && !captcha.unavailable) {
+        showToast("Please tick the “I am human” box.", "error");
+        return;
+      }
       fd.hire_challenge = f.hire_challenge;
       fd.docs = f.docs;
       fd.growth_pattern = f.growth_pattern;
@@ -806,6 +813,7 @@ Return ONLY this JSON (no markdown):
       `ACTION: Contact this lead within 24 hours.\n` +
       `ORIGENNT Growth Audit System — origennt.com`;
 
+    const captchaScope = document.getElementById("step3");
     try {
       saveSubmission("growth-leak-audit", { ...fd, report_id: rid });
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -813,6 +821,7 @@ Return ONLY this JSON (no markdown):
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: web3formsKey,
+          "h-captcha-response": readCaptcha(captchaScope).token,
           subject: subject,
           message: message,
           from_name: "ORIGENNT Growth Audit System",
@@ -832,6 +841,7 @@ Return ONLY this JSON (no markdown):
     } catch (e) {
       console.warn("Lead email failed silently:", e);
     }
+    resetCaptcha(captchaScope);
   }
 
   /* ─── charts after the report renders ─── */
@@ -1322,6 +1332,7 @@ Return ONLY this JSON (no markdown):
               onChange={on("blocker")}
             />
           </div>
+          <Captcha />
           <div style={{ display: "flex", gap: "12px" }}>
             <button className="btn-form btn-back" onClick={() => prevStep(3)}>
               ← Back

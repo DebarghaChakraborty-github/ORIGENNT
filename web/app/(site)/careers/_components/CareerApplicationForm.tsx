@@ -1,5 +1,6 @@
 "use client";
 
+import Captcha, { resetCaptcha } from "@/components/forms/Captcha";
 import { saveSubmission } from "@/lib/forms/save";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -133,6 +134,7 @@ export default function CareerApplicationForm({
         text: "We could not confirm submission. Please try again, or email careers@origennt.com with your application details. If you already submitted once, check before resubmitting.",
       });
     }
+    resetCaptcha(form);
     setSending(false);
   }
 
@@ -157,6 +159,7 @@ export default function CareerApplicationForm({
       <p className="career-form-guidance" id="career-pathway-guidance" aria-live="polite">
         {guidance}
       </p>
+      <Captcha />
       <button
         className="primary-button form-submit"
         id="careerSubmitButton"

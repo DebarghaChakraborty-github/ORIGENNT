@@ -1,5 +1,6 @@
 "use client";
 
+import Captcha, { resetCaptcha } from "@/components/forms/Captcha";
 import { saveSubmission } from "@/lib/forms/save";
 
 import Link from "next/link";
@@ -24,10 +25,12 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
         setSent(true);
       } else {
         alert("Network pipeline transmission exception. Utilize direct email channel.");
+        resetCaptcha(form);
         setSending(false);
       }
     } catch {
       alert("Connection protocol error.");
+      resetCaptcha(form);
       setSending(false);
     }
   }
@@ -106,6 +109,7 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
             required
           />
         </div>
+        <Captcha />
         <button className="btn-submit" type="submit" id="submitBtn" disabled={sending}>
           {sending ? "Transmitting Strategy Brief..." : "Submit Briefing"}
         </button>

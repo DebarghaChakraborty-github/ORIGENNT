@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Captcha from "@/components/forms/Captcha";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { web3formsKey } from "@/lib/web3forms";
 import { routes } from "@/lib/routes";
@@ -82,6 +83,7 @@ export default function Contact() {
               />
             </div>
           </div>
+          <Captcha />
           <button className="primary-button form-submit" type="submit">
             Send Enquiry →
           </button>

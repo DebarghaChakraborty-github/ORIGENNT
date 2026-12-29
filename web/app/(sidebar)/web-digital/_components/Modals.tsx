@@ -1,5 +1,6 @@
 "use client";
 
+import Captcha, { resetCaptcha } from "@/components/forms/Captcha";
 import { saveSubmission } from "@/lib/forms/save";
 
 import { useState, type FormEvent, type MouseEvent } from "react";
@@ -88,6 +89,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     } catch {
       setEnqBtn({ text: "Error — try again", disabled: false });
     }
+    resetCaptcha(form);
   }
 
   async function submitLead(e: FormEvent<HTMLFormElement>) {
@@ -108,9 +110,16 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     const form = e.currentTarget;
     setMlBtn({ text: "Sending…", disabled: true });
     saveSubmission("web-digital-map-lead", form);
+    let sent = false;
     try {
-      await fetch(WEB3FORMS, { method: "POST", body: new FormData(form) });
+      const r = await fetch(WEB3FORMS, { method: "POST", body: new FormData(form) });
+      sent = !!((await r.json()) as { success?: boolean }).success;
     } catch {}
+    if (!sent) {
+      setMlBtn({ text: "Error — try again", disabled: false });
+      resetCaptcha(form);
+      return;
+    }
     setOpen("mapLead", false);
     showSuccess();
     form.reset();
@@ -284,6 +293,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
                   placeholder="Brief description of what you need, your business, and any specific requirements..."
                 />
               </div>
+              <Captcha />
               <button type="submit" className="form-submit-btn" disabled={enqBtn.disabled}>
                 {enqBtn.text}
               </button>
@@ -372,6 +382,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
                 <label className="lc-label">Phone (optional)</label>
                 <input type="tel" name="phone" className="lc-input" placeholder="+91 / +44 / +1..." />
               </div>
+              <Captcha />
               <button type="submit" className="lc-submit" disabled={lcBtn.disabled}>
                 {lcBtn.text}
               </button>
@@ -430,6 +441,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
                   <option>Not sure — need advice</option>
                 </select>
               </div>
+              <Captcha />
               <button type="submit" className="mlb-submit" disabled={mlBtn.disabled}>
                 {mlBtn.text}
               </button>
