@@ -3,7 +3,6 @@ import ZohoSalesIQ from "@/components/integrations/ZohoSalesIQ";
 import EnquiryCookieConsent from "./_components/EnquiryCookieConsent";
 import EnquiryEffects from "./_components/EnquiryEffects";
 import { jsonLd } from "./_components/jsonLd";
-import Web3FormsClient from "@/components/integrations/Web3FormsClient";
 import EnquiryContext from "./_components/sections/EnquiryContext";
 import FormPanel from "./_components/sections/FormPanel";
 import Hero from "./_components/sections/Hero";
@@ -78,7 +77,6 @@ export default function Page() {
         </section>
       </main>
       <EnquiryCookieConsent />
-      <Web3FormsClient />
       <EnquiryEffects />
       <ZohoSalesIQ />
     </>

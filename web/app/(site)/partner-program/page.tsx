@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { jsonLd } from "./_components/jsonLd";
 import PartnerCookieConsent from "./_components/PartnerCookieConsent";
 import PartnerEffects from "./_components/PartnerEffects";
-import Web3FormsClient from "@/components/integrations/Web3FormsClient";
 import Apply from "./_components/sections/Apply";
 import Benefits from "./_components/sections/Benefits";
 import Capital from "./_components/sections/Capital";
@@ -83,7 +82,6 @@ export default function Page() {
       </main>
       {/* Cookie preferences: essential storage only until the visitor makes a choice. */}
       <PartnerCookieConsent />
-      <Web3FormsClient />
       <PartnerEffects />
     </>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import SpamGuard from "@/components/forms/SpamGuard";
 import { saveSubmission } from "@/lib/forms/save";
 
 import { useState, type FormEvent } from "react";
@@ -8,8 +9,8 @@ type Status = { kind: "" | "error" | "success"; text: string };
 
 /**
  * "Send an enquiry" form (old inline script, form part). noValidate + reportValidity(), then: key configured?
- * hCaptcha token present? consent ticked? → fetch() to Web3Forms with Accept: application/json, inline status
- * line, reset (+ hcaptcha.reset()) on success. The Web3Forms key comes from the server (web3formsKey()).
+ * consent ticked? → fetch() to Web3Forms with Accept: application/json, inline status
+ * line, reset on success. SpamGuard replaces the old hCaptcha. The Web3Forms key comes from the server (web3formsKey()).
  */
 export default function EnquiryContactForm({ accessKey }: { accessKey: string }) {
   const [status, setStatus] = useState<Status>({ kind: "", text: "" });
@@ -28,11 +29,6 @@ export default function EnquiryContactForm({ accessKey }: { accessKey: string })
       });
       return;
     }
-    const captcha = form.querySelector<HTMLInputElement | HTMLTextAreaElement>('[name="h-captcha-response"]');
-    if (!captcha || !captcha.value) {
-      setStatus({ kind: "error", text: "Please complete the CAPTCHA verification." });
-      return;
-    }
     if (!form.querySelector<HTMLInputElement>("#contactConsent")?.checked) {
       setStatus({ kind: "error", text: "Please confirm the privacy consent before submitting." });
       return;
@@ -49,7 +45,6 @@ export default function EnquiryContactForm({ accessKey }: { accessKey: string })
       if (!response.ok || result.success !== true)
         throw new Error(result.message || "Submission could not be confirmed.");
       form.reset();
-      (window as unknown as { hcaptcha?: { reset: () => void } }).hcaptcha?.reset();
       setStatus({ kind: "success", text: "Your enquiry has been submitted. Thank you for contacting ORIGENNT." });
     } catch {
       setStatus({
@@ -73,7 +68,6 @@ export default function EnquiryContactForm({ accessKey }: { accessKey: string })
       <input name="subject" type="hidden" value="New Send an Enquiry Submission — ORIGENNT" />{" "}
       <input name="from_name" type="hidden" value="ORIGENNT Website — Send an Enquiry" />{" "}
       <input name="redirect" type="hidden" value="" />{" "}
-      <input autoComplete="off" name="botcheck" style={{ display: "none" }} tabIndex={-1} type="checkbox" />
       <div className="form-grid">
         <div className="field">
           <label htmlFor="contactName">Full name *</label>
@@ -196,9 +190,7 @@ export default function EnquiryContactForm({ accessKey }: { accessKey: string })
           />
         </div>
       </div>
-      <div className="captcha-wrap">
-        <div className="h-captcha" data-captcha="true" data-theme="light"></div>
-      </div>
+      <SpamGuard />
       <label className="consent-row">
         <input id="contactConsent" required type="checkbox" />
         <span>

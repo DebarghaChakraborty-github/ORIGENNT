@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Web3FormsClient from "@/components/integrations/Web3FormsClient";
 import ZohoSalesIQ from "@/components/integrations/ZohoSalesIQ";
 import { web3formsKey } from "@/lib/web3forms";
 import ContactEffects from "./_components/ContactEffects";
@@ -80,7 +79,6 @@ export default function Page() {
         </section>
       </main>
       <CookiePreferences />
-      <Web3FormsClient />
       <ContactEffects />
       <ZohoSalesIQ />
     </>

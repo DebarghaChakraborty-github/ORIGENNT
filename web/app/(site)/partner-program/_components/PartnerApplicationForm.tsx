@@ -10,18 +10,14 @@ const SUBMIT_LABEL = "Submit partnership application ↗";
 type Status = { success: boolean; error: boolean; text: string };
 
 /**
- * Partner application form (old inline scripts #10 and #13).
+ * Partner application form (old inline script #10).
  * - Pathway "Venture / Joint Development Discussion" shows the venture fields and makes two of them required;
  *   any [data-pathway] link on the page preselects the pathway.
- * - Capture-phase check (old script #13): without an hCaptcha token it shows the security-check message,
- *   scrolls to the widget and re-enables the button. Like the old page it does NOT stop the submission: the
- *   AJAX handler below still runs afterwards (old bug, kept — see the report).
- * - Submit (old script #10): native validity, botcheck / 1.2 s minimum-time friction, fetch() to Web3Forms
+ * - Submit (old script #10): native validity, botcheck / 2 s minimum-time friction, fetch() to Web3Forms
  *   with Accept: application/json, inline status messages, reset on success.
  * The Web3Forms key comes from the server (web3formsKey()) instead of being hard-coded.
  */
 export default function PartnerApplicationForm({ accessKey }: { accessKey: string }) {
-  const captchaRef = useRef<HTMLDivElement>(null);
   const startedAt = useRef(0);
   const [pathway, setPathway] = useState("");
   const [status, setStatus] = useState<Status>({ success: false, error: false, text: "" });
@@ -38,33 +34,13 @@ export default function PartnerApplicationForm({ accessKey }: { accessKey: strin
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  function onSubmitCapture(e: FormEvent<HTMLFormElement>) {
-    const token = e.currentTarget.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-      'textarea[name="h-captcha-response"],input[name="h-captcha-response"]',
-    );
-    if (token && token.value) return;
-    e.preventDefault();
-    setStatus({
-      success: false,
-      error: true,
-      text: "Please complete the security check before submitting your application.",
-    });
-    const widget = captchaRef.current;
-    if (widget) {
-      widget.scrollIntoView({ behavior: "smooth", block: "center" });
-      widget.setAttribute("tabindex", "-1");
-      widget.focus({ preventScroll: true });
-    }
-    setSubmit((s) => ({ ...s, disabled: false }));
-  }
-
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
     const botcheck = form.querySelector<HTMLInputElement>('[name="botcheck"]');
     // Lightweight friction only; the service-side spam controls remain authoritative.
-    if ((botcheck && botcheck.checked) || Date.now() - startedAt.current < 1200) {
+    if ((botcheck && botcheck.checked) || Date.now() - startedAt.current < 2000) {
       setStatus({ success: false, error: true, text: "Please review the form and try submitting again." });
       return;
     }
@@ -107,7 +83,6 @@ export default function PartnerApplicationForm({ accessKey }: { accessKey: strin
       id="partnerApplication"
       action="https://api.web3forms.com/submit"
       method="POST"
-      onSubmitCapture={onSubmitCapture}
       onSubmit={onSubmit}
     >
       <input type="hidden" name="access_key" value={accessKey} />{" "}
@@ -335,11 +310,6 @@ export default function PartnerApplicationForm({ accessKey }: { accessKey: strin
               .
             </span>
           </label>
-        </div>
-        <div ref={captchaRef} className="field full captcha-field">
-          <div className="captcha-heading">Spam protection</div>
-          <div className="h-captcha" data-captcha="true" data-theme="light" data-size="normal"></div>
-          <p className="captcha-help">Complete the security check before submitting your application.</p>
         </div>
         <div className="field full">
           <button className="primary-button" type="submit" id="partnerSubmit" disabled={submit.disabled}>

@@ -1,6 +1,6 @@
 "use client";
 
-import Captcha, { resetCaptcha } from "@/components/forms/Captcha";
+import SpamGuard from "@/components/forms/SpamGuard";
 import { saveSubmission } from "@/lib/forms/save";
 
 import Link from "next/link";
@@ -25,12 +25,10 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
         setSent(true);
       } else {
         alert("Network pipeline transmission exception. Utilize direct email channel.");
-        resetCaptcha(form);
         setSending(false);
       }
     } catch {
       alert("Connection protocol error.");
-      resetCaptcha(form);
       setSending(false);
     }
   }
@@ -45,8 +43,7 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
         style={sent ? { display: "none" } : undefined}
       >
         <input type="hidden" name="access_key" value={accessKey} />{" "}
-        <input type="hidden" name="subject" value="New Enterprise Inquiry — ORIGENNT" />{" "}
-        <input type="checkbox" name="botcheck" style={{ display: "none" }} />
+        <input type="hidden" name="subject" value="New Enterprise Inquiry — ORIGENNT" />
         <div className="form-row">
           <div className="form-group">
             <label className="form-label" htmlFor="fname">
@@ -109,7 +106,7 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
             required
           />
         </div>
-        <Captcha />
+        <SpamGuard />
         <button className="btn-submit" type="submit" id="submitBtn" disabled={sending}>
           {sending ? "Transmitting Strategy Brief..." : "Submit Briefing"}
         </button>

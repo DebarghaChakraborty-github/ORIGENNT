@@ -1,6 +1,6 @@
 "use client";
 
-import Captcha, { resetCaptcha } from "@/components/forms/Captcha";
+import SpamGuard from "@/components/forms/SpamGuard";
 import { saveSubmission } from "@/lib/forms/save";
 
 import { useState, type FormEvent, type MouseEvent } from "react";
@@ -89,7 +89,6 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     } catch {
       setEnqBtn({ text: "Error — try again", disabled: false });
     }
-    resetCaptcha(form);
   }
 
   async function submitLead(e: FormEvent<HTMLFormElement>) {
@@ -117,7 +116,6 @@ export default function Modals({ accessKey }: { accessKey: string }) {
     } catch {}
     if (!sent) {
       setMlBtn({ text: "Error — try again", disabled: false });
-      resetCaptcha(form);
       return;
     }
     setOpen("mapLead", false);
@@ -293,7 +291,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
                   placeholder="Brief description of what you need, your business, and any specific requirements..."
                 />
               </div>
-              <Captcha />
+              <SpamGuard />
               <button type="submit" className="form-submit-btn" disabled={enqBtn.disabled}>
                 {enqBtn.text}
               </button>
@@ -382,7 +380,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
                 <label className="lc-label">Phone (optional)</label>
                 <input type="tel" name="phone" className="lc-input" placeholder="+91 / +44 / +1..." />
               </div>
-              <Captcha />
+              <SpamGuard />
               <button type="submit" className="lc-submit" disabled={lcBtn.disabled}>
                 {lcBtn.text}
               </button>
@@ -441,7 +439,7 @@ export default function Modals({ accessKey }: { accessKey: string }) {
                   <option>Not sure — need advice</option>
                 </select>
               </div>
-              <Captcha />
+              <SpamGuard />
               <button type="submit" className="mlb-submit" disabled={mlBtn.disabled}>
                 {mlBtn.text}
               </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import Captcha, { resetCaptcha } from "@/components/forms/Captcha";
+import SpamGuard from "@/components/forms/SpamGuard";
 import { saveSubmission } from "@/lib/forms/save";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -134,7 +134,6 @@ export default function CareerApplicationForm({
         text: "We could not confirm submission. Please try again, or email careers@origennt.com with your application details. If you already submitted once, check before resubmitting.",
       });
     }
-    resetCaptcha(form);
     setSending(false);
   }
 
@@ -153,13 +152,12 @@ export default function CareerApplicationForm({
       <input name="access_key" type="hidden" value={accessKey} />
       <input name="subject" type="hidden" value="ORIGENNT Careers — New Application" />
       <input name="from_name" type="hidden" value="ORIGENNT Careers Page" />
-      <input autoComplete="off" name="botcheck" style={{ display: "none" }} tabIndex={-1} type="checkbox" />
       <input name="form_source" type="hidden" value="ORIGENNT Careers Page" />
       {children}
       <p className="career-form-guidance" id="career-pathway-guidance" aria-live="polite">
         {guidance}
       </p>
-      <Captcha />
+      <SpamGuard />
       <button
         className="primary-button form-submit"
         id="careerSubmitButton"

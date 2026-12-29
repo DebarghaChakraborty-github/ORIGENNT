@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Captcha from "@/components/forms/Captcha";
 import EnquiryForm from "@/components/forms/EnquiryForm";
+import SpamGuard from "@/components/forms/SpamGuard";
 import { web3formsKey } from "@/lib/web3forms";
 import { routes } from "@/lib/routes";
 import { whatsappUrl } from "@/lib/site";
@@ -83,7 +83,7 @@ export default function Contact() {
               />
             </div>
           </div>
-          <Captcha />
+          <SpamGuard />
           <button className="primary-button form-submit" type="submit">
             Send Enquiry →
           </button>
