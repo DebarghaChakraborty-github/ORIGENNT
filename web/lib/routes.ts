@@ -73,6 +73,11 @@ export const deadLinkRedirects: Record<string, string> = {
   "/approach.html": "/our-approach",
   "/terms.html": "/terms-of-use",
   "/affiliates.html": "/affiliate",
+  // Dead addresses Google still had (Search Console 404 report, 2026-12-29)
+  "/campus-ambassador-program": "/campus-ambassador",
+  "/book-a-1-to-1.html": "/one_to_one.html",
+  "/services/executive-search.html": "/executive-search",
+  "/mission.html": "/about",
 };
 
 export type LegacyFile = keyof typeof legacyRoutes;
